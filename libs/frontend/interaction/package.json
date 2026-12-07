@@ -14,8 +14,8 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@angular/common": "22.3.0",
-    "@angular/core": "22.3.0",
+    "@angular/common": "22.3.2",
+    "@angular/core": "22.3.2",
     "@pixel-brewery/mosaik-elements-angular": "0.1.222",
     "@symphony/frontend-core": "workspace:*",
     "@symphony/frontend-intl": "workspace:*",
@@ -25,7 +25,7 @@
     "@symphony/ipc-contracts-desktop": "workspace:*"
   },
   "devDependencies": {
-    "@angular/compiler": "22.3.0",
+    "@angular/compiler": "22.3.2",
     "vitest": "5.1.2"
   }
 }
