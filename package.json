@@ -182,7 +182,7 @@
     "@pixel-brewery/mosaik-mcp": "0.1.222",
     "@pixel-brewery/wortlaut-eslint-rules": "0.2.10",
     "@pixel-brewery/wortlaut-nx-tasks": "0.2.10",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@schematics/angular": "22.3.0",
     "@swc/helpers": "~0.5.24",
     "@symphony/application-ai": "workspace:*",
