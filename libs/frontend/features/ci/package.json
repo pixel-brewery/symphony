@@ -34,7 +34,7 @@
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.44.2",
     "@lezer/highlight": "1.2.5",
-    "@pixel-brewery/markdowner-core": "0.1.222",
+    "@pixel-brewery/markdowner-core": "0.1.236",
     "@pixel-brewery/mosaik-elements-angular": "0.1.222",
     "@pixel-brewery/mosaik-elements-foundation": "0.1.222",
     "@pixel-brewery/ngpel-core": "0.0.39",
