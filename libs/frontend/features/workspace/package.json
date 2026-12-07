@@ -14,9 +14,9 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@angular/common": "22.3.0",
-    "@angular/core": "22.3.0",
-    "@angular/router": "22.3.0",
+    "@angular/common": "22.3.2",
+    "@angular/core": "22.3.2",
+    "@angular/router": "22.3.2",
     "@pixel-brewery/mosaik-elements-angular": "0.1.222",
     "@pixel-brewery/mosaik-elements-foundation": "0.1.222",
     "@symphony/domain-skills": "workspace:*",
@@ -31,8 +31,8 @@
     "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@angular/compiler": "22.3.0",
-    "@angular/platform-browser": "22.3.0",
+    "@angular/compiler": "22.3.2",
+    "@angular/platform-browser": "22.3.2",
     "@symphony/configuration-composition": "workspace:*",
     "vitest": "5.1.2"
   }

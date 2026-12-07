@@ -19,12 +19,12 @@
     }
   },
   "dependencies": {
-    "@angular/cdk": "22.3.0",
-    "@angular/common": "22.3.0",
-    "@angular/core": "22.3.0",
-    "@angular/forms": "22.3.0",
-    "@angular/platform-browser": "22.3.0",
-    "@angular/router": "22.3.0",
+    "@angular/cdk": "22.3.2",
+    "@angular/common": "22.3.2",
+    "@angular/core": "22.3.2",
+    "@angular/forms": "22.3.2",
+    "@angular/platform-browser": "22.3.2",
+    "@angular/router": "22.3.2",
     "@codemirror/autocomplete": "6.20.4",
     "@codemirror/commands": "6.11.2",
     "@codemirror/lang-html": "6.4.12",
@@ -57,8 +57,8 @@
     "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@angular/compiler": "22.3.0",
-    "@angular/platform-browser": "22.3.0",
+    "@angular/compiler": "22.3.2",
+    "@angular/platform-browser": "22.3.2",
     "@symphony/configuration-composition": "workspace:*",
     "@symphony/domain-workflow": "workspace:*",
     "rxjs": "7.8.2",
