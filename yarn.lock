@@ -5066,10 +5066,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@pixel-brewery/synapse-core@npm:0.0.25, @pixel-brewery/synapse-core@npm:^0.0.25":
-  version: 0.0.25
-  resolution: "@pixel-brewery/synapse-core@npm:0.0.25::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fsynapse-core%2F0.0.25%2F1a6fcfd9eb795df845986086ee7decf1a39ef0a1"
-  checksum: 10c0/e53478c52806f9e8303cfbf5c90a15c9f6b43ea3269883336f683653fd87b46ca2b7f9bd1782752b96c0ecf370e5e425ca27143104321b8fb71af2bb6b567ed6
+"@pixel-brewery/synapse-core@npm:0.0.28":
+  version: 0.0.28
+  resolution: "@pixel-brewery/synapse-core@npm:0.0.28::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fsynapse-core%2F0.0.28%2F318d04d0fe0429979a3e4acbc324c030daa7fc82"
+  checksum: 10c0/3bd3d0d666924c0da482faf8259c0104e7aafbf4ec21c24856ddf3f024ffd5dc952a45dce582beed00eb6de827f647e35c51243b1407289d090b4210eeafc167
   languageName: node
   linkType: hard
 
@@ -5077,6 +5077,13 @@ __metadata:
   version: 0.0.3
   resolution: "@pixel-brewery/synapse-core@npm:0.0.3::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fsynapse-core%2F0.0.3%2Ff395a8dc7dd571101003af9c5a11038e7bd56889"
   checksum: 10c0/564fa9be0e16a8ba2625f6d125835acf8792ebe736429df00cc49e300cb0b5d5df72ef7e23206d3348a34c1b6b0a4695a53bd2af7f638d6d545f229584f042c6
+  languageName: node
+  linkType: hard
+
+"@pixel-brewery/synapse-core@npm:^0.0.25":
+  version: 0.0.25
+  resolution: "@pixel-brewery/synapse-core@npm:0.0.25::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fsynapse-core%2F0.0.25%2F1a6fcfd9eb795df845986086ee7decf1a39ef0a1"
+  checksum: 10c0/e53478c52806f9e8303cfbf5c90a15c9f6b43ea3269883336f683653fd87b46ca2b7f9bd1782752b96c0ecf370e5e425ca27143104321b8fb71af2bb6b567ed6
   languageName: node
   linkType: hard
 
@@ -7147,7 +7154,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@symphony/providers-ai@workspace:libs/providers/ai"
   dependencies:
-    "@pixel-brewery/synapse-core": "npm:0.0.25"
+    "@pixel-brewery/synapse-core": "npm:0.0.28"
     "@symphony/application-ai": "workspace:*"
     "@symphony/application-execution": "workspace:*"
     "@symphony/application-work": "workspace:*"
@@ -7317,7 +7324,7 @@ __metadata:
   resolution: "@symphony/providers-synapse@workspace:libs/providers/synapse"
   dependencies:
     "@pixel-brewery/synapse-auth": "npm:0.0.25"
-    "@pixel-brewery/synapse-core": "npm:0.0.25"
+    "@pixel-brewery/synapse-core": "npm:0.0.28"
     "@pixel-brewery/synapse-provider-claude": "npm:0.0.25"
     "@pixel-brewery/synapse-provider-codex": "npm:0.0.25"
     "@pixel-brewery/synapse-provider-opencode": "npm:0.0.25"
@@ -15715,7 +15722,7 @@ __metadata:
     "@pixel-brewery/remote-node": "npm:0.2.0"
     "@pixel-brewery/remote-protocol": "npm:0.2.0"
     "@pixel-brewery/synapse-auth": "npm:0.0.25"
-    "@pixel-brewery/synapse-core": "npm:0.0.25"
+    "@pixel-brewery/synapse-core": "npm:0.0.28"
     "@pixel-brewery/synapse-provider-claude": "npm:0.0.25"
     "@pixel-brewery/synapse-provider-codex": "npm:0.0.25"
     "@pixel-brewery/synapse-provider-opencode": "npm:0.0.25"
