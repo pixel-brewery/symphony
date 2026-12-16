@@ -13,7 +13,7 @@
       "source": ".agents/skills/architect",
       "archive": ".agents/packages/architect.skill",
       "claude": ".claude/skills/architect/SKILL.md",
-      "sha256": "a2e76018af4755f6bec980cca2c2805901e6276db022a5c6a340aa62a51d5e9f"
+      "sha256": "d9d8bda9401cdf0ebabf259e615eb3ad4e25a514d2cee1497ac8919c485819ac"
     },
     {
       "name": "architect-desktop-platform",
@@ -202,7 +202,7 @@
       "source": ".agents/skills/symphony-architect",
       "archive": ".agents/packages/symphony-architect.skill",
       "claude": ".claude/skills/symphony-architect/SKILL.md",
-      "sha256": "d76e0c31710828548b81de0273866b184b77d23d691d012b85076f2ccd6f7624"
+      "sha256": "268567dc71eb311ed774077563f2cfbc1eb90df0751aea3cd3d72a50372a5f0b"
     },
     {
       "name": "symphony-designer",
