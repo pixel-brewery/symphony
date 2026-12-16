@@ -1,6 +1,7 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   ButtonComponent,
@@ -14,7 +15,7 @@ import { SettingsConditionalComponent } from '../components/SettingsConditionalC
 import { SettingsRowComponent } from '../components/SettingsRowComponent';
 import { SettingsSearchControlComponent } from '../components/SettingsSearchControlComponent';
 import { SettingsSearchHighlightPipe } from '../pipes/SettingsSearchHighlightPipe';
-import { SettingsViewPresenter } from '../view-presenters/SettingsViewPresenter';
+import { SettingsSearchViewPresenter } from '../view-presenters/SettingsSearchViewPresenter';
 
 // #endregion
 
@@ -40,20 +41,9 @@ import { SettingsViewPresenter } from '../view-presenters/SettingsViewPresenter'
     TooltipDirective,
     TypographyDirective,
   ],
+  providers: [provideViewPresenter(SettingsSearchViewPresenter)],
   templateUrl: './SettingsSearchView.html',
   styleUrl: './SettingsSearchView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SettingsSearchView {
-  // #region Fields
-
-  /**
-   * The Settings window's selection and search.
-   *
-   * @protected
-   * @readonly
-   */
-  protected readonly presenter = inject(SettingsViewPresenter);
-
-  // #endregion
-}
+export class SettingsSearchView extends View<SettingsSearchViewPresenter> {}

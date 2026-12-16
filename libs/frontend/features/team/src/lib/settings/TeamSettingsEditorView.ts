@@ -1,12 +1,6 @@
 // #region Imports
 
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  effect,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { TeamSettingsEditorViewPresenter } from './TeamSettingsEditorViewPresenter';
 import {
@@ -46,6 +40,7 @@ import {
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
 import { SettingNamePipe } from '../pipes/SettingNamePipe';
+import { NextFrameRefreshDirective } from '@symphony/frontend-core';
 
 // #endregion
 
@@ -58,6 +53,7 @@ import { SettingNamePipe } from '../pipes/SettingNamePipe';
   selector: 'symphony-team-settings-editor-view',
   host: { class: 'block' },
   imports: [
+    NextFrameRefreshDirective,
     TranslateDirective,
     AgentFigureComponent,
     AiAccountStatusPipe,
@@ -97,18 +93,4 @@ import { SettingNamePipe } from '../pipes/SettingNamePipe';
   styleUrl: './TeamSettingsEditorView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TeamSettingsEditorView extends View<TeamSettingsEditorViewPresenter> {
-  // #region Fields
-  private readonly _changeDetector = inject(ChangeDetectorRef);
-  // #endregion
-  // #region Ctor
-  /** Retains native sheet rendering after the existing hydration lifecycle. @public */
-  public constructor() {
-    super();
-    effect(() => {
-      if (!this.presenter.isHydrating())
-        window.requestAnimationFrame(() => this._changeDetector.detectChanges());
-    });
-  }
-  // #endregion
-}
+export class TeamSettingsEditorView extends View<TeamSettingsEditorViewPresenter> {}

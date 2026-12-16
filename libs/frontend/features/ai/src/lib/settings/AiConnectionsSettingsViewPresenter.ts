@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
-import { command, type Command } from '@pixel-brewery/presenter-angular';
+import { command, type Command, ViewPresenter } from '@pixel-brewery/presenter-angular';
 import { VIEW_SLOT_CONTEXT, type IViewSlotContext } from '@pixel-brewery/mosaik-elements-angular';
 import {
   SettingsAlertService,
@@ -21,7 +21,7 @@ import { translateLabel } from '@symphony/frontend-intl/labels';
 type ProviderConnection = ApplicationSettingsDto['connections'][number];
 /** Owns AI account rows, optional connections and their existing removal workflow. @public */
 @Injectable()
-export class AiConnectionsSettingsViewPresenter {
+export class AiConnectionsSettingsViewPresenter extends ViewPresenter {
   // #region Fields
   /** Actual AI owner and bounded authoritative configuration. @public @readonly */
   public readonly store = inject(AiStore);

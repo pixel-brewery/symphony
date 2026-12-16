@@ -2,13 +2,7 @@
 
 import { NgTemplateOutlet } from '@angular/common';
 import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  effect,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   ButtonComponent,
@@ -36,6 +30,7 @@ import {
   ConnectionIconPipe,
 } from '@symphony/frontend-ui';
 import { AiAccountSettingsEditorViewPresenter } from './AiAccountSettingsEditorViewPresenter';
+import { NextFrameRefreshDirective } from '@symphony/frontend-core';
 
 // #endregion
 
@@ -44,6 +39,7 @@ import { AiAccountSettingsEditorViewPresenter } from './AiAccountSettingsEditorV
   selector: 'symphony-ai-settings-editor-view',
   host: { class: 'block' },
   imports: [
+    NextFrameRefreshDirective,
     TranslateDirective,
     AiAccountStatusPipe,
     AiRuntimeStatusPipe,
@@ -74,18 +70,4 @@ import { AiAccountSettingsEditorViewPresenter } from './AiAccountSettingsEditorV
   styleUrl: './AiAccountSettingsEditorView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AiAccountSettingsEditorView extends View<AiAccountSettingsEditorViewPresenter> {
-  // #region Fields
-  private readonly _changeDetector = inject(ChangeDetectorRef);
-  // #endregion
-  // #region Ctor
-  /** Retains native sheet rendering after the existing hydration lifecycle. @public */
-  public constructor() {
-    super();
-    effect(() => {
-      if (!this.presenter.isHydrating())
-        window.requestAnimationFrame(() => this._changeDetector.detectChanges());
-    });
-  }
-  // #endregion
-}
+export class AiAccountSettingsEditorView extends View<AiAccountSettingsEditorViewPresenter> {}

@@ -1,6 +1,7 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -22,16 +23,9 @@ import { FeedbackSettingsViewPresenter } from './FeedbackSettingsViewPresenter';
     SettingsGroupComponent,
     SettingsRowComponent,
   ],
-  providers: [FeedbackSettingsViewPresenter],
+  providers: [provideViewPresenter(FeedbackSettingsViewPresenter)],
   templateUrl: './FeedbackSettingsView.html',
   styleUrl: './FeedbackSettingsView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FeedbackSettingsView {
-  // #region Fields
-
-  /** The isolated intake projection and editor command. @protected @readonly */
-  protected readonly presenter = inject(FeedbackSettingsViewPresenter);
-
-  // #endregion
-}
+export class FeedbackSettingsView extends View<FeedbackSettingsViewPresenter> {}

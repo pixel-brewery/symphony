@@ -1,5 +1,12 @@
 // #region Imports
-import { ApplicationRef, ChangeDetectorRef, inject, Injectable, signal } from '@angular/core';
+import {
+  ApplicationRef,
+  ChangeDetectorRef,
+  computed,
+  inject,
+  Injectable,
+  signal,
+} from '@angular/core';
 import { Hydratable, ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { DIALOG_REF, DIALOG_REF_DATA } from '@pixel-brewery/mosaik-elements-angular';
 import { SkillStore } from '../catalog/SkillStore';
@@ -35,6 +42,15 @@ export class SkillImportEditorViewPresenter extends Hydratable(ViewPresenter) {
     void this.onExecuteSaveCommand();
   });
   private readonly _closeCommand = command<void>(() => this._dialogRef.close());
+
+  /**
+   * Changes once hydration finishes, so the view checks itself again on the next frame.
+   *
+   * @public
+   * @readonly
+   */
+  public readonly refreshTrigger = computed(() => (this.isHydrating() ? false : {}));
+
   // #endregion
   // #region Properties
   /** Chooses the portable directory through the typed native bridge. @public @readonly */

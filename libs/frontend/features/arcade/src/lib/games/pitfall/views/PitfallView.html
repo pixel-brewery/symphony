@@ -2,14 +2,14 @@
   <mosaik-page
     class="flex h-full min-h-0 w-full min-w-0 flex-1 overflow-hidden"
     test-id="pitfall-view"
-    [attr.data-screen]="screen()"
+    [attr.data-screen]="presenter.screen()"
   >
     <mosaik-page-header
       [text]="tr('loc.symphony.pitfall.10da89')"
       [inset]="'all'"
       test-id="arcade-header"
     >
-      @if (screen() === 'game') {
+      @if (presenter.screen() === 'game') {
       <div
         slot="subHeader"
         id="arcade-instructions"
@@ -41,33 +41,32 @@
         [label]="tr('loc.symphony.all.games.cf2bf1')"
         [appearance]="'plain'"
         [variant]="'neutral'"
-        [presenterCommand]="{ click: backArcadeCommand }"
+        [presenterCommand]="{ click: presenter.backArcadeCommand }"
       />
       <div slot="suffix" class="flex flex-wrap items-center gap-2">
         <mosaik-button
           test-id="pitfall-sound"
-          [label]="soundMuted() ? tr('loc.symphony.sound.off.3f5d70') : tr('loc.symphony.sound.on.8c477e')"
-          [attr.aria-pressed]="!soundMuted()"
+          [label]="presenter.soundMuted() ? tr('loc.symphony.sound.off.3f5d70') : tr('loc.symphony.sound.on.8c477e')"
+          [attr.aria-pressed]="!presenter.soundMuted()"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{ click: toggleSoundCommand }"
-          (click)="enableAudio()"
+          [presenterCommand]="{ click: presenter.toggleSoundCommand }"
         />
-        @if (screen() === 'game') {
+        @if (presenter.screen() === 'game') {
         <mosaik-button
           test-id="pitfall-menu"
           [label]="tr('loc.symphony.menu.99af66')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{ click: menuCommand }"
+          [presenterCommand]="{ click: presenter.menuCommand }"
         />
         <mosaik-button
           test-id="arcade-pause"
-          [label]="status() === 'paused' ? tr('loc.symphony.resume.d640c7') : tr('loc.symphony.pause.858e4b')"
+          [label]="presenter.status() === 'paused' ? tr('loc.symphony.resume.d640c7') : tr('loc.symphony.pause.858e4b')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{ click: togglePauseCommand }"
-          (click)="focusScreen()"
+          [presenterCommand]="{ click: presenter.togglePauseCommand }"
+          (click)="playfield.focus()"
         />
         <mosaik-button
           test-id="arcade-new-game"
@@ -75,8 +74,8 @@
           [iconName]="'play'"
           [appearance]="'outline'"
           [variant]="'primary'"
-          [presenterCommand]="{ click: newGameCommand }"
-          (click)="focusScreen()"
+          [presenterCommand]="{ click: presenter.newGameCommand }"
+          (click)="playfield.focus()"
         />
         }
       </div>
@@ -87,26 +86,28 @@
       test-id="arcade-playfield"
     >
       <canvas
-        #playfieldCanvas
+        #playfield="symphonyArcadeCanvas"
+        [symphonyArcadeCanvas]="presenter.canvas"
+        [symphonyArcadeCanvasInputsReleased]="presenter.inputsReleased()"
         test-id="arcade-screen"
         class="absolute inset-0 block h-full w-full"
-        [attr.tabindex]="screen() === 'game' ? 0 : -1"
+        [attr.tabindex]="presenter.screen() === 'game' ? 0 : -1"
         role="img"
         [attr.aria-label]="tr('loc.symphony.pitfall.jungle.playfield.arrow.keys.move.and.climb.s.6aabee')"
-        [attr.aria-describedby]="screen() === 'game' ? 'arcade-instructions' : null"
-        (click)="focusScreen()"
+        [attr.aria-describedby]="presenter.screen() === 'game' ? 'arcade-instructions' : null"
+        (click)="playfield.focus()"
       ></canvas>
-      @if (!screenAvailable()) {
+      @if (!presenter.screenAvailable()) {
       <div class="absolute inset-x-4 top-4" role="alert">
         <mosaik-text
           [text]="tr('loc.symphony.the.playfield.could.not.be.loaded.return.to.arcade.a.42eb0f')"
           [wrap]="true"
         />
       </div>
-      } @if (screen() !== 'game') {
+      } @if (presenter.screen() !== 'game') {
       <div class="absolute inset-0 flex items-start justify-center overflow-y-auto p-4 sm:p-8">
         <mosaik-card class="my-auto w-full max-w-2xl shrink-0">
-          @switch (screen()) { @case ('intro') {
+          @switch (presenter.screen()) { @case ('intro') {
           <mosaik-card-header
             [text]="'Pitfall!'"
             [subText]="'A jungle adventure by David Crane · 1982'"
@@ -127,31 +128,31 @@
           </mosaik-card-content>
           <mosaik-card-actions>
             <div class="flex flex-wrap gap-2">
-              @if (canContinue()) {
+              @if (presenter.canContinue()) {
               <mosaik-button
                 test-id="pitfall-resume"
                 [label]="'Continue'"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [presenterCommand]="{ click: resumeCommand }"
-                (click)="focusScreen()"
+                [presenterCommand]="{ click: presenter.resumeCommand }"
+                (click)="playfield.focus()"
               />
               }
               <mosaik-button
                 test-id="pitfall-start"
-                [label]="canContinue() ? 'New expedition' : 'Play'"
+                [label]="presenter.canContinue() ? 'New expedition' : 'Play'"
                 [iconName]="'play'"
-                [appearance]="canContinue() ? 'outline' : 'solid'"
+                [appearance]="presenter.canContinue() ? 'outline' : 'solid'"
                 [variant]="'primary'"
-                [presenterCommand]="{ click: newGameCommand }"
-                (click)="focusScreen()"
+                [presenterCommand]="{ click: presenter.newGameCommand }"
+                (click)="playfield.focus()"
               />
               <mosaik-button
                 test-id="pitfall-instructions"
                 [label]="'How to play'"
                 [appearance]="'plain'"
                 [variant]="'neutral'"
-                [presenterCommand]="{ click: instructionsCommand }"
+                [presenterCommand]="{ click: presenter.instructionsCommand }"
               />
             </div>
           </mosaik-card-actions>
@@ -214,12 +215,12 @@
               [label]="'Back'"
               [appearance]="'outline'"
               [variant]="'neutral'"
-              [presenterCommand]="{ click: menuCommand }"
+              [presenterCommand]="{ click: presenter.menuCommand }"
           /></mosaik-card-actions>
           } }
         </mosaik-card>
       </div>
-      } @else { @if (status() === 'gameOver' || status() === 'won') {
+      } @else { @if (presenter.status() === 'gameOver' || presenter.status() === 'won') {
       <div class="absolute inset-0 flex items-center justify-center overflow-y-auto p-4">
         <mosaik-card
           class="my-auto w-full max-w-lg shrink-0"
@@ -227,17 +228,20 @@
           role="status"
         >
           <mosaik-card-header
-            [text]="status() === 'won' ? tr('loc.symphony.all.treasures.recovered.8e90b9') : tr('loc.symphony.expedition.ended.a5c6cb')"
+            [text]="presenter.status() === 'won' ? tr('loc.symphony.all.treasures.recovered.8e90b9') : tr('loc.symphony.expedition.ended.a5c6cb')"
           />
           <mosaik-card-content>
             <div class="flex flex-col gap-3">
               <span [mosaikTypography]="'h3'"
-                >{{ tr('loc.symphony.points.b71788', [score() | number]) }}</span
+                >{{ tr('loc.symphony.points.b71788', [presenter.score() | number]) }}</span
               >
-              <span>{{ tr('loc.symphony.of.32.treasures.recovered.0fc40b', [treasures()]) }}</span>
-              @if (terminalReason() === 'time') {
+              <span
+                >{{ tr('loc.symphony.of.32.treasures.recovered.0fc40b', [presenter.treasures()])
+                }}</span
+              >
+              @if (presenter.terminalReason() === 'time') {
               <span>{{ tr('loc.symphony.the.twenty.minutes.are.up.ff039b') }}</span> } @if
-              (terminalReason() === 'lives') {
+              (presenter.terminalReason() === 'lives') {
               <span>{{ tr('loc.symphony.harry.has.used.his.last.life.c88e64') }}</span> }
             </div>
           </mosaik-card-content>
@@ -248,15 +252,15 @@
                 [label]="tr('loc.symphony.play.again.5ef30d')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [presenterCommand]="{ click: newGameCommand }"
-                (click)="focusScreen()"
+                [presenterCommand]="{ click: presenter.newGameCommand }"
+                (click)="playfield.focus()"
               />
               <mosaik-button
                 test-id="pitfall-result-all-games"
                 [label]="tr('loc.symphony.all.games.cf2bf1')"
                 [appearance]="'outline'"
                 [variant]="'neutral'"
-                [presenterCommand]="{ click: backArcadeCommand }"
+                [presenterCommand]="{ click: presenter.backArcadeCommand }"
               />
             </div>
           </mosaik-card-actions>
@@ -267,7 +271,7 @@
         class="pointer-events-none absolute top-5 right-5 left-1/2 flex flex-col items-end gap-2"
         test-id="arcade-message"
       >
-        @switch (status()) { @case ('ready') {
+        @switch (presenter.status()) { @case ('ready') {
         <span>32 treasures. 20 minutes. Three lives.</span
         ><span>Press an arrow key to begin</span> } @case ('paused') { <span>Paused</span
         ><span>Press P to resume</span> } }
@@ -278,18 +282,18 @@
         class="sr-only"
         role="status"
         aria-live="polite"
-        [attr.data-status]="status()"
-        [attr.data-score]="score()"
-        [attr.data-lives]="lives()"
-        [attr.data-room]="room()"
-        [attr.data-treasures]="treasures()"
-        [attr.data-time]="secondsRemaining()"
+        [attr.data-status]="presenter.status()"
+        [attr.data-score]="presenter.score()"
+        [attr.data-lives]="presenter.lives()"
+        [attr.data-room]="presenter.room()"
+        [attr.data-treasures]="presenter.treasures()"
+        [attr.data-time]="presenter.secondsRemaining()"
       >
-        @if (screen() === 'game') { @switch (status()) { @case ('ready') { Pitfall is ready. Press
-        an arrow key to begin. } @case ('playing') { {{ lives() }} lives remaining. {{ treasures()
-        }} of 32 treasures recovered. } @case ('paused') { Game paused. Press P to resume. } @case
-        ('gameOver') { Game over at {{ score() }} points. } @case ('won') { All treasures recovered
-        at {{ score() }} points. } } }
+        @if (presenter.screen() === 'game') { @switch (presenter.status()) { @case ('ready') {
+        Pitfall is ready. Press an arrow key to begin. } @case ('playing') { {{ presenter.lives() }}
+        lives remaining. {{ presenter.treasures() }} of 32 treasures recovered. } @case ('paused') {
+        Game paused. Press P to resume. } @case ('gameOver') { Game over at {{ presenter.score() }}
+        points. } @case ('won') { All treasures recovered at {{ presenter.score() }} points. } } }
       </p>
     </mosaik-page-content>
   </mosaik-page>

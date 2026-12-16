@@ -1,6 +1,7 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -21,14 +22,9 @@ import { WorkConnectionsSettingsViewPresenter } from './WorkConnectionsSettingsV
     ConnectionIconPipe,
     SettingsRowComponent,
   ],
-  providers: [WorkConnectionsSettingsViewPresenter],
+  providers: [provideViewPresenter(WorkConnectionsSettingsViewPresenter)],
   templateUrl: './WorkConnectionSettingsView.html',
   styleUrl: './WorkConnectionSettingsView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WorkConnectionSettingsView {
-  // #region Fields
-  /** Actual feature-owned projections and commands. @protected @readonly */
-  protected readonly presenter = inject(WorkConnectionsSettingsViewPresenter);
-  // #endregion
-}
+export class WorkConnectionSettingsView extends View<WorkConnectionsSettingsViewPresenter> {}

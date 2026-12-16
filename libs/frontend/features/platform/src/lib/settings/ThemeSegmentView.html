@@ -4,7 +4,7 @@
     [appearance]="'soft'"
     [attr.aria-label]="tr('loc.symphony.theme.efb52e')"
   >
-    @for (option of themes; track option.value) {
+    @for (option of presenter.themes; track option.value) {
     <mosaik-segment-item
       [attr.test-id]="'theme-' + option.value"
       [label]="option.label"

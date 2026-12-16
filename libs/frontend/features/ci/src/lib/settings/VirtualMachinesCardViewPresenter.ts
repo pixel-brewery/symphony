@@ -5,6 +5,8 @@ import { ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { CI_SETTINGS_CONFIGURATION } from '../ports/CiSettingsConfigurationToken';
 import { CI_SETTINGS_CONTEXT } from '../ports/CiSettingsContextToken';
 import { CiSettingsViewPresenter } from './CiSettingsViewPresenter';
+import { localCiResourceMinimums, type ILocalCiResourceLimits } from '@symphony/domain-ci';
+import { translateLabel } from '@symphony/frontend-intl/labels';
 
 // #endregion
 
@@ -61,6 +63,47 @@ export class VirtualMachinesCardViewPresenter extends ViewPresenter {
    * @readonly
    */
   public readonly commitCustomResourcesCommand = command<void>(() => this.save());
+
+  /** The resource presets a workspace can pick, in display order. @public @readonly */
+  public readonly presets = ['compact', 'balanced', 'performance', 'custom'] as const;
+
+  /** The resources a custom preset edits, with their units and minimums. @public @readonly */
+  public readonly customResources: readonly {
+    readonly key: keyof ILocalCiResourceLimits;
+    readonly testId: string;
+    readonly label: string;
+    readonly unit: string;
+    readonly minimum: number;
+  }[] = [
+    { key: 'cpus', testId: 'cpus', label: 'CPUs', unit: ' CPUs', minimum: 2 },
+    {
+      key: 'memoryGiB',
+      testId: 'memory',
+      get label() {
+        return translateLabel('loc.symphony.labels.memory.c3963ae');
+      },
+      unit: ' GB',
+      minimum: localCiResourceMinimums.memoryGiB,
+    },
+    {
+      key: 'diskGiB',
+      testId: 'disk',
+      get label() {
+        return translateLabel('loc.symphony.labels.virtual.disk.97962ea');
+      },
+      unit: ' GB',
+      minimum: 8,
+    },
+    {
+      key: 'cacheGiB',
+      testId: 'cache',
+      get label() {
+        return translateLabel('loc.symphony.labels.shared.cache.2822f85');
+      },
+      unit: ' GB',
+      minimum: 1,
+    },
+  ];
 
   // #endregion
 

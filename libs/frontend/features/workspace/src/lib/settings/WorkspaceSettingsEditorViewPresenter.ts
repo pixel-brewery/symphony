@@ -1,6 +1,6 @@
 // #region Imports
 
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { Hydratable, ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { DIALOG_REF, DIALOG_REF_DATA } from '@pixel-brewery/mosaik-elements-angular';
 import type { ApplicationSettingsDto } from '@symphony/ipc-contracts-composition';
@@ -8,6 +8,7 @@ import { WorkspaceAvatarPicker } from '../appearance/WorkspaceAvatarPicker';
 import { WORKSPACE_CONFIGURATION } from '../ports/WorkspaceConfigurationToken';
 import { WORKSPACE_SETTINGS_CONTEXT } from '../ports/WorkspaceSettingsContextToken';
 import type { IWorkspaceSettingsEditorRequest } from './IWorkspaceSettingsEditorRequest';
+import { mosaikEventText } from '@symphony/frontend-setting';
 
 // #endregion
 
@@ -87,6 +88,20 @@ export class WorkspaceSettingsEditorViewPresenter extends Hydratable(ViewPresent
   public readonly saveCommand = command<void>(() => {
     void this.save();
   });
+
+  /**
+   * Changes once hydration finishes, so the view checks itself again on the next frame.
+   *
+   * @public
+   * @readonly
+   */
+  public readonly refreshTrigger = computed(() => (this.isHydrating() ? false : {}));
+
+  /** Reads the typed text from a Mosaik field event. @public @readonly */
+  public readonly eventText = (event: unknown): string => mosaikEventText(event) ?? '';
+
+  /** Builds the two-letter avatar text of a workspace name. @public @readonly */
+  public readonly shortCodeAccessor = (value: string): string => value.slice(0, 2).toUpperCase();
 
   // #endregion
 

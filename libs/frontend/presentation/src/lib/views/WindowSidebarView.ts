@@ -1,7 +1,8 @@
 // #region Imports
 
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import {
   TranslateDirective,
@@ -18,10 +19,10 @@ import {
   TooltipDirective,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { PaneSizeDirective, WindowSidebar } from '@symphony/frontend-core';
+import { PaneSizeDirective } from '@symphony/frontend-core';
 import { WorkspaceAvatarSourcePipe } from '@symphony/frontend-ui';
-import { PresenterViewPresenter } from '../view-presenters/PresenterViewPresenter';
 import { RunPanelView } from './RunPanelView';
+import { WindowSidebarViewPresenter } from '../view-presenters/WindowSidebarViewPresenter';
 
 // #endregion
 
@@ -56,20 +57,9 @@ import { RunPanelView } from './RunPanelView';
     TypographyDirective,
     WorkspaceAvatarSourcePipe,
   ],
+  providers: [provideViewPresenter(WindowSidebarViewPresenter)],
   templateUrl: './WindowSidebarView.html',
   styleUrl: './WindowSidebarView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WindowSidebarView {
-  // #region Fields
-
-  protected readonly presenter = inject(PresenterViewPresenter);
-
-  /** Navigation of the open screen that replaces the destinations, such as Settings. */
-  protected readonly navigationOverride = inject(WindowSidebar).content;
-
-  /** Shows the workspace short code itself instead of initials derived from it. */
-  protected readonly shortCodeAccessor = (value: string): string => value.slice(0, 2).toUpperCase();
-
-  // #endregion
-}
+export class WindowSidebarView extends View<WindowSidebarViewPresenter> {}

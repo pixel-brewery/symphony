@@ -128,9 +128,14 @@ function arrange(
     onMobileAccessChanged: () => () => undefined,
   };
   const windowRoutes: string[] = [];
+  const panelHeights: number[] = [];
   const desktop: IDesktopApi = {
     capabilities: { speechRecognition: false },
-    request: (async (method: string, payload: { route?: string }) => {
+    request: (async (method: string, payload: { route?: string; height?: number }) => {
+      if (method === 'menu-bar.resize') {
+        panelHeights.push(payload.height ?? 0);
+        return { completed: true };
+      }
       if (method === 'window.show') {
         windowRoutes.push(payload.route ?? 'current');
         return { completed: true };
@@ -197,6 +202,7 @@ function arrange(
     autonomy,
     unsubscribe,
     windowRoutes,
+    panelHeights,
     hasExecutionListener: () => listener !== undefined,
     emit: () =>
       listener?.({
@@ -233,7 +239,7 @@ describe('MenuBarViewPresenter', () => {
       'repositories.runtime.list',
     ]);
     expect(presenter.capacity()).toEqual(autonomy);
-    expect(presenter.loading()).toBe(false);
+    expect(presenter.panelLoading()).toBe(false);
     expect(presenter.error()).toBeUndefined();
     requests.length = 0;
     emit();
@@ -279,7 +285,7 @@ describe('MenuBarViewPresenter', () => {
     expect(presenter.pauseExecutionCommand.canExecute()).toBe(false);
     expect(presenter.enableAutonomyCommand.canExecute()).toBe(false);
     expect(presenter.selectedRunView()).toBe('actions');
-    expect(presenter.loading()).toBe(false);
+    expect(presenter.panelLoading()).toBe(false);
   });
 
   it('retains CI refresh scheduling only while the CI owner is selected', async () => {
@@ -424,5 +430,41 @@ describe('MenuBarViewPresenter', () => {
     presenter.selectRunViewCommand.execute('actions');
     // assert
     expect(presenter.selectedRunView()).toBe('actions');
+  });
+
+  it('sizes the panel to its bounded content height once per change', async () => {
+    // arrange
+    const { presenter, panelHeights } = arrange();
+    // act
+    presenter.resizePanelCommand.execute(420.4);
+    presenter.resizePanelCommand.execute(420.4);
+    presenter.resizePanelCommand.execute(40);
+    presenter.resizePanelCommand.execute(4000);
+    await Promise.resolve();
+    // assert
+    expect(panelHeights).toEqual([420.4, 180, 760]);
+  });
+
+  it('opens a new work item and the settings from their shortcuts only with Command alone', async () => {
+    // arrange
+    const { presenter, windowRoutes } = arrange();
+    const newWorkItem = new KeyboardEvent('keydown', { key: 'n', metaKey: true, cancelable: true });
+    const settings = new KeyboardEvent('keydown', { key: ',', metaKey: true, cancelable: true });
+    const shifted = new KeyboardEvent('keydown', {
+      key: 'N',
+      metaKey: true,
+      shiftKey: true,
+      cancelable: true,
+    });
+    // act
+    presenter.shortcutCommand.execute(newWorkItem);
+    presenter.shortcutCommand.execute(settings);
+    presenter.shortcutCommand.execute(shifted);
+    await Promise.resolve();
+    // assert
+    expect(windowRoutes).toEqual(['new-work-item', 'settings']);
+    expect(newWorkItem.defaultPrevented).toBe(true);
+    expect(settings.defaultPrevented).toBe(true);
+    expect(shifted.defaultPrevented).toBe(false);
   });
 });

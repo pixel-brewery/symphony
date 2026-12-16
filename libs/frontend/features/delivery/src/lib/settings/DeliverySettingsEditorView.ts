@@ -6,13 +6,7 @@ import {
   ApplicationDatePipe as DatePipe,
   ApplicationDecimalPipe as DecimalPipe,
 } from '@symphony/frontend-intl';
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  effect,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   ButtonComponent,
@@ -40,6 +34,7 @@ import { SettingsConditionalComponent, SettingsRowComponent } from '@symphony/fr
 import { BooleanVariantPipe } from '@symphony/frontend-ui';
 import { RepositoryValidationIssuesLabelPipe } from '../pipes/RepositoryValidationIssuesLabelPipe';
 import { DeliverySettingsEditorViewPresenter } from './DeliverySettingsEditorViewPresenter';
+import { NextFrameRefreshDirective } from '@symphony/frontend-core';
 
 // #endregion
 
@@ -48,6 +43,7 @@ import { DeliverySettingsEditorViewPresenter } from './DeliverySettingsEditorVie
   selector: 'symphony-delivery-settings-editor-view',
   host: { class: 'block' },
   imports: [
+    NextFrameRefreshDirective,
     TranslateDirective,
     BooleanVariantPipe,
     ButtonComponent,
@@ -82,18 +78,4 @@ import { DeliverySettingsEditorViewPresenter } from './DeliverySettingsEditorVie
   styleUrl: './DeliverySettingsEditorView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DeliverySettingsEditorView extends View<DeliverySettingsEditorViewPresenter> {
-  // #region Fields
-  private readonly _changeDetector = inject(ChangeDetectorRef);
-  // #endregion
-  // #region Ctor
-  /** Preserves native post-hydration sheet rendering. @public */
-  public constructor() {
-    super();
-    effect(() => {
-      if (!this.presenter.isHydrating())
-        window.requestAnimationFrame(() => this._changeDetector.detectChanges());
-    });
-  }
-  // #endregion
-}
+export class DeliverySettingsEditorView extends View<DeliverySettingsEditorViewPresenter> {}

@@ -381,6 +381,15 @@ export class TeamSettingsEditorViewPresenter extends Hydratable(ViewPresenter) {
   private readonly _previewFallback = this.createDraftProjection(() =>
     this.resolvePreviewFallback(),
   );
+
+  /**
+   * Changes once hydration finishes, so the view checks itself again on the next frame.
+   *
+   * @public
+   * @readonly
+   */
+  public readonly refreshTrigger = computed(() => (this.isHydrating() ? false : {}));
+
   // #endregion
   // #region Properties
 

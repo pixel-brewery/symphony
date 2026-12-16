@@ -1,3 +1,4 @@
+<ng-container symphonyNextFrameRefresh></ng-container>
 <ng-container *mosaikTranslate="let tr">
   @let ci = presenter.ci; @let capacity = ci.localCiCapacity(); @let locked = ci.configurationBusy()
   || !!ci.store.localCiRunningRunId();
@@ -34,7 +35,7 @@
         [attr.aria-label]="tr('loc.symphony.resource.preset.83de64')"
         (selectionChanged)="presenter.setResourcePresetCommand.execute($event)"
       >
-        @for (preset of presets; track preset) {
+        @for (preset of presenter.presets; track preset) {
         <mosaik-select-item
           [attr.test-id]="'local-ci-resource-' + preset"
           [label]="preset | localCiPresetOptionLabel: ci.localCiPreset()(preset)"
@@ -145,7 +146,7 @@
       class="grid min-w-0 grid-cols-2 gap-x-3 gap-y-2 px-2 py-1.5 max-[720px]:grid-cols-1"
       test-id="local-ci-custom-resources"
     >
-      @for (resource of customResources; track resource.key) {
+      @for (resource of presenter.customResources; track resource.key) {
       <div class="flex min-w-0 flex-col gap-0.5">
         <mosaik-text
           [mosaikTypography]="'caption'"

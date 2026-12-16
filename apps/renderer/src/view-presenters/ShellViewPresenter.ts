@@ -1,12 +1,15 @@
 // #region Imports
 
-import { inject, Injectable, Injector, signal } from '@angular/core';
+import { ViewPresenter } from '@pixel-brewery/presenter-angular';
+import { DestroyRef, inject, Injectable, Injector, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { ApplicationBootstrap } from '@symphony/frontend-core/bootstrap';
+import { DESKTOP_CLIENT } from '@symphony/frontend-core/desktop';
 
 // #endregion
 
 @Injectable()
-export class ShellViewPresenter {
+export class ShellViewPresenter extends ViewPresenter {
   // #region Fields
 
   private readonly _injector = inject(Injector);
@@ -24,10 +27,15 @@ export class ShellViewPresenter {
 
   // #region Ctor
 
-  /** @public */
+  /** Starts the startup hydration and follows the desktop shell's navigation requests. @public */
   public constructor() {
-    if (!this._isHydrating()) return;
-    void this.hydrate();
+    super();
+    if (this._isHydrating()) void this.hydrate();
+    const router = inject(Router);
+    const unsubscribe = inject(DESKTOP_CLIENT).onNavigate(
+      (path) => void router.navigateByUrl(path),
+    );
+    inject(DestroyRef).onDestroy(unsubscribe);
   }
 
   // #endregion

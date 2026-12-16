@@ -8,11 +8,7 @@ import {
   SegmentItemComponent,
   ViewSlotOutletComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
-import {
-  SettingsGroupComponent,
-  SettingsRowComponent,
-  SettingsViewSlot,
-} from '@symphony/frontend-setting';
+import { SettingsGroupComponent, SettingsRowComponent } from '@symphony/frontend-setting';
 import { AppearanceSettingsViewPresenter } from './AppearanceSettingsViewPresenter';
 import { ThemeSegmentView } from './ThemeSegmentView';
 
@@ -40,16 +36,4 @@ import { ThemeSegmentView } from './ThemeSegmentView';
   styleUrl: './AppearanceSettingsView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AppearanceSettingsView extends View<AppearanceSettingsViewPresenter> {
-  // #region Fields
-
-  /**
-   * Existing appearance extension point.
-   *
-   * @protected
-   * @readonly
-   */
-  protected readonly appearanceSlot = SettingsViewSlot.Appearance;
-
-  // #endregion
-}
+export class AppearanceSettingsView extends View<AppearanceSettingsViewPresenter> {}

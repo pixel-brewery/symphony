@@ -77,7 +77,7 @@
         [appearance]="'soft'"
         [text]="entry.workspace.shortCode"
         [src]="(entry.workspace | workspaceAvatarSource | async) ?? undefined"
-        [textAccessor]="shortCodeAccessor"
+        [textAccessor]="presenter.shortCodeAccessor"
       />
       @if (entry.workspace.enabled) {
       <span class="inline-flex items-center gap-[6px]" test-id="workspace-directory-state">

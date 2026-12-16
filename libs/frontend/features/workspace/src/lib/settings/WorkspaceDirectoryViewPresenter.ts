@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
-import { command } from '@pixel-brewery/presenter-angular';
+import { command, ViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   SettingsAlertService,
   SettingsEditorService,
@@ -26,7 +26,7 @@ const AI_ACCOUNT_KINDS: ReadonlySet<string> = new Set(['codex', 'claude', 'openc
  * @public
  */
 @Injectable()
-export class WorkspaceDirectoryViewPresenter {
+export class WorkspaceDirectoryViewPresenter extends ViewPresenter {
   // #region Fields
 
   private readonly _context = inject(WORKSPACE_SETTINGS_CONTEXT);
@@ -131,6 +131,9 @@ export class WorkspaceDirectoryViewPresenter {
   public readonly importWorkspaceCommand = command<void>(() => {
     void this.importWorkspace();
   });
+
+  /** Builds the two-letter avatar text of a workspace name. @public @readonly */
+  public readonly shortCodeAccessor = (value: string): string => value.slice(0, 2).toUpperCase();
 
   // #endregion
 

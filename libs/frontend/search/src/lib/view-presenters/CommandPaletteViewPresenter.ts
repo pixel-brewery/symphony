@@ -14,6 +14,7 @@ import { projectPaletteSections } from '../palette/projectPaletteSections';
 import { SEARCH_PROVIDERS } from '../provider/SearchProviders';
 import { CommandPalette } from '../services/CommandPalette';
 import { SearchManager } from '../services/SearchManager';
+import { resolvePaletteKeyCommand } from '../palette/resolvePaletteKeyCommand';
 
 // #endregion
 
@@ -74,6 +75,32 @@ export class CommandPaletteViewPresenter extends ViewPresenter {
     this.onExecuteOpenCommand(result ?? this.selectedResult()),
   );
   private readonly _closeCommand: Command<void> = command<void>(() => this._palette.close());
+
+  private readonly _focusRequest = signal(0);
+
+  /** Whether the window runs on macOS, which shows ⌘ instead of Ctrl+ in shortcuts. @public @readonly */
+  public readonly isMacOS = /Mac/u.test(globalThis.navigator?.platform ?? '');
+
+  /** Changes whenever the search field must take the focus back. @public @readonly */
+  public readonly focusRequest = this._focusRequest.asReadonly();
+
+  /**
+   * The palette's keyboard: arrows move the selection, Enter opens it, Escape closes the palette
+   * and keys that would leave the palette keep the focus in the search field.
+   *
+   * @public
+   * @readonly
+   */
+  public readonly keyCommand: Command<KeyboardEvent> = command<KeyboardEvent>((event) =>
+    this.onExecuteKeyCommand(event),
+  );
+
+  /** Selects the option under a pointer that actually moved. @public @readonly */
+  public readonly pointerSelectCommand: Command<readonly [event: PointerEvent, index: number]> =
+    command<readonly [event: PointerEvent, index: number]>(([event, index]) => {
+      if (event.movementX === 0 && event.movementY === 0) return;
+      this._selectCommand.execute(index);
+    });
 
   // #endregion
 
@@ -182,6 +209,28 @@ export class CommandPaletteViewPresenter extends ViewPresenter {
   // #endregion
 
   // #region Methods
+
+  private onExecuteKeyCommand(event: KeyboardEvent): void {
+    const key = resolvePaletteKeyCommand(event);
+    if (!key) return;
+    event.preventDefault();
+    switch (key) {
+      case 'next':
+      case 'previous':
+        this._moveSelectionCommand.execute(key);
+        return;
+      case 'open':
+        this._openCommand.execute(undefined);
+        return;
+      case 'close':
+        event.stopPropagation();
+        this._closeCommand.execute();
+        return;
+      case 'stay':
+        this._focusRequest.update((request) => request + 1);
+        return;
+    }
+  }
 
   private contextualResults(query: string): readonly IPaletteResult[] {
     const search = this._search;

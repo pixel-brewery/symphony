@@ -1,6 +1,6 @@
 # River Raid (Atari 2600, NTSC)
 
-A complete, local TypeScript reconstruction of the original one- and two-player game. The View owns the menu, console switches, commands and browser lifecycle directly. There is no ViewPresenter, ROM, emulator, network service or alternate game runtime.
+A complete, local TypeScript reconstruction of the original one- and two-player game. `RiverRaidViewPresenter` owns the menu, console switches, commands and sound; `RiverRaidView` is an empty View whose playfield canvas is driven by the shared `ArcadeCanvasDirective`. There is no ROM, emulator, network service or alternate game runtime.
 
 ## Sources and reconstruction
 
@@ -28,4 +28,4 @@ Original [AtariAge front-box scan](https://atariage.com/2600/boxes/b_RiverRaid_f
 
 The View follows the shared `ArcadeCanvasController`, `readArcadePalette`, `ArcadeGodModeStore` and `ArcadeLeaderboardStore` owners. The inspected private upstream application `TaskListView.ts/html` supplies the Mosaik Page/Header and Command composition. Exact companion `PageComponent`, `CardComponent` and `ButtonComponent` contracts supply the shell and menu controls. An isolated three-file View with empty SCSS adopts that composition; the game-specific canvas and View-owned simulation are intentional Arcade adaptations.
 
-Adjacent model, world, audio and View tests cover the deterministic river and checkpoints, steering/difficulty, speed, reserves, player switching, pause preservation, result deduplication and audio disposal. `apps/renderer-e2e/src/arcade-river-raid.spec.ts` exercises actual keyboard controls, both themes, menus, mute, reset, player handoff and losing all four aircraft through normal collisions in Electron.
+Adjacent model, world, audio and presenter tests cover the deterministic river and checkpoints, steering/difficulty, speed, reserves, player switching, pause preservation, result deduplication and audio disposal. `apps/renderer-e2e/src/arcade-river-raid.spec.ts` exercises actual keyboard controls, both themes, menus, mute, reset, player handoff and losing all four aircraft through normal collisions in Electron.

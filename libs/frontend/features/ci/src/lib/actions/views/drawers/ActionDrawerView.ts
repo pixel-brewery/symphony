@@ -34,6 +34,7 @@ import {
   CiLogStatusVariantPipe,
 } from '@symphony/frontend-ui';
 import { ActionDrawerViewPresenter } from '../../view-presenters/ActionDrawerViewPresenter';
+import { ActionLogRevealDirective } from '../../directives/ActionLogRevealDirective';
 
 // #endregion
 
@@ -41,6 +42,7 @@ import { ActionDrawerViewPresenter } from '../../view-presenters/ActionDrawerVie
   selector: 'symphony-action-drawer-view',
   host: { class: 'block' },
   imports: [
+    ActionLogRevealDirective,
     TranslateDirective,
     FormsModule,
     ActionStateLabelPipe,
@@ -74,31 +76,4 @@ import { ActionDrawerViewPresenter } from '../../view-presenters/ActionDrawerVie
   styleUrl: './ActionDrawerView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ActionDrawerView extends View<ActionDrawerViewPresenter> {
-  // #region Methods
-
-  /**
-   * Reveals the timeline entry for a job activated in the diagram.
-   *
-   * @param log - This drawer's scrollable log surface.
-   * @param jobId - The selected execution identifier.
-   * @public
-   */
-  public revealJob(log: HTMLElement, jobId: string): void {
-    const job = log.querySelector<HTMLElement>(
-      `[test-id="action-detail-job-${CSS.escape(jobId)}"]`,
-    );
-    if (!job) return;
-
-    job.focus({ preventScroll: true });
-    const viewport = log.getBoundingClientRect();
-    const item = job.getBoundingClientRect();
-    if (item.top < viewport.top || item.height >= viewport.height) {
-      log.scrollTop += item.top - viewport.top;
-    } else if (item.bottom > viewport.bottom) {
-      log.scrollTop += item.bottom - viewport.bottom;
-    }
-  }
-
-  // #endregion
-}
+export class ActionDrawerView extends View<ActionDrawerViewPresenter> {}

@@ -1,6 +1,6 @@
 # Pong — Atari arcade, 1972
 
-This is the original two-human-player arcade game. It is independent of the Atari 2600 and the other games in this directory. There is no computer player. `PongView` owns its menus, commands and browser lifecycle; there is no ViewPresenter.
+This is the original two-human-player arcade game. It is independent of the Atari 2600 and the other games in this directory. There is no computer player. `PongViewPresenter` owns the match, menus, commands and sound; `PongView` is an empty View whose playfield canvas is driven by the shared `ArcadeCanvasDirective`.
 
 ## Sources and reconstruction
 

@@ -2,14 +2,14 @@
   <mosaik-page
     class="flex h-full min-h-0 w-full min-w-0 flex-1 overflow-hidden"
     test-id="seaquest-view"
-    [attr.data-screen]="screen()"
+    [attr.data-screen]="presenter.screen()"
   >
     <mosaik-page-header
       [text]="tr('loc.symphony.seaquest.3ba17c')"
       [inset]="'all'"
       test-id="seaquest-header"
     >
-      @if (screen() === 'game' && canContinue()) {
+      @if (presenter.screen() === 'game' && presenter.canContinue()) {
       <div
         slot="subHeader"
         id="seaquest-controls"
@@ -27,8 +27,8 @@
         <div class="flex items-center gap-2">
           <mosaik-kbd [value]="['P']" /><span>{{ tr('loc.symphony.pause.858e4b') }}</span>
         </div>
-        @if (players().length === 2) {
-        <span>{{ tr('loc.symphony.player.3da8a3', [player()]) }}</span> }
+        @if (presenter.players().length === 2) {
+        <span>{{ tr('loc.symphony.player.3da8a3', [presenter.player()]) }}</span> }
       </div>
       }
       <mosaik-button
@@ -37,34 +37,33 @@
         [label]="tr('loc.symphony.all.games.cf2bf1')"
         [appearance]="'plain'"
         [variant]="'neutral'"
-        [presenterCommand]="{ click: backArcadeCommand }"
+        [presenterCommand]="{ click: presenter.backArcadeCommand }"
       />
       <div slot="suffix" class="flex flex-wrap items-center gap-2">
         <mosaik-button
           test-id="seaquest-sound"
-          [label]="soundMuted() ? tr('loc.symphony.sound.off.3f5d70') : tr('loc.symphony.sound.on.8c477e')"
-          [attr.aria-pressed]="!soundMuted()"
+          [label]="presenter.soundMuted() ? tr('loc.symphony.sound.off.3f5d70') : tr('loc.symphony.sound.on.8c477e')"
+          [attr.aria-pressed]="!presenter.soundMuted()"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{ click: toggleSoundCommand }"
-          (click)="enableAudio()"
+          [presenterCommand]="{ click: presenter.toggleSoundCommand }"
         />
-        @if (screen() === 'game') {
+        @if (presenter.screen() === 'game') {
         <mosaik-button
           test-id="seaquest-menu"
           [label]="tr('loc.symphony.menu.99af66')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{ click: menuCommand }"
+          [presenterCommand]="{ click: presenter.menuCommand }"
         />
-        @if (canContinue()) {
+        @if (presenter.canContinue()) {
         <mosaik-button
           test-id="seaquest-pause"
-          [label]="status() === 'paused' ? tr('loc.symphony.resume.d640c7') : tr('loc.symphony.pause.858e4b')"
+          [label]="presenter.status() === 'paused' ? tr('loc.symphony.resume.d640c7') : tr('loc.symphony.pause.858e4b')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{ click: togglePauseCommand }"
-          (click)="focusScreen()"
+          [presenterCommand]="{ click: presenter.togglePauseCommand }"
+          (click)="playfield.focus()"
         />
         }
         <mosaik-button
@@ -72,8 +71,8 @@
           [label]="tr('loc.symphony.new.game.946ed7')"
           [appearance]="'outline'"
           [variant]="'primary'"
-          [presenterCommand]="{ click: resetCommand }"
-          (click)="focusScreen()"
+          [presenterCommand]="{ click: presenter.resetCommand }"
+          (click)="playfield.focus()"
         />
         }
       </div>
@@ -84,39 +83,41 @@
       test-id="seaquest-playfield"
     >
       <canvas
-        #playfieldCanvas
+        #playfield="symphonyArcadeCanvas"
+        [symphonyArcadeCanvas]="presenter.canvas"
+        [symphonyArcadeCanvasInputsReleased]="presenter.inputsReleased()"
         test-id="seaquest-screen"
         class="absolute inset-0 block h-full w-full"
-        [attr.tabindex]="screen() === 'game' ? 0 : -1"
+        [attr.tabindex]="presenter.screen() === 'game' ? 0 : -1"
         role="img"
         [attr.aria-label]="tr('loc.symphony.seaquest.ocean.arrow.keys.or.wasd.move.down.dives.up.8e1191')"
-        [attr.aria-describedby]="screen() === 'game' && canContinue() ? 'seaquest-controls' : null"
-        (click)="focusScreen()"
+        [attr.aria-describedby]="presenter.screen() === 'game' && presenter.canContinue() ? 'seaquest-controls' : null"
+        (click)="playfield.focus()"
       ></canvas>
       <span
         class="sr-only"
         test-id="seaquest-status"
-        [attr.data-state]="status()"
-        [attr.data-status]="status()"
-        [attr.data-score]="score()"
-        [attr.data-divers]="divers()"
-        [attr.data-oxygen]="oxygen()"
-        [attr.data-level]="level()"
-        [attr.data-player]="player()"
-        >{{ tr('loc.symphony.player.points.divers.oxygen.of.64.83ee4d', [player(), score() | number,
-        divers(), oxygen()]) }}</span
+        [attr.data-state]="presenter.status()"
+        [attr.data-status]="presenter.status()"
+        [attr.data-score]="presenter.score()"
+        [attr.data-divers]="presenter.divers()"
+        [attr.data-oxygen]="presenter.oxygen()"
+        [attr.data-level]="presenter.level()"
+        [attr.data-player]="presenter.player()"
+        >{{ tr('loc.symphony.player.points.divers.oxygen.of.64.83ee4d', [presenter.player(),
+        presenter.score() | number, presenter.divers(), presenter.oxygen()]) }}</span
       >
-      @if (!screenAvailable()) {
+      @if (!presenter.screenAvailable()) {
       <div class="absolute inset-x-4 top-4" role="alert">
         <mosaik-text
           [text]="tr('loc.symphony.the.playfield.could.not.be.loaded.return.to.arcade.a.42eb0f')"
           [wrap]="true"
         />
       </div>
-      } @if (screen() !== 'game') {
+      } @if (presenter.screen() !== 'game') {
       <div class="absolute inset-0 flex items-start justify-center overflow-y-auto p-4 sm:p-8">
         <mosaik-card class="my-auto w-full max-w-2xl shrink-0">
-          @if (screen() === 'intro') {
+          @if (presenter.screen() === 'intro') {
           <mosaik-card-header
             [text]="tr('loc.symphony.seaquest.3ba17c')"
             [subText]="tr('loc.symphony.steve.cartwright.activision.1983.309cf8')"
@@ -134,11 +135,11 @@
                 [mosaikTypography]="'body2'"
               />
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <mosaik-form-field [fieldState]="setupForm.players()"
+                <mosaik-form-field [fieldState]="presenter.setupForm.players()"
                   ><mosaik-select
                     test-id="seaquest-players"
                     [label]="tr('loc.symphony.players.84e12a')"
-                    [formField]="setupForm.players"
+                    [formField]="presenter.setupForm.players"
                     ><mosaik-select-item
                       test-id="seaquest-players-1"
                       [label]="tr('loc.symphony.1.solo.e8fe50')"
@@ -147,23 +148,23 @@
                       [label]="tr('loc.symphony.2.alternating.turns.598434')"
                       [value]="'2'" /></mosaik-select
                 ></mosaik-form-field>
-                <mosaik-form-field [fieldState]="setupForm.difficultyA()"
+                <mosaik-form-field [fieldState]="presenter.setupForm.difficultyA()"
                   ><mosaik-select
                     test-id="seaquest-difficulty-a"
-                    [label]="selectedPlayers() === 1 ? tr('loc.symphony.fire.speed.e8b70c') : tr('loc.symphony.player.1.fire.speed.ac8bfd')"
-                    [formField]="setupForm.difficultyA"
+                    [label]="presenter.selectedPlayers() === 1 ? tr('loc.symphony.fire.speed.e8b70c') : tr('loc.symphony.player.1.fire.speed.ac8bfd')"
+                    [formField]="presenter.setupForm.difficultyA"
                     ><mosaik-select-item
                       [label]="tr('loc.symphony.b.fast.1f8093')"
                       [value]="'B'" /><mosaik-select-item
                       [label]="tr('loc.symphony.a.slow.f1f26a')"
                       [value]="'A'" /></mosaik-select
                 ></mosaik-form-field>
-                @if (selectedPlayers() === 2) {
-                <mosaik-form-field [fieldState]="setupForm.difficultyB()"
+                @if (presenter.selectedPlayers() === 2) {
+                <mosaik-form-field [fieldState]="presenter.setupForm.difficultyB()"
                   ><mosaik-select
                     test-id="seaquest-difficulty-b"
                     [label]="tr('loc.symphony.player.2.fire.speed.eb2bbe')"
-                    [formField]="setupForm.difficultyB"
+                    [formField]="presenter.setupForm.difficultyB"
                     ><mosaik-select-item
                       [label]="tr('loc.symphony.b.fast.1f8093')"
                       [value]="'B'" /><mosaik-select-item
@@ -181,31 +182,31 @@
           </mosaik-card-content>
           <mosaik-card-actions
             ><div class="flex flex-wrap gap-2">
-              @if (canContinue()) {
+              @if (presenter.canContinue()) {
               <mosaik-button
                 test-id="seaquest-resume"
                 [label]="tr('loc.symphony.continue.31fbef')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [presenterCommand]="{ click: resumeCommand }"
-                (click)="focusScreen()"
+                [presenterCommand]="{ click: presenter.resumeCommand }"
+                (click)="playfield.focus()"
               />
               }
               <mosaik-button
                 test-id="seaquest-start"
-                [label]="canContinue() ? tr('loc.symphony.new.game.946ed7') : tr('loc.symphony.play.436e61')"
+                [label]="presenter.canContinue() ? tr('loc.symphony.new.game.946ed7') : tr('loc.symphony.play.436e61')"
                 [iconName]="'play'"
-                [appearance]="canContinue() ? 'outline' : 'solid'"
+                [appearance]="presenter.canContinue() ? 'outline' : 'solid'"
                 [variant]="'primary'"
-                [presenterCommand]="{ click: newGameCommand }"
-                (click)="focusScreen()"
+                [presenterCommand]="{ click: presenter.newGameCommand }"
+                (click)="playfield.focus()"
               />
               <mosaik-button
                 test-id="seaquest-instructions"
                 [label]="tr('loc.symphony.how.to.play.13a6b2')"
                 [appearance]="'plain'"
                 [variant]="'neutral'"
-                [presenterCommand]="{ click: instructionsCommand }"
+                [presenterCommand]="{ click: presenter.instructionsCommand }"
               /></div
           ></mosaik-card-actions>
           } @else {
@@ -258,25 +259,25 @@
               [label]="tr('loc.symphony.back.76900f')"
               [appearance]="'outline'"
               [variant]="'neutral'"
-              [presenterCommand]="{ click: menuCommand }"
+              [presenterCommand]="{ click: presenter.menuCommand }"
           /></mosaik-card-actions>
           }
         </mosaik-card>
       </div>
-      } @else if (status() === 'gameOver' || status() === 'completed') {
+      } @else if (presenter.status() === 'gameOver' || presenter.status() === 'completed') {
       <div
         class="absolute inset-0 flex items-start justify-center overflow-y-auto p-4 sm:p-8"
         role="status"
       >
         <mosaik-card class="my-auto w-full max-w-lg shrink-0" test-id="seaquest-results">
           <mosaik-card-header
-            [text]="status() === 'completed' ? tr('loc.symphony.maximum.score.reached.a47fbe') : tr('loc.symphony.game.over.8690cf')"
+            [text]="presenter.status() === 'completed' ? tr('loc.symphony.maximum.score.reached.a47fbe') : tr('loc.symphony.game.over.8690cf')"
           />
           <mosaik-card-content
             ><div class="flex flex-col gap-3">
-              @for (result of players(); track result.player) {
+              @for (result of presenter.players(); track result.player) {
               <div class="flex flex-col gap-1">
-                @if (players().length === 2) {
+                @if (presenter.players().length === 2) {
                 <span>{{ tr('loc.symphony.player.3da8a3', [result.player]) }}</span> }<span
                   [mosaikTypography]="'h3'"
                   >{{ tr('loc.symphony.points.b71788', [result.score | number]) }}</span
@@ -296,14 +297,14 @@
                 [label]="tr('loc.symphony.play.again.5ef30d')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [presenterCommand]="{ click: resetCommand }"
-                (click)="focusScreen()"
+                [presenterCommand]="{ click: presenter.resetCommand }"
+                (click)="playfield.focus()"
               /><mosaik-button
                 test-id="seaquest-results-arcade"
                 [label]="tr('loc.symphony.all.games.cf2bf1')"
                 [appearance]="'plain'"
                 [variant]="'neutral'"
-                [presenterCommand]="{ click: backArcadeCommand }"
+                [presenterCommand]="{ click: presenter.backArcadeCommand }"
               /></div
           ></mosaik-card-actions>
         </mosaik-card>

@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, effect, inject, Injectable } from '@angular/core';
-import { command, type Command } from '@pixel-brewery/presenter-angular';
+import { command, type Command, ViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   SETTINGS_WORKSPACE_CONTEXT,
   SettingsAlertService,
@@ -33,7 +33,7 @@ import { translateLabel } from '@symphony/frontend-intl/labels';
  * @public
  */
 @Injectable()
-export class TeamSettingsViewPresenter {
+export class TeamSettingsViewPresenter extends ViewPresenter {
   // #region Fields
   /** Bounded Team settings and optional runtime operations. @public @readonly */
   public readonly store = inject(TEAM_SETTINGS_CONTEXT);
@@ -100,10 +100,23 @@ export class TeamSettingsViewPresenter {
     IWorkspaceOrganizationView['agents'][number]
   > = command((agent) => void this.onExecuteConfirmRemoveAgentCommand(agent));
 
+  /**
+   * Changes whenever the selected workspace's organization projection changes, so the card checks
+   * itself once more on the next frame; `false` while no workspace is selected.
+   *
+   * @public
+   * @readonly
+   */
+  public readonly refreshTrigger = computed(() => {
+    const workspace = this.workspace();
+    return workspace ? [this._workspaceOrganization()(workspace.id)] : false;
+  });
+
   // #endregion
   // #region Ctor
   /** Starts only projections required by the mounted Team card. @public */
   public constructor() {
+    super();
     effect(() => {
       if (!this.store.aiAvailable) return;
       const settings = this.store.settings();

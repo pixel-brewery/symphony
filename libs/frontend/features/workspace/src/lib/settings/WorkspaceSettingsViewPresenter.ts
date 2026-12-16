@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
-import { command } from '@pixel-brewery/presenter-angular';
+import { command, ViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   createImmediateSetting,
   mosaikEventValue,
@@ -32,7 +32,7 @@ const STORAGE_LIMIT_RANGE = { min: 2, max: 1024 } as const;
  * @public
  */
 @Injectable()
-export class WorkspaceSettingsViewPresenter {
+export class WorkspaceSettingsViewPresenter extends ViewPresenter {
   // #region Fields
 
   private readonly _context = inject(WORKSPACE_SETTINGS_CONTEXT);

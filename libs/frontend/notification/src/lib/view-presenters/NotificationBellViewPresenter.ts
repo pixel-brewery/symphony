@@ -1,10 +1,12 @@
 // #region Imports
 
+import { ViewPresenter } from '@pixel-brewery/presenter-angular';
 import { DestroyRef, inject, Injectable } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { NotificationCentre } from '../state/NotificationCentre';
+import type { ConnectedPosition } from '@angular/cdk/overlay';
 
 // #endregion
 
@@ -17,7 +19,7 @@ const OPEN_QUERY_PARAMETER = 'notifications';
  * @public
  */
 @Injectable()
-export class NotificationBellViewPresenter {
+export class NotificationBellViewPresenter extends ViewPresenter {
   // #region Fields
 
   private readonly _router = inject(Router);
@@ -38,6 +40,18 @@ export class NotificationBellViewPresenter {
    */
   public readonly isOpen = this.centre.isOpen;
 
+  /** Opens the notification panel above the bell, aligned to its end edge. @public @readonly */
+  public readonly positions: ConnectedPosition[] = [
+    {
+      originX: 'end',
+      originY: 'top',
+      overlayX: 'end',
+      overlayY: 'bottom',
+      offsetX: 4,
+      offsetY: -8,
+    },
+  ];
+
   // #endregion
 
   // #region Ctor
@@ -48,6 +62,7 @@ export class NotificationBellViewPresenter {
    * @public
    */
   public constructor() {
+    super();
     this.centre.connect();
     this._router.events
       .pipe(

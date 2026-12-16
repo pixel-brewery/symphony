@@ -1,6 +1,7 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   ButtonComponent,
@@ -38,21 +39,9 @@ import { WorkspaceSettingsViewPresenter } from './WorkspaceSettingsViewPresenter
     StorageBreakdownComponent,
     ToggleSwitchComponent,
   ],
-  providers: [WorkspaceSettingsViewPresenter],
+  providers: [provideViewPresenter(WorkspaceSettingsViewPresenter)],
   templateUrl: './WorkspaceAdministrationCardView.html',
   styleUrl: './WorkspaceAdministrationCardView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WorkspaceAdministrationCardView {
-  // #region Fields
-
-  /**
-   * Workspace-owned state and actions.
-   *
-   * @protected
-   * @readonly
-   */
-  protected readonly presenter = inject(WorkspaceSettingsViewPresenter);
-
-  // #endregion
-}
+export class WorkspaceAdministrationCardView extends View<WorkspaceSettingsViewPresenter> {}

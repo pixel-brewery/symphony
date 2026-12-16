@@ -14,6 +14,7 @@ import { ReiconAliases } from '@pixel-brewery/mosaik-elements-foundation/icons/r
 import { WorkspaceAvatarValidator } from '@symphony/domain-workspace';
 import type { ApplicationSettingsDto } from '@symphony/ipc-contracts-composition';
 import type { IWorkspaceAvatarSelection } from './IWorkspaceAvatarSelection';
+import { mosaikEventText } from '@symphony/frontend-setting';
 
 // #endregion
 
@@ -158,6 +159,9 @@ export class WorkspaceAvatarDialogViewPresenter extends ViewPresenter {
     () => this._dialog.close(Cancel.positive(this.selection())),
     computed(() => this.error() === undefined),
   );
+
+  /** Reads the typed text from a Mosaik field event. @public @readonly */
+  public readonly eventText = (event: unknown): string => mosaikEventText(event) ?? '';
 
   // #endregion
 }

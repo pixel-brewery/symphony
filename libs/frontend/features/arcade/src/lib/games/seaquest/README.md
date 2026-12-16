@@ -50,9 +50,10 @@ All drawing resolves only the six public Mosaik scheme tones through the shared
 Player, enemy, diver, explosion, reserve, rescued-diver, score, oxygen-label, reef
 and copyright pixels come from the disassembly. The diver raster reconstructs the
 original BALL motion/size tables. Public Mosaik Page, Card, Select, Button and Kbd
-components provide setup and instructions. The OnPush three-file View owns commands,
-lifecycle and menu state directly, reusing `ArcadeCanvasController` and
-`ArcadeGodModeStore`; there is no game presenter or separate leaderboard.
+components provide setup and instructions. `SeaquestViewPresenter` owns commands,
+sound and menu state, reusing `ArcadeGodModeStore`; the empty OnPush `SeaquestView`
+drives its playfield through the shared `ArcadeCanvasDirective` and
+`ArcadeCanvasController`. There is no separate leaderboard.
 
 The audio sequencer transcribes AUDC/AUDF/AUDV values and shares the existing pure
 TIA synthesizer. The original two channels retain replacement priority for shots,
@@ -79,7 +80,7 @@ were inspected and score/reserve contrast was corrected to the foreground tone.
 Adjacent model tests exercise movement, missile depth and A/B speeds, actual diver
 pixel pickup, six-diver and early-surface scoring, oxygen death, the surface patrol,
 independent alternating players, reserve awards, score saturation, pause and God
-mode. Adjacent View tests cover menu preservation, console-option/reset semantics,
+mode. Presenter tests cover menu preservation, console-option/reset semantics,
 once-only player results and browser lifecycle; audio tests cover register data and
 browser channel lifecycle. The Electron acceptance journey uses real keys to dive,
 fire, surface empty, hand control to player two, reset and leave the route.

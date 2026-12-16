@@ -93,6 +93,14 @@ export class FeedbackSettingsEditorViewPresenter extends Hydratable(ViewPresente
   /** Closes the draft without persisting it. @public @readonly */
   public readonly closeCommand = command<void>(() => this._dialogRef.close());
 
+  /**
+   * Changes once hydration finishes, so the view checks itself again on the next frame.
+   *
+   * @public
+   * @readonly
+   */
+  public readonly refreshTrigger = computed(() => (this.isHydrating() ? false : {}));
+
   // #endregion
 
   // #region Methods

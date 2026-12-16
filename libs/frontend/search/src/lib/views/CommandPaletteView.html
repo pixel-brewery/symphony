@@ -1,5 +1,6 @@
 <ng-container *mosaikTranslate="let tr">
   <mosaik-backdrop
+    symphonyRestoreFocus
     part="palette-backdrop"
     test-id="command-palette-backdrop"
     class="absolute inset-0"
@@ -16,11 +17,12 @@
       [attr.aria-label]="tr('loc.symphony.command.palette.0347f7')"
       class="pointer-events-auto flex max-h-full w-[640px] max-w-full"
       [elevation]="'extrabold'"
-      (keydown)="onKeydown($event)"
+      (keydown)="presenter.keyCommand.execute($event)"
     >
       <div slot="header" class="flex min-w-0 flex-1 items-center gap-1 py-[10px] pr-[18px] pl-1">
         <mosaik-searchbox
           part="palette-search"
+          [symphonyFocusRequest]="presenter.focusRequest()"
           test-id="command-palette-search"
           class="min-w-0 flex-1"
           [appearance]="'plain'"
@@ -65,7 +67,8 @@
           [attr.test-id]="'command-palette-option-' + result.id"
           tabindex="-1"
           [attr.aria-selected]="presenter.selectedIndex() === section.offset + row"
-          (pointermove)="onPointerMove($event, section.offset + row)"
+          [symphonyScrollIntoView]="presenter.selectedIndex() === section.offset + row"
+          (pointermove)="presenter.pointerSelectCommand.execute([$event, section.offset + row])"
           (mousedown)="$event.preventDefault()"
           (click)="presenter.openCommand.execute(result)"
           (keydown.enter)="$event.stopPropagation(); presenter.openCommand.execute(result)"
@@ -88,7 +91,7 @@
           </div>
           @if (result.shortcut) {
           <mosaik-kbd part="palette-key" class="flex-none"
-            >{{ isMacOS ? '⌘' : 'Ctrl+' }}{{ result.shortcut }}</mosaik-kbd
+            >{{ presenter.isMacOS ? '⌘' : 'Ctrl+' }}{{ result.shortcut }}</mosaik-kbd
           >
           } @else if (presenter.selectedIndex() === section.offset + row) {
           <mosaik-kbd part="palette-key" class="flex-none" aria-hidden="true">↵</mosaik-kbd>

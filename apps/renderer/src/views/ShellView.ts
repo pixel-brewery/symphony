@@ -1,7 +1,8 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
 import { ShellViewPresenter } from '../view-presenters/ShellViewPresenter';
 import { TranslateDirective } from '@pixel-brewery/mosaik-elements-angular';
 
@@ -11,26 +12,9 @@ import { TranslateDirective } from '@pixel-brewery/mosaik-elements-angular';
   selector: 'symphony-shell',
   host: { class: 'block' },
   imports: [TranslateDirective, RouterOutlet],
-  providers: [ShellViewPresenter],
+  providers: [provideViewPresenter(ShellViewPresenter)],
   templateUrl: './ShellView.html',
   styleUrl: './ShellView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ShellView {
-  // #region Fields
-
-  protected readonly presenter = inject(ShellViewPresenter);
-
-  // #endregion
-
-  // #region Ctor
-
-  public constructor() {
-    const router = inject(Router);
-    const destroyRef = inject(DestroyRef);
-    const unsubscribe = window.desktop.onNavigate((path) => void router.navigateByUrl(path));
-    destroyRef.onDestroy(unsubscribe);
-  }
-
-  // #endregion
-}
+export class ShellView extends View<ShellViewPresenter> {}

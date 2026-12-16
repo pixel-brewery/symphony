@@ -140,13 +140,13 @@ personal to this browser profile, not shared online.
 - `records/` retains the Pitfall record schema used to validate legacy persisted runs.
 - `leaderboard/` at the Arcade feature root owns validation, migration and ranking
   for finished results from all games through injected storage.
-- `views/` owns commands, menus, progress, the active expedition and Mosaik
-  composition directly in `PitfallView`, together with the shared canvas
-  controller and animation/audio lifecycle. The game deliberately has no
-  separate ViewPresenter.
+- `view-presenters/` owns commands, menus, progress, the active expedition and the
+  audio lifecycle in `PitfallViewPresenter`, together with the canvas binding.
+- `views/` holds the Mosaik composition in the empty `PitfallView`, whose playfield
+  canvas is driven by the shared `ArcadeCanvasDirective`.
 
-Adjacent model and leaderboard-store specs cover world generation, gameplay transitions
-and persistence behavior. The Electron journey is
+Adjacent model, ViewPresenter and leaderboard-store specs cover world generation,
+gameplay transitions, menus, result recording and persistence behavior. The Electron journey is
 `apps/renderer-e2e/src/arcade-pitfall.spec.ts`; the route parity decisions are in
 `docs/architecture/frontend-reference/README.md`. Verification should cover the
 selection-to-game path, waiting start, controls, menus, restart, focus suspension,

@@ -84,7 +84,7 @@
           [attr.aria-label]="'Search icons'"
           [value]="presenter.search()"
           [placeholder]="'Search icons'"
-          (input)="presenter.searchCommand.execute(eventText($event))"
+          (input)="presenter.searchCommand.execute(presenter.eventText($event))"
           (cleared)="presenter.searchCommand.execute('')"
         />
         <div class="grid grid-cols-6 gap-1 sm:grid-cols-10">
@@ -125,7 +125,7 @@
             [attr.aria-label]="'Paste an emoji'"
             [value]="presenter.emoji()"
             [required]="true"
-            (input)="presenter.selectEmojiCommand.execute(eventText($event))"
+            (input)="presenter.selectEmojiCommand.execute(presenter.eventText($event))"
           />
         </mosaik-form-field>
         } @case ('monogram') {
@@ -139,7 +139,7 @@
             [attr.aria-label]="'Letters'"
             [value]="presenter.monogram()"
             [required]="true"
-            (input)="presenter.setMonogramCommand.execute(eventText($event))"
+            (input)="presenter.setMonogramCommand.execute(presenter.eventText($event))"
           />
         </mosaik-form-field>
         } } @if (presenter.error() === 'icon' || presenter.error() === 'color') {

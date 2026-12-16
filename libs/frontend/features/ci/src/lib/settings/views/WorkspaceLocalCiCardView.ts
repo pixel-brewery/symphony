@@ -1,13 +1,8 @@
 // #region Imports
 
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  effect,
-  inject,
-  input,
-} from '@angular/core';
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { NextFrameRefreshDirective } from '@symphony/frontend-core';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -25,8 +20,7 @@ import {
   SettingsGroupComponent,
   SettingsRowComponent,
 } from '@symphony/frontend-setting';
-import type { ApplicationSettingsDto } from '@symphony/ipc-contracts-composition';
-import { CiSettingsViewPresenter } from '../CiSettingsViewPresenter';
+import { WorkspaceLocalCiCardViewPresenter } from '../WorkspaceLocalCiCardViewPresenter';
 
 // #endregion
 
@@ -42,6 +36,7 @@ import { CiSettingsViewPresenter } from '../CiSettingsViewPresenter';
   selector: 'symphony-workspace-local-ci-card',
   host: { class: 'block' },
   imports: [
+    NextFrameRefreshDirective,
     TranslateDirective,
     AvatarComponent,
     ButtonComponent,
@@ -56,33 +51,9 @@ import { CiSettingsViewPresenter } from '../CiSettingsViewPresenter';
     ToggleSwitchComponent,
     TypographyDirective,
   ],
+  providers: [provideViewPresenter(WorkspaceLocalCiCardViewPresenter)],
   templateUrl: './WorkspaceLocalCiCardView.html',
   styleUrl: './WorkspaceLocalCiCardView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WorkspaceLocalCiCardView {
-  // #region Fields
-
-  /**
-   * The workspace.
-   *
-   * @public
-   * @readonly
-   */
-  public readonly workspace = input.required<ApplicationSettingsDto['workspaces'][number]>();
-  protected readonly presenter = inject(CiSettingsViewPresenter);
-  private readonly _changeDetector = inject(ChangeDetectorRef);
-
-  // #endregion
-
-  // #region Ctor
-
-  public constructor() {
-    effect(() => {
-      this.presenter.workspaceLocalCiEnabled()(this.workspace().id);
-      window.requestAnimationFrame(() => this._changeDetector.detectChanges());
-    });
-  }
-
-  // #endregion
-}
+export class WorkspaceLocalCiCardView extends View<WorkspaceLocalCiCardViewPresenter> {}

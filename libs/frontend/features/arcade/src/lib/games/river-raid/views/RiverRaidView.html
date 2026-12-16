@@ -2,14 +2,14 @@
   <mosaik-page
     class="flex h-full min-h-0 w-full min-w-0 flex-1 overflow-hidden"
     test-id="river-raid-view"
-    [attr.data-screen]="screen()"
+    [attr.data-screen]="presenter.screen()"
   >
     <mosaik-page-header
       [text]="tr('loc.symphony.river.raid.d4eb46')"
       [inset]="'all'"
       test-id="river-raid-header"
     >
-      @if (screen() === 'game' && status() !== 'ended') {
+      @if (presenter.screen() === 'game' && presenter.status() !== 'ended') {
       <div
         slot="subHeader"
         id="river-raid-controls"
@@ -40,34 +40,33 @@
         [label]="tr('loc.symphony.all.games.cf2bf1')"
         [appearance]="'plain'"
         [variant]="'neutral'"
-        [presenterCommand]="{click: backArcadeCommand}"
+        [presenterCommand]="{click: presenter.backArcadeCommand}"
       />
       <div slot="suffix" class="flex flex-wrap items-center gap-2">
         <mosaik-button
           test-id="river-raid-sound"
-          [label]="soundMuted() ? tr('loc.symphony.sound.off.3f5d70') : tr('loc.symphony.sound.on.8c477e')"
-          [attr.aria-pressed]="!soundMuted()"
+          [label]="presenter.soundMuted() ? tr('loc.symphony.sound.off.3f5d70') : tr('loc.symphony.sound.on.8c477e')"
+          [attr.aria-pressed]="!presenter.soundMuted()"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{click: toggleSoundCommand}"
-          (click)="enableAudio()"
+          [presenterCommand]="{click: presenter.toggleSoundCommand}"
         />
-        @if (screen() === 'game') {
+        @if (presenter.screen() === 'game') {
         <mosaik-button
           test-id="river-raid-menu"
           [label]="tr('loc.symphony.menu.99af66')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{click: menuCommand}"
+          [presenterCommand]="{click: presenter.menuCommand}"
         />
-        @if (status() !== 'ended') {
+        @if (presenter.status() !== 'ended') {
         <mosaik-button
           test-id="river-raid-pause"
-          [label]="status() === 'paused' ? tr('loc.symphony.resume.d640c7') : tr('loc.symphony.pause.858e4b')"
+          [label]="presenter.status() === 'paused' ? tr('loc.symphony.resume.d640c7') : tr('loc.symphony.pause.858e4b')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{click: togglePauseCommand}"
-          (click)="focusScreen()"
+          [presenterCommand]="{click: presenter.togglePauseCommand}"
+          (click)="playfield.focus()"
         />
         }
         <mosaik-button
@@ -76,8 +75,8 @@
           [iconName]="'play'"
           [appearance]="'outline'"
           [variant]="'primary'"
-          [presenterCommand]="{click: newGameCommand}"
-          (click)="focusScreen()"
+          [presenterCommand]="{click: presenter.newGameCommand}"
+          (click)="playfield.focus()"
         />
         }
       </div>
@@ -88,37 +87,40 @@
       test-id="river-raid-playfield"
     >
       <canvas
-        #playfieldCanvas
+        #playfield="symphonyArcadeCanvas"
+        [symphonyArcadeCanvas]="presenter.canvas"
+        [symphonyArcadeCanvasInputsReleased]="presenter.inputsReleased()"
         test-id="river-raid-screen"
         class="absolute inset-0 block h-full w-full"
-        [attr.tabindex]="screen() === 'game' ? 0 : -1"
+        [attr.tabindex]="presenter.screen() === 'game' ? 0 : -1"
         role="img"
         [attr.aria-label]="tr('loc.symphony.river.raid.river.playfield.arrow.keys.bank.and.chang.b1de06')"
-        [attr.aria-describedby]="screen() === 'game' ? 'river-raid-controls' : null"
-        (click)="focusScreen()"
+        [attr.aria-describedby]="presenter.screen() === 'game' ? 'river-raid-controls' : null"
+        (click)="playfield.focus()"
       ></canvas>
       <span
         class="sr-only"
         test-id="river-raid-status"
-        [attr.data-status]="status()"
-        [attr.data-score]="score()"
-        [attr.data-player]="player()"
-        [attr.data-fuel]="fuel()"
-        [attr.data-level]="level()"
-        >{{ tr('loc.symphony.player.points.section.fuel.percent.000325', [player(), score() |
-        number, level(), fuel() * 100 | number:'1.0-0']) }}</span
+        [attr.data-status]="presenter.status()"
+        [attr.data-score]="presenter.score()"
+        [attr.data-player]="presenter.player()"
+        [attr.data-fuel]="presenter.fuel()"
+        [attr.data-level]="presenter.level()"
+        >{{ tr('loc.symphony.player.points.section.fuel.percent.000325', [presenter.player(),
+        presenter.score() | number, presenter.level(), presenter.fuel() * 100 | number:'1.0-0'])
+        }}</span
       >
-      @if (!screenAvailable()) {
+      @if (!presenter.screenAvailable()) {
       <div class="absolute inset-x-4 top-4" role="alert">
         <mosaik-text
           [text]="tr('loc.symphony.the.playfield.could.not.be.loaded.return.to.arcade.a.42eb0f')"
           [wrap]="true"
         />
       </div>
-      } @if (screen() !== 'game') {
+      } @if (presenter.screen() !== 'game') {
       <div class="absolute inset-0 flex items-start justify-center overflow-y-auto p-4 sm:p-8">
         <mosaik-card class="my-auto w-full max-w-2xl shrink-0">
-          @switch (screen()) { @case ('intro') {
+          @switch (presenter.screen()) { @case ('intro') {
           <mosaik-card-header
             [text]="'River Raid'"
             [subText]="'An assault flight by Carol Shaw · 1982'"
@@ -141,19 +143,19 @@
                   <mosaik-button
                     test-id="river-raid-one-player"
                     [label]="'1 player'"
-                    [appearance]="playerCount() === 1 ? 'solid' : 'outline'"
+                    [appearance]="presenter.playerCount() === 1 ? 'solid' : 'outline'"
                     [variant]="'primary'"
-                    [attr.aria-pressed]="playerCount() === 1"
-                    [presenterCommand]="{click: playersCommand}"
+                    [attr.aria-pressed]="presenter.playerCount() === 1"
+                    [presenterCommand]="{click: presenter.playersCommand}"
                     [presenterCommandParameter]="1"
                   />
                   <mosaik-button
                     test-id="river-raid-two-players"
                     [label]="'2 players · taking turns'"
-                    [appearance]="playerCount() === 2 ? 'solid' : 'outline'"
+                    [appearance]="presenter.playerCount() === 2 ? 'solid' : 'outline'"
                     [variant]="'primary'"
-                    [attr.aria-pressed]="playerCount() === 2"
-                    [presenterCommand]="{click: playersCommand}"
+                    [attr.aria-pressed]="presenter.playerCount() === 2"
+                    [presenterCommand]="{click: presenter.playersCommand}"
                     [presenterCommandParameter]="2"
                   />
                 </div>
@@ -164,19 +166,19 @@
                 >
                 <mosaik-button
                   test-id="river-raid-difficulty-one"
-                  [label]="difficulty()[0] === 'b' ? 'Player 1 · B · guided missiles' : 'Player 1 · A · straight missiles'"
+                  [label]="presenter.difficulty()[0] === 'b' ? 'Player 1 · B · guided missiles' : 'Player 1 · A · straight missiles'"
                   [appearance]="'outline'"
                   [variant]="'neutral'"
-                  [presenterCommand]="{click: difficultyCommand}"
+                  [presenterCommand]="{click: presenter.difficultyCommand}"
                   [presenterCommandParameter]="0"
                 />
-                @if (playerCount() === 2) {
+                @if (presenter.playerCount() === 2) {
                 <mosaik-button
                   test-id="river-raid-difficulty-two"
-                  [label]="difficulty()[1] === 'b' ? 'Player 2 · B · guided missiles' : 'Player 2 · A · straight missiles'"
+                  [label]="presenter.difficulty()[1] === 'b' ? 'Player 2 · B · guided missiles' : 'Player 2 · A · straight missiles'"
                   [appearance]="'outline'"
                   [variant]="'neutral'"
-                  [presenterCommand]="{click: difficultyCommand}"
+                  [presenterCommand]="{click: presenter.difficultyCommand}"
                   [presenterCommandParameter]="1"
                 />
                 }
@@ -185,31 +187,31 @@
           </mosaik-card-content>
           <mosaik-card-actions
             ><div class="flex flex-wrap gap-2">
-              @if (canContinue()) {
+              @if (presenter.canContinue()) {
               <mosaik-button
                 test-id="river-raid-resume"
                 [label]="'Continue'"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [presenterCommand]="{click: resumeCommand}"
-                (click)="focusScreen()"
+                [presenterCommand]="{click: presenter.resumeCommand}"
+                (click)="playfield.focus()"
               />
               }
               <mosaik-button
                 test-id="river-raid-start"
-                [label]="canContinue() ? 'New game' : 'Play'"
+                [label]="presenter.canContinue() ? 'New game' : 'Play'"
                 [iconName]="'play'"
-                [appearance]="canContinue() ? 'outline' : 'solid'"
+                [appearance]="presenter.canContinue() ? 'outline' : 'solid'"
                 [variant]="'primary'"
-                [presenterCommand]="{click: newGameCommand}"
-                (click)="focusScreen()"
+                [presenterCommand]="{click: presenter.newGameCommand}"
+                (click)="playfield.focus()"
               />
               <mosaik-button
                 test-id="river-raid-instructions"
                 [label]="'How to play'"
                 [appearance]="'plain'"
                 [variant]="'neutral'"
-                [presenterCommand]="{click: instructionsCommand}"
+                [presenterCommand]="{click: presenter.instructionsCommand}"
               /></div
           ></mosaik-card-actions>
           } @case ('instructions') {
@@ -260,12 +262,12 @@
               [label]="'Back'"
               [appearance]="'outline'"
               [variant]="'neutral'"
-              [presenterCommand]="{click: menuCommand}"
+              [presenterCommand]="{click: presenter.menuCommand}"
           /></mosaik-card-actions>
           } }
         </mosaik-card>
       </div>
-      } @else if (status() === 'ended') {
+      } @else if (presenter.status() === 'ended') {
       <div
         class="absolute inset-0 flex items-start justify-center overflow-y-auto p-4 sm:p-8"
         role="status"
@@ -274,7 +276,7 @@
           <mosaik-card-header [text]="tr('loc.symphony.mission.over.f523af')" />
           <mosaik-card-content
             ><div class="flex flex-col gap-3">
-              @for (result of results(); track result.player) {
+              @for (result of presenter.results(); track result.player) {
               <span [mosaikTypography]="'h4'"
                 >{{ tr('loc.symphony.player.points.13c94b', [result.player, result.score | number])
                 }}</span
@@ -294,27 +296,27 @@
                 [label]="tr('loc.symphony.play.again.5ef30d')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [presenterCommand]="{click: newGameCommand}"
-                (click)="focusScreen()"
+                [presenterCommand]="{click: presenter.newGameCommand}"
+                (click)="playfield.focus()"
               />
               <mosaik-button
                 test-id="river-raid-results-arcade"
                 [label]="tr('loc.symphony.all.games.cf2bf1')"
                 [appearance]="'plain'"
                 [variant]="'neutral'"
-                [presenterCommand]="{click: backArcadeCommand}"
+                [presenterCommand]="{click: presenter.backArcadeCommand}"
               /></div
           ></mosaik-card-actions>
         </mosaik-card>
       </div>
-      } @else if (status() === 'ready' || status() === 'paused') {
+      } @else if (presenter.status() === 'ready' || presenter.status() === 'paused') {
       <div class="absolute inset-x-4 top-4 flex justify-center" role="status">
         <mosaik-card
           ><mosaik-card-content>
-            @if (status() === 'ready') {
+            @if (presenter.status() === 'ready') {
             <span
-              >{{ tr('loc.symphony.player.press.a.direction.or.space.to.launch.ad14c1', [player()])
-              }}</span
+              >{{ tr('loc.symphony.player.press.a.direction.or.space.to.launch.ad14c1',
+              [presenter.player()]) }}</span
             >
             } @else {
             <span>{{ tr('loc.symphony.paused.press.p.or.resume.to.continue.09e95d') }}</span> }

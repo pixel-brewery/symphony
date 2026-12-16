@@ -2,6 +2,7 @@
   @if (presenter.workspace(); as item) { @let organization =
   presenter.workspaceOrganization()(item.id);
   <div
+    [symphonyNextFrameRefresh]="presenter.refreshTrigger()"
     class="flex min-w-0 flex-col gap-3"
     [attr.test-id]="'workspace-card-' + item.id"
     [attr.aria-label]="tr('loc.symphony.ai.team.d17e95', [item.displayName])"

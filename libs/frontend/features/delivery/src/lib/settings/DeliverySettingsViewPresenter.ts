@@ -152,6 +152,20 @@ export class DeliverySettingsViewPresenter extends Hydratable(ViewPresenter) {
   private readonly _confirmRemoveRepositoryCommand: Command<RepositoryBinding> = command(
     (repository) => void this.onExecuteConfirmRemoveRepositoryCommand(repository),
   );
+
+  /**
+   * Changes with the workspace, its repositories and delivery targets, so the delivery card checks
+   * itself again on the next frame.
+   *
+   * @public
+   * @readonly
+   */
+  public readonly refreshTrigger = computed(() => [
+    this.workspace(),
+    this.workspaceRepositories(),
+    this.deliveryTargets(),
+  ]);
+
   // #endregion
   // #region Properties
   /**

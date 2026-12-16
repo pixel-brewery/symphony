@@ -1,3 +1,4 @@
+<ng-container [symphonyNextFrameRefresh]="presenter.refreshTrigger()"></ng-container>
 <ng-container *mosaikTranslate="let tr">
   @if (presenter.workspace(); as item) {
   <div class="flex min-w-0 flex-col gap-3" [attr.test-id]="'workspace-card-' + item.id">

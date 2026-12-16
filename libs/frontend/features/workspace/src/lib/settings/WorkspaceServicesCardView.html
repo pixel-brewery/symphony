@@ -4,7 +4,7 @@
     @if (presenter.hasBoards()) {
     <mosaik-view-slot-outlet
       class="contents"
-      [slot]="slots.WorkspaceServicesBoards"
+      [slot]="presenter.slots.WorkspaceServicesBoards"
       [symphonySettingsSelection]="{workspaceId: item.id, sectionId: 'services'}"
     />
     } @if (presenter.hasAccounts() && presenter.accounts().length) {
@@ -16,7 +16,7 @@
       @for (account of presenter.accounts(); track account.id) {
       <mosaik-view-slot-outlet
         class="block min-w-0"
-        [slot]="slots.WorkspaceServicesAccount"
+        [slot]="presenter.slots.WorkspaceServicesAccount"
         [symphonySettingsSelection]="{workspaceId: item.id, sectionId: 'services', connectionId: account.id, connectionKind: account.kind}"
       />
       }
@@ -24,7 +24,7 @@
     }
     <mosaik-view-slot-outlet
       class="contents"
-      [slot]="slots.WorkspaceServicesFeedback"
+      [slot]="presenter.slots.WorkspaceServicesFeedback"
       [symphonySettingsSelection]="{workspaceId: item.id, sectionId: 'services'}"
     />
     @if (presenter.hasAvailable()) {
@@ -38,7 +38,7 @@
         part="settings-group-rows"
         class="flex min-w-0 flex-col"
         [attr.test-id]="'available-connections-' + item.id"
-        [slot]="slots.WorkspaceServicesAvailableConnections"
+        [slot]="presenter.slots.WorkspaceServicesAvailableConnections"
         [symphonySettingsSelection]="{workspaceId: item.id, sectionId: 'services'}"
       />
     </symphony-settings-group>

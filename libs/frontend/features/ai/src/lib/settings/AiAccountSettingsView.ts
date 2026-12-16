@@ -1,6 +1,7 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -21,14 +22,9 @@ import { AiConnectionsSettingsViewPresenter } from './AiConnectionsSettingsViewP
     ConnectionIconPipe,
     SettingsRowComponent,
   ],
-  providers: [AiConnectionsSettingsViewPresenter],
+  providers: [provideViewPresenter(AiConnectionsSettingsViewPresenter)],
   templateUrl: './AiAccountSettingsView.html',
   styleUrl: './AiAccountSettingsView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AiAccountSettingsView {
-  // #region Fields
-  /** Actual feature-owned projections and commands. @protected @readonly */
-  protected readonly presenter = inject(AiConnectionsSettingsViewPresenter);
-  // #endregion
-}
+export class AiAccountSettingsView extends View<AiConnectionsSettingsViewPresenter> {}

@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
-import { command } from '@pixel-brewery/presenter-angular';
+import { command, ViewPresenter } from '@pixel-brewery/presenter-angular';
 import { SETTINGS_WORKSPACE_CONTEXT, SettingsEditorService } from '@symphony/frontend-setting';
 import { FEEDBACK_SETTINGS_CONTEXT } from '../ports/FeedbackSettingsContextToken';
 import type { IFeedbackSettingsEditorRequest } from './IFeedbackSettingsEditorRequest';
@@ -10,7 +10,7 @@ import type { IFeedbackSettingsEditorRequest } from './IFeedbackSettingsEditorRe
 
 /** Projects the selected workspace's intake section without changing application scope. @public */
 @Injectable()
-export class FeedbackSettingsViewPresenter {
+export class FeedbackSettingsViewPresenter extends ViewPresenter {
   // #region Fields
 
   private readonly _context = inject(FEEDBACK_SETTINGS_CONTEXT);

@@ -1,16 +1,20 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   TranslateDirective,
-  BannerComponent,
   BadgeComponent,
+  BannerComponent,
   ButtonComponent,
-  type ContextMenuComponent,
+  ContextMenuComponent,
+  ContextMenuContentDirective,
   ContextMenuTriggerDirective,
   EmptyStateComponent,
   IconNameDirective,
+  MenuComponent,
+  MenuItemComponent,
   ProgressRingComponent,
   SelectComponent,
   SelectItemComponent,
@@ -31,7 +35,7 @@ import { ActionRunDurationPipe } from '../../pipes/ActionRunDurationPipe';
 import { ActionRunRevisionPipe } from '../../pipes/ActionRunRevisionPipe';
 import { ActionRunnerLabelPipe } from '../../pipes/ActionRunnerLabelPipe';
 import { ActionRunStartedPipe } from '../../pipes/ActionRunStartedPipe';
-import { ActionsViewPresenter } from '../view-presenters/ActionsViewPresenter';
+import { ActionsWorkflowViewPresenter } from '../view-presenters/ActionsWorkflowViewPresenter';
 
 // #endregion
 
@@ -47,16 +51,20 @@ import { ActionsViewPresenter } from '../view-presenters/ActionsViewPresenter';
     TranslateDirective,
     ActionRunBadgePipe,
     ActionRunDurationPipe,
-    ActionRunnerLabelPipe,
     ActionRunRevisionPipe,
     ActionRunStartedPipe,
-    BannerComponent,
+    ActionRunnerLabelPipe,
     BadgeComponent,
+    BannerComponent,
     ButtonComponent,
+    ContextMenuComponent,
+    ContextMenuContentDirective,
     ContextMenuTriggerDirective,
     EmptyStateComponent,
     FormsModule,
     IconNameDirective,
+    MenuComponent,
+    MenuItemComponent,
     ProgressRingComponent,
     SelectComponent,
     SelectItemComponent,
@@ -72,36 +80,9 @@ import { ActionsViewPresenter } from '../view-presenters/ActionsViewPresenter';
     TooltipDirective,
     TypographyDirective,
   ],
+  providers: [provideViewPresenter(ActionsWorkflowViewPresenter)],
   templateUrl: './ActionsWorkflowView.html',
   styleUrl: './ActionsWorkflowView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ActionsWorkflowView {
-  // #region Fields
-
-  /**
-   * The screen's presenter, provided by the `Actions` view.
-   *
-   * @protected
-   * @readonly
-   */
-  protected readonly presenter = inject(ActionsViewPresenter);
-
-  /**
-   * The shared context menu for rows in the Actions tables.
-   *
-   * @public
-   * @readonly
-   */
-  public readonly runMenu = input.required<ContextMenuComponent>();
-
-  /**
-   * The failed run whose diagnosis is expanded.
-   *
-   * @protected
-   * @readonly
-   */
-  protected readonly expandedDiagnosisId = signal<string | undefined>(undefined);
-
-  // #endregion
-}
+export class ActionsWorkflowView extends View<ActionsWorkflowViewPresenter> {}

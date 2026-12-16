@@ -1,12 +1,8 @@
 // #region Imports
 
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  effect,
-  inject,
-} from '@angular/core';
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { NextFrameRefreshDirective } from '@symphony/frontend-core';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -53,6 +49,7 @@ import { TeamSettingsViewPresenter } from './TeamSettingsViewPresenter';
   selector: 'symphony-team-settings-card',
   host: { class: 'block min-w-0' },
   imports: [
+    NextFrameRefreshDirective,
     TranslateDirective,
     AgentAvailabilityLabelPipe,
     AgentAvailabilityVariantPipe,
@@ -83,41 +80,9 @@ import { TeamSettingsViewPresenter } from './TeamSettingsViewPresenter';
     TooltipDirective,
     TypographyDirective,
   ],
-  providers: [TeamSettingsViewPresenter],
+  providers: [provideViewPresenter(TeamSettingsViewPresenter)],
   templateUrl: './TeamSettingsCardView.html',
   styleUrl: './TeamSettingsCardView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TeamSettingsCardView {
-  // #region Fields
-
-  /**
-   * Feature-owned organization, projections and commands.
-   *
-   * @protected
-   * @readonly
-   */
-  protected readonly presenter = inject(TeamSettingsViewPresenter);
-
-  private readonly _changeDetector = inject(ChangeDetectorRef);
-
-  // #endregion
-
-  // #region Ctor
-
-  /**
-   * Reuses the existing rendered organization refresh behavior.
-   *
-   * @public
-   */
-  public constructor() {
-    effect(() => {
-      const workspace = this.presenter.workspace();
-      if (!workspace) return;
-      this.presenter.workspaceOrganization()(workspace.id);
-      window.requestAnimationFrame(() => this._changeDetector.detectChanges());
-    });
-  }
-
-  // #endregion
-}
+export class TeamSettingsCardView extends View<TeamSettingsViewPresenter> {}
