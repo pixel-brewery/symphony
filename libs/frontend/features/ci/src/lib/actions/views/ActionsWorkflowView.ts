@@ -7,6 +7,8 @@ import {
   BannerComponent,
   BadgeComponent,
   ButtonComponent,
+  type ContextMenuComponent,
+  ContextMenuTriggerDirective,
   EmptyStateComponent,
   IconNameDirective,
   ProgressRingComponent,
@@ -24,7 +26,6 @@ import {
   TooltipDirective,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { ContextMenuTriggerDirective, type ContextMenuComponent } from '@pixel-brewery/ngpel-ui';
 import { ActionRunBadgePipe } from '../../pipes/ActionRunBadgePipe';
 import { ActionRunDurationPipe } from '../../pipes/ActionRunDurationPipe';
 import { ActionRunRevisionPipe } from '../../pipes/ActionRunRevisionPipe';

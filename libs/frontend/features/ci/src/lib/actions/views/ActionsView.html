@@ -238,10 +238,10 @@
       </div>
     </div>
   </mosaik-split>
-  <ngp-context-menu #runMenu>
-    <ng-template [ngpContextMenuContent]="presenter.runRows()" let-row>
-      @let controls = presenter.runControls()(row);
-      <mosaik-menu>
+  <mosaik-context-menu #runMenu>
+    <mosaik-menu>
+      <ng-template [mosaikContextMenuContent]="presenter.runRows()" let-row>
+        @let controls = presenter.runControls()(row);
         <mosaik-menu-item
           test-id="actions-run-log"
           [label]="tr('loc.symphony.view.log.ccab91')"
@@ -286,7 +286,7 @@
           (activated)="presenter.cancelRunCommand.execute(row)"
         />
         }
-      </mosaik-menu>
-    </ng-template>
-  </ngp-context-menu>
+      </ng-template>
+    </mosaik-menu>
+  </mosaik-context-menu>
 </ng-container>

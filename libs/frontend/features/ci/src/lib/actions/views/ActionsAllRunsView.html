@@ -166,7 +166,8 @@
           test-id="actions-history-table"
           [attr.aria-label]="tr('loc.symphony.finished.runs.4ff936')"
           [virtualized]="true"
-          [ngpContextMenuTriggerFor]="runMenu()"
+          [mosaikContextMenuFor]="runMenu()"
+          mosaikContextMenuItemsOnly
         >
           <mosaik-table-header test-id="actions-history-table-header">
             <mosaik-table-header-row>
@@ -210,7 +211,7 @@
               tabindex="0"
               [attr.test-id]="'actions-history-' + row.id"
               [attr.aria-label]="row.workflowName + ', ' + (row.status | actionRunBadge).label"
-              [key]="row.id"
+              [rowKey]="row.id"
               [value]="row"
               (click)="presenter.openRunCommand.execute(row)"
               (keydown.enter)="$event.preventDefault(); presenter.openRunCommand.execute(row)"

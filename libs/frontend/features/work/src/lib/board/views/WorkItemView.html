@@ -507,7 +507,7 @@
                 <mosaik-table-body>
                   @for (check of presenter.checks(); track check.id) {
                   <mosaik-table-body-row
-                    [key]="check.id"
+                    [rowKey]="check.id"
                     [attr.test-id]="'work-item-check-' + check.id"
                   >
                     <mosaik-table-body-cell [text]="check.name" />
