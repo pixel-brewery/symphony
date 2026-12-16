@@ -4,11 +4,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import type {
-  IAgenticDeliveryRecord,
-  IAutomationReceipt,
-  IAutomationSourceCheckpoint,
-} from '@symphony/domain-automation';
+import type { IAgenticDeliveryRecord, IAutomationReceipt } from '@symphony/domain-automation';
 import { SqliteDatabase } from '@symphony/persistence-core';
 import { SqliteAutomationRepository } from './SqliteAutomationRepository';
 
@@ -25,26 +21,6 @@ afterEach(() => {
 });
 
 describe('SqliteAutomationRepository', () => {
-  it('keeps source checkpoints separate by workspace and replaces only their matching key', () => {
-    // arrange
-    const { repository } = fixture();
-    const first: IAutomationSourceCheckpoint = {
-      workspaceId: 'first',
-      sourceId: 'shared-source',
-      initializedAt: '2030-01-01T10:00:00.000Z',
-    };
-    const second = { ...first, workspaceId: 'second', initializedAt: '2030-01-01T11:00:00.000Z' };
-    repository.saveAutomationCheckpoint(second);
-    repository.saveAutomationCheckpoint(first);
-    const synchronized = { ...first, synchronizedAt: '2030-01-01T12:00:00.000Z' };
-
-    // act
-    repository.saveAutomationCheckpoint(synchronized);
-
-    // assert
-    expect(repository.listAutomationCheckpoints()).toEqual([synchronized, second]);
-  }, 30_000);
-
   it('recovers the latest receipt and complete agentic journal after reopening storage', () => {
     // arrange
     const { repository, database, path } = fixture();

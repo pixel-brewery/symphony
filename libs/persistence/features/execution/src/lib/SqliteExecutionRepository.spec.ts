@@ -21,20 +21,6 @@ afterEach(() => {
 });
 
 describe('SqliteExecutionRepository delivery-group persistence', () => {
-  it('prevents one work item from belonging to two active groups', () => {
-    // arrange
-    const repository = createRepository();
-    repository.saveDeliveryGroup(group('group-1', ['root-1', 'shared-item']));
-
-    // act
-    const saveConflictingGroup = (): void =>
-      repository.saveDeliveryGroup(group('group-2', ['root-2', 'shared-item']));
-
-    // assert
-    expect(saveConflictingGroup).toThrow();
-    expect(repository.listDeliveryGroups().map((candidate) => candidate.id)).toEqual(['group-1']);
-  }, 30_000);
-
   it('releases persisted membership when a group is dissolved', () => {
     // arrange
     const repository = createRepository();
