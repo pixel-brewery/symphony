@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
-import { Command, ViewPresenter } from '@symphony/frontend-core';
+import { ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { mosaikEventValue } from '@symphony/frontend-setting';
 import type { UpdateChannel, UpdateState } from '@symphony/ipc-contracts-desktop';
 import { DesktopUpdateStore } from '../state/DesktopUpdateStore';
@@ -22,7 +22,7 @@ export class UpdateSettingsCardViewPresenter extends ViewPresenter {
       (state: UpdateState | undefined = this.updates.state()) =>
         this.resolveCanCheckForUpdates(state),
   );
-  private readonly _updateChannelCommand: Command<unknown> = new Command(
+  private readonly _updateChannelCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateChannelCommand(event),
   );
 

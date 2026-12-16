@@ -1,10 +1,11 @@
 // #region Imports
 
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { form, required, type FieldTree } from '@angular/forms/signals';
 import { DIALOG_REF, type IDialogRef } from '@pixel-brewery/mosaik-elements-angular';
 import type { IPullRequestComparison, ISourceControlBranch } from '@symphony/domain-delivery';
-import { ExternalLinkService, Hydratable, ViewPresenter, Command } from '@symphony/frontend-core';
+import { ExternalLinkService } from '@symphony/frontend-core';
 import { proposePullRequestTitle, resolveInitialBranchSelection } from './pullRequestDraft';
 import { resolvePullRequestComparisonPresentation } from './pullRequestComparisonPresentation';
 import { DELIVERY_VIEW_CONTEXT } from '../ports/DeliveryViewContextToken';
@@ -174,25 +175,25 @@ export class PullRequestCreateDrawerViewPresenter extends Hydratable(ViewPresent
     );
   });
 
-  private readonly _repositoryChangedCommand: Command<void> = new Command(
+  private readonly _repositoryChangedCommand: Command<void> = command<void>(
     () => void this.onExecuteRepositoryChangedCommand(),
   );
-  private readonly _branchChangedCommand: Command<void> = new Command(
+  private readonly _branchChangedCommand: Command<void> = command<void>(
     () => void this.onExecuteBranchChangedCommand(),
   );
-  private readonly _swapBranchesCommand: Command<void> = new Command(
+  private readonly _swapBranchesCommand: Command<void> = command<void>(
     () => void this.onExecuteSwapBranchesCommand(),
   );
-  private readonly _toggleDraftCommand: Command<void> = new Command(
+  private readonly _toggleDraftCommand: Command<void> = command<void>(
     () => void this.onExecuteToggleDraftCommand(),
   );
-  private readonly _openExistingPullRequestCommand: Command<void> = new Command(
+  private readonly _openExistingPullRequestCommand: Command<void> = command<void>(
     () => void this.onExecuteOpenExistingPullRequestCommand(),
   );
-  private readonly _createCommand: Command<void> = new Command(
+  private readonly _createCommand: Command<void> = command<void>(
     () => void this.onExecuteCreateCommand(),
   );
-  private readonly _closeCommand: Command<void> = new Command(
+  private readonly _closeCommand: Command<void> = command<void>(
     () => void this.onExecuteCloseCommand(),
   );
   // #endregion

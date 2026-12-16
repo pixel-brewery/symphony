@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ApplicationDecimalPipe as DecimalPipe } from '@symphony/frontend-intl';
+import { CommandDirective, command, type Command } from '@pixel-brewery/presenter-angular';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -29,7 +30,6 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, CommandDirective } from '@symphony/frontend-core';
 import { ArcadeGodModeStore } from '../../../god-mode/ArcadeGodModeStore';
 import { ArcadeLeaderboardStore } from '../../../leaderboard/ArcadeLeaderboardStore';
 import { ArcadeCanvasController } from '../../shared/browser/ArcadeCanvasController';
@@ -113,9 +113,9 @@ export class RiverRaidView {
   /** Independent console difficulty switches, applied by New game. @public */
   public readonly difficulty = signal<readonly ['a' | 'b', 'a' | 'b']>(['b', 'b']);
   /** Selects a one- or two-player alternating game. @public */
-  public readonly playersCommand = new Command<1 | 2>((count) => this.playerCount.set(count));
+  public readonly playersCommand = command<1 | 2>((count) => this.playerCount.set(count));
   /** Changes one console missile-guidance switch. @public */
-  public readonly difficultyCommand = new Command<0 | 1>((player) => {
+  public readonly difficultyCommand = command<0 | 1>((player) => {
     const settings: ['a' | 'b', 'a' | 'b'] = [...this.difficulty()];
     settings[player] = settings[player] === 'a' ? 'b' : 'a';
     this.difficulty.set(settings);
@@ -131,7 +131,7 @@ export class RiverRaidView {
   /** Returns to the Arcade selection. @public */
   public readonly backArcadeCommand: Command<void>;
   /** Starts a fresh flight, awaiting directional input as on the cartridge. @public */
-  public readonly newGameCommand = new Command(() => {
+  public readonly newGameCommand = command<void>(() => {
     this._audio.reset();
     this._game.startNewGame({ players: this.playerCount(), difficulty: this.difficulty() });
     this._recordedPlayers.clear();
@@ -140,38 +140,36 @@ export class RiverRaidView {
     this.projectSnapshot();
   });
   /** Returns to the title while preserving the current flight. @public */
-  public readonly menuCommand = new Command(() => this.openMenu('intro'));
+  public readonly menuCommand = command<void>(() => this.openMenu('intro'));
   /** Opens the controls and flight rules. @public */
-  public readonly instructionsCommand = new Command(() => this.openMenu('instructions'));
+  public readonly instructionsCommand = command<void>(() => this.openMenu('instructions'));
   /** Continues the preserved flight. @public */
-  public readonly resumeCommand = new Command(() => {
+  public readonly resumeCommand = command<void>(() => {
     if (this._game.snapshot.status === 'paused') this._game.togglePause();
     this.screen.set('game');
     this.projectSnapshot();
   }, this.canContinue);
   /** Advances the simulation only while its playfield is open. @public */
-  public readonly advanceFrameCommand = new Command<number>((elapsed) => {
+  public readonly advanceFrameCommand = command<number>((elapsed) => {
     if (this.screen() !== 'game') return;
     this._game.step(elapsed);
     this.projectSnapshot();
   });
   /** Presses or releases a game control. @public */
-  public readonly inputCommand = new Command<{ input: RiverRaidInput; active: boolean }>(
-    (value) => {
-      if (this.screen() !== 'game') return;
-      this._game.setInput(value.input, value.active);
-      this.projectSnapshot();
-    },
-  );
+  public readonly inputCommand = command<{ input: RiverRaidInput; active: boolean }>((value) => {
+    if (this.screen() !== 'game') return;
+    this._game.setInput(value.input, value.active);
+    this.projectSnapshot();
+  });
   /** Suspends the flight on focus loss. @public */
-  public readonly pauseCommand = new Command(() => {
+  public readonly pauseCommand = command<void>(() => {
     this._game.pause();
     this.projectSnapshot();
   });
   /** Releases controls when another application surface gains focus. @public */
-  public readonly releaseInputsCommand = new Command(() => this._game.releaseInputs());
+  public readonly releaseInputsCommand = command<void>(() => this._game.releaseInputs());
   /** Pauses or resumes the flight. @public */
-  public readonly togglePauseCommand = new Command(
+  public readonly togglePauseCommand = command<void>(
     () => {
       this._game.togglePause();
       this.projectSnapshot();
@@ -179,9 +177,11 @@ export class RiverRaidView {
     computed(() => this.screen() === 'game' && this.status() !== 'ended'),
   );
   /** Enables or silences the flight music and event sounds. @public */
-  public readonly toggleSoundCommand = new Command(() => this.soundMuted.update((muted) => !muted));
+  public readonly toggleSoundCommand = command<void>(() =>
+    this.soundMuted.update((muted) => !muted),
+  );
   /** Reports a missing browser drawing context. @public */
-  public readonly screenUnavailableCommand = new Command(() => this.screenAvailable.set(false));
+  public readonly screenUnavailableCommand = command<void>(() => this.screenAvailable.set(false));
 
   // #endregion
 
@@ -189,7 +189,7 @@ export class RiverRaidView {
 
   /** Connects browser input and drawing to the command-owned simulation. @public */
   public constructor(router: Router) {
-    this.backArcadeCommand = new Command(() => {
+    this.backArcadeCommand = command<void>(() => {
       this._game.pause();
       void router.navigate(['/main/arcade']);
     });

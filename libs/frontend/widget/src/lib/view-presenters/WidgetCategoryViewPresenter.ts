@@ -1,8 +1,8 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
+import { ViewPresenter } from '@pixel-brewery/presenter-angular';
 import { VIEW_SLOT_CONTEXT } from '@pixel-brewery/mosaik-elements-angular';
-import { ViewPresenter } from '@symphony/frontend-core';
 import { QuickCreateManager } from '@symphony/frontend-quick-create';
 import { WIDGET_HOST_CONTEXT } from '../context/WidgetHostContext';
 import { WidgetMosaicSession } from '../services/WidgetMosaicSession';

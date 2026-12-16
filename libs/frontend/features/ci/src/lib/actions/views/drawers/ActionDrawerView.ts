@@ -1,6 +1,7 @@
 // #region Imports
 
 import { FormsModule } from '@angular/forms';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ActionStateLabelPipe } from '../../../pipes/ActionStateLabelPipe';
 import {
@@ -26,7 +27,6 @@ import {
   TooltipComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
 import { ApplicationDatePipe as DatePipe } from '@symphony/frontend-intl';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import {
   CiJobGraphComponent,
   CiLogStatusIconPipe,
@@ -69,7 +69,7 @@ import { ActionDrawerViewPresenter } from '../../view-presenters/ActionDrawerVie
     ToolbarComponent,
     TooltipComponent,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: ActionDrawerViewPresenter }],
+  providers: [provideViewPresenter(ActionDrawerViewPresenter)],
   templateUrl: './ActionDrawerView.html',
   styleUrl: './ActionDrawerView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

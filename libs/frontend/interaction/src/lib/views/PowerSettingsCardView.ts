@@ -1,12 +1,12 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   DotComponent,
   SkeletonComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { SettingsGroupComponent, SettingsRowComponent } from '@symphony/frontend-setting';
 import { KeepAwakeDetailsPipe } from '../pipes/KeepAwakeDetailsPipe';
 import { KeepAwakeStatusLabelPipe } from '../pipes/KeepAwakeStatusLabelPipe';
@@ -33,7 +33,7 @@ import { KeepAwakeToggleView } from './KeepAwakeToggleView';
     SettingsRowComponent,
     SkeletonComponent,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: PowerSettingsCardViewPresenter }],
+  providers: [provideViewPresenter(PowerSettingsCardViewPresenter)],
   templateUrl: './PowerSettingsCardView.html',
   styleUrl: './PowerSettingsCardView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

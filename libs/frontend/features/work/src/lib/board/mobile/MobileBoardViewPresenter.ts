@@ -1,7 +1,7 @@
 // #region Imports
 
 import { inject, Injectable, computed } from '@angular/core';
-import { ViewPresenter } from '@symphony/frontend-core/mobile';
+import { ViewPresenter } from '@pixel-brewery/presenter-angular';
 import { MobileCompanionStore } from '@symphony/frontend-feature-mobile/browser';
 import type { MobileBoardColumn } from '@symphony/mobile-contracts';
 

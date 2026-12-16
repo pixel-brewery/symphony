@@ -1,6 +1,7 @@
 // #region Imports
 
 import type { ResponsePayload } from '@symphony/ipc-contracts-composition';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import {
   ApplicationRef,
   ChangeDetectorRef,
@@ -17,7 +18,6 @@ import {
   upsertSettingsItem,
   mosaikEventValue,
 } from '@symphony/frontend-setting';
-import { Hydratable, ViewPresenter, Command } from '@symphony/frontend-core';
 import type { IWorkSourceSettingsEditorRequest } from './IWorkSourceSettingsEditorRequest';
 import { DIALOG_REF, DIALOG_REF_DATA } from '@pixel-brewery/mosaik-elements-angular';
 import type { AzureDevOpsValidationIssue } from './AzureDevOpsValidationIssue';
@@ -170,10 +170,10 @@ export class WorkSourceSettingsEditorViewPresenter extends Hydratable(ViewPresen
       label: stage.label,
     })),
   );
-  private readonly _saveCommand: Command<void> = new Command(
+  private readonly _saveCommand: Command<void> = command<void>(
     () => void this.onExecuteSaveCommand(),
   );
-  private readonly _closeCommand: Command<void> = new Command(
+  private readonly _closeCommand: Command<void> = command<void>(
     () => void this.onExecuteCloseCommand(),
   );
   private readonly _canSave = this.createDraftProjection(() => this.resolveCanSave());
@@ -190,38 +190,39 @@ export class WorkSourceSettingsEditorViewPresenter extends Hydratable(ViewPresen
       this.resolveGithubConnectionLabel(connection),
   );
 
-  private readonly _updateGitHubConnectionCommand: Command<unknown> = new Command(
+  private readonly _updateGitHubConnectionCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateGitHubConnectionCommand(event),
   );
-  private readonly _refreshGitHubProjectsCommand: Command<void> = new Command(
+  private readonly _refreshGitHubProjectsCommand: Command<void> = command<void>(
     () => void this.onExecuteRefreshGitHubProjectsCommand(),
   );
   private readonly _filteredGitHubProjects = this.createDraftProjection(() =>
     this.resolveFilteredGitHubProjects(),
   );
 
-  private readonly _searchGitHubProjectsCommand: Command<unknown> = new Command(
+  private readonly _searchGitHubProjectsCommand: Command<unknown> = command(
     (event) => void this.onExecuteSearchGitHubProjectsCommand(event),
   );
   private readonly _isGitHubProjectSelected = computed(
     () => (project: GitHubProjectCandidate) => this.resolveIsGitHubProjectSelected(project),
   );
 
-  private readonly _selectGitHubProjectCommand: Command<GitHubProjectCandidate> = new Command(
+  private readonly _selectGitHubProjectCommand: Command<GitHubProjectCandidate> = command(
     (project) => void this.onExecuteSelectGitHubProjectCommand(project),
   );
-  private readonly _updateGitHubProjectDisplayNameCommand: Command<unknown> = new Command(
+  private readonly _updateGitHubProjectDisplayNameCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateGitHubProjectDisplayNameCommand(event),
   );
-  private readonly _updateGitHubProjectOwnerTypeCommand: Command<'organization' | 'user'> =
-    new Command((ownerType) => void this.onExecuteUpdateGitHubProjectOwnerTypeCommand(ownerType));
-  private readonly _updateGitHubProjectOwnerCommand: Command<unknown> = new Command(
+  private readonly _updateGitHubProjectOwnerTypeCommand: Command<'organization' | 'user'> = command(
+    (ownerType) => void this.onExecuteUpdateGitHubProjectOwnerTypeCommand(ownerType),
+  );
+  private readonly _updateGitHubProjectOwnerCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateGitHubProjectOwnerCommand(event),
   );
-  private readonly _updateGitHubProjectNumberCommand: Command<unknown> = new Command(
+  private readonly _updateGitHubProjectNumberCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateGitHubProjectNumberCommand(event),
   );
-  private readonly _refreshBoardColumnsCommand: Command<void> = new Command(
+  private readonly _refreshBoardColumnsCommand: Command<void> = command<void>(
     () => void this.onExecuteRefreshBoardColumnsCommand(),
   );
   private readonly _canReadBoardColumns = this.createDraftProjection(() =>
@@ -234,7 +235,7 @@ export class WorkSourceSettingsEditorViewPresenter extends Hydratable(ViewPresen
 
   private readonly _updateColumnMappingCommand: Command<
     readonly [columnId: string, event: unknown]
-  > = new Command((parameters) => void this.onExecuteUpdateColumnMappingCommand(...parameters));
+  > = command((parameters) => void this.onExecuteUpdateColumnMappingCommand(...parameters));
   private readonly _unmappedAutomatedStages = this.createDraftProjection(() =>
     this.resolveUnmappedAutomatedStages(),
   );
@@ -243,7 +244,7 @@ export class WorkSourceSettingsEditorViewPresenter extends Hydratable(ViewPresen
     this.resolveHasExistingGitHubProject(),
   );
 
-  private readonly _removeGitHubProjectCommand: Command<void> = new Command(
+  private readonly _removeGitHubProjectCommand: Command<void> = command<void>(
     () => void this.onExecuteRemoveGitHubProjectCommand(),
   );
 
@@ -251,7 +252,7 @@ export class WorkSourceSettingsEditorViewPresenter extends Hydratable(ViewPresen
     this.resolveHasExistingAzureDevOpsSource(),
   );
 
-  private readonly _removeAzureDevOpsSourceCommand: Command<void> = new Command(
+  private readonly _removeAzureDevOpsSourceCommand: Command<void> = command<void>(
     () => void this.onExecuteRemoveAzureDevOpsSourceCommand(),
   );
 

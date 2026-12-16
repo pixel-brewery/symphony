@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { FormField } from '@angular/forms/signals';
 import {
   TranslateDirective,
@@ -32,7 +33,6 @@ import {
   FormFieldDirective,
   IconNameDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { AiDirective } from '@symphony/frontend-ui';
 import { WorkItemFieldsComponent } from '../../components/WorkItemFieldsComponent';
 import { NewWorkItemSheetViewPresenter } from '../../view-presenters/NewWorkItemSheetViewPresenter';
@@ -81,7 +81,7 @@ import { NewWorkItemSheetViewPresenter } from '../../view-presenters/NewWorkItem
     TypographyDirective,
     WorkItemFieldsComponent,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: NewWorkItemSheetViewPresenter }],
+  providers: [provideViewPresenter(NewWorkItemSheetViewPresenter)],
   templateUrl: './NewWorkItemSheetView.html',
   styleUrl: './NewWorkItemSheetView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -4,6 +4,7 @@ import {
   ApplicationDatePipe as DatePipe,
   ApplicationDecimalPipe as DecimalPipe,
 } from '@symphony/frontend-intl';
+import { CommandDirective, View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
@@ -16,7 +17,6 @@ import {
   DialogHeaderDirective,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { CommandDirective, View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { BoxingContenderNamePipe } from '../games/realsports-boxing/views/BoxingContenderNamePipe';
 import { ArcadeLeaderboardDialogViewPresenter } from './ArcadeLeaderboardDialogViewPresenter';
 
@@ -40,7 +40,7 @@ import { ArcadeLeaderboardDialogViewPresenter } from './ArcadeLeaderboardDialogV
     DialogHeaderDirective,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: ArcadeLeaderboardDialogViewPresenter }],
+  providers: [provideViewPresenter(ArcadeLeaderboardDialogViewPresenter)],
   templateUrl: './ArcadeLeaderboardDialogView.html',
   styleUrl: './ArcadeLeaderboardDialogView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

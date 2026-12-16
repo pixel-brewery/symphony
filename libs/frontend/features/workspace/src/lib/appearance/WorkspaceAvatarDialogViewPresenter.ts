@@ -1,6 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import {
   Cancel,
   DIALOG_REF,
@@ -11,7 +12,6 @@ import {
 import { IColorPalette } from '@pixel-brewery/mosaik-elements-foundation';
 import { ReiconAliases } from '@pixel-brewery/mosaik-elements-foundation/icons/reicon';
 import { WorkspaceAvatarValidator } from '@symphony/domain-workspace';
-import { Command, ViewPresenter } from '@symphony/frontend-core';
 import type { ApplicationSettingsDto } from '@symphony/ipc-contracts-composition';
 import type { IWorkspaceAvatarSelection } from './IWorkspaceAvatarSelection';
 
@@ -135,28 +135,26 @@ export class WorkspaceAvatarDialogViewPresenter extends ViewPresenter {
     }
   });
   /** Changes representation while retaining the other drafts. @public @readonly */
-  public readonly selectKindCommand = new Command<IWorkspaceAvatarSelection['avatar']['kind']>(
-    (kind) => this._kind.set(kind),
+  public readonly selectKindCommand = command<IWorkspaceAvatarSelection['avatar']['kind']>((kind) =>
+    this._kind.set(kind),
   );
   /** Selects a glyph from the registered list. @public @readonly */
-  public readonly selectIconCommand = new Command<string>((icon) => this._icon.set(icon));
+  public readonly selectIconCommand = command<string>((icon) => this._icon.set(icon));
   /** Updates the emoji draft. @public @readonly */
-  public readonly selectEmojiCommand = new Command<string>((emoji) => this._emoji.set(emoji));
+  public readonly selectEmojiCommand = command<string>((emoji) => this._emoji.set(emoji));
   /** Updates the monogram draft. @public @readonly */
-  public readonly setMonogramCommand = new Command<string>((monogram) =>
-    this._monogram.set(monogram),
-  );
+  public readonly setMonogramCommand = command<string>((monogram) => this._monogram.set(monogram));
   /** Updates the search without changing the selection. @public @readonly */
-  public readonly searchCommand = new Command<string>((search) => this._search.set(search));
+  public readonly searchCommand = command<string>((search) => this._search.set(search));
   /** Accepts an opaque RGB selection from the palette or custom picker. @public @readonly */
-  public readonly selectColorCommand = new Command<unknown>((color) => {
+  public readonly selectColorCommand = command<unknown>((color) => {
     if (typeof color === 'string' && /^#[0-9a-fA-F]{6}$/u.test(color))
       this._color.set(color.toUpperCase());
   });
   /** Discards this transient selection. @public @readonly */
-  public readonly closeCommand = new Command<void>(() => this._dialog.close(Cancel.negative()));
+  public readonly closeCommand = command<void>(() => this._dialog.close(Cancel.negative()));
   /** Returns a valid structured selection to the workspace draft. @public @readonly */
-  public readonly applyCommand = new Command<void>(
+  public readonly applyCommand = command<void>(
     () => this._dialog.close(Cancel.positive(this.selection())),
     computed(() => this.error() === undefined),
   );

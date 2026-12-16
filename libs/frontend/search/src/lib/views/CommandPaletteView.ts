@@ -9,6 +9,7 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   BackdropComponent,
@@ -20,7 +21,6 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { resolvePaletteKeyCommand } from '../palette/resolvePaletteKeyCommand';
 import { PaletteGroupLabelPipe } from '../pipes/PaletteGroupLabelPipe';
 import { CommandPaletteViewPresenter } from '../view-presenters/CommandPaletteViewPresenter';
@@ -49,7 +49,7 @@ import { CommandPaletteViewPresenter } from '../view-presenters/CommandPaletteVi
     TextComponent,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: CommandPaletteViewPresenter }],
+  providers: [provideViewPresenter(CommandPaletteViewPresenter)],
   templateUrl: './CommandPaletteView.html',
   styleUrl: './CommandPaletteView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -125,7 +125,7 @@ export class CommandPaletteView extends View<CommandPaletteViewPresenter> {
         this.presenter.moveSelectionCommand.execute(command);
         return;
       case 'open':
-        this.presenter.openCommand.execute();
+        this.presenter.openCommand.execute(undefined);
         return;
       case 'close':
         event.stopPropagation();

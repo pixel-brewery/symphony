@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ApplicationDatePipe as DatePipe, translateLabel } from '@symphony/frontend-intl';
+import { VIEW_PRESENTER, View } from '@pixel-brewery/presenter-angular';
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import {
@@ -22,7 +23,7 @@ import {
   TooltipDirective,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER, WindowToolbarDirective } from '@symphony/frontend-core';
+import { WindowToolbarDirective } from '@symphony/frontend-core';
 import { BooleanIconPipe } from '@symphony/frontend-ui';
 import { BoardColumnEntryComponent } from '../components/BoardColumnEntryComponent';
 import { BoardSourceSummaryPipe } from '../pipes/BoardSourceSummaryPipe';

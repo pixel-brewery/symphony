@@ -1,8 +1,8 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
+import { command, type Command } from '@pixel-brewery/presenter-angular';
 import { VIEW_SLOT_CONTEXT, type IViewSlotContext } from '@pixel-brewery/mosaik-elements-angular';
-import { Command } from '@symphony/frontend-core';
 import { ConfigurationStore } from '@symphony/frontend-core/configuration';
 import {
   SettingsEditorRegistry,
@@ -49,7 +49,7 @@ export class WorkConnectionsSettingsViewPresenter {
     () => this.account()?.kind !== 'github' || this._registry.has('repository'),
   );
   /** Opens the existing account-specific editor without changing its underlying section. @public @readonly */
-  public readonly openAccountCommand = new Command<ProviderConnection>((account) => {
+  public readonly openAccountCommand = command<ProviderConnection>((account) => {
     const settings = this._configuration.settings();
     if (!settings) return;
     if (account.kind === 'azure-devops') {
@@ -70,11 +70,11 @@ export class WorkConnectionsSettingsViewPresenter {
   });
 
   private readonly _openAzureCommand: Command<readonly [workspaceId: string, sourceId?: string]> =
-    new Command((parameters) => void this.onExecuteOpenAzureCommand(...parameters));
+    command((parameters) => void this.onExecuteOpenAzureCommand(...parameters));
 
   private readonly _openGitHubProjectsCommand: Command<
     readonly [workspaceId: string, sourceId?: string]
-  > = new Command((parameters) => void this.onExecuteOpenGitHubProjectsCommand(...parameters));
+  > = command((parameters) => void this.onExecuteOpenGitHubProjectsCommand(...parameters));
 
   private readonly _workspaceBoards = computed(
     () => (workspaceId: string) => this.resolveWorkspaceBoards(workspaceId),
@@ -86,7 +86,7 @@ export class WorkConnectionsSettingsViewPresenter {
   );
 
   private readonly _openBoardCommand: Command<ApplicationSettingsDto['workItemSources'][number]> =
-    new Command((source) => void this.onExecuteOpenBoardCommand(source));
+    command((source) => void this.onExecuteOpenBoardCommand(source));
   // #endregion
   // #region Properties
 

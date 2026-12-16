@@ -11,6 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { CommandDirective, command, type Command } from '@pixel-brewery/presenter-angular';
 import { form, FormField } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import {
@@ -33,7 +34,6 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, CommandDirective } from '@symphony/frontend-core';
 import { ArcadeGodModeStore } from '../../../god-mode/ArcadeGodModeStore';
 import { ArcadeLeaderboardStore } from '../../../leaderboard/ArcadeLeaderboardStore';
 import { ArcadeCanvasController } from '../../shared/browser/ArcadeCanvasController';
@@ -151,7 +151,7 @@ export class RealsportsBoxingView {
   /** Returns to the game gallery. @public */
   public readonly backArcadeCommand: Command<void>;
   /** Starts a match with the current selection. @public */
-  public readonly startCommand = new Command(() => {
+  public readonly startCommand = command<void>(() => {
     const selection = this._setup();
     this._game.startMatch({
       players: selection.players,
@@ -164,7 +164,7 @@ export class RealsportsBoxingView {
     this.projectSnapshot();
   }, this._canStart);
   /** Replays the same matchup without replacing it with pending menu selections. @public */
-  public readonly rematchCommand = new Command(() => {
+  public readonly rematchCommand = command<void>(() => {
     this._game.startMatch(this._snapshot.options);
     this._matchRecorded = false;
     this.hasMatch.set(true);
@@ -172,24 +172,24 @@ export class RealsportsBoxingView {
     this.projectSnapshot();
   });
   /** Opens the title screen, keeping an unfinished match paused. @public */
-  public readonly menuCommand = new Command(() => this.openMenu('intro'));
+  public readonly menuCommand = command<void>(() => this.openMenu('intro'));
   /** Opens the original control combinations and match rules. @public */
-  public readonly instructionsCommand = new Command(() => this.openMenu('instructions'));
+  public readonly instructionsCommand = command<void>(() => this.openMenu('instructions'));
   /** Restores the exact paused round or knockdown phase. @public */
-  public readonly resumeCommand = new Command(() => {
+  public readonly resumeCommand = command<void>(() => {
     if (this._snapshot.status === 'paused') this._game.togglePause();
     this.screen.set('game');
     this.projectSnapshot();
   }, this.canContinue);
   /** Advances visible matches and the title's silent demonstration. @public */
-  public readonly advanceFrameCommand = new Command<number>((elapsed) => {
+  public readonly advanceFrameCommand = command<number>((elapsed) => {
     if (this.screen() === 'game' || (this.screen() === 'intro' && !this.canContinue())) {
       this._game.step(elapsed);
       this.projectSnapshot();
     }
   });
   /** Samples the corresponding original joystick, without accepting menu input. @public */
-  public readonly inputCommand = new Command<{
+  public readonly inputCommand = command<{
     player: 0 | 1;
     control: BoxingControl;
     active: boolean;
@@ -200,14 +200,14 @@ export class RealsportsBoxingView {
     this.projectSnapshot();
   });
   /** Pauses on window or application focus loss. @public */
-  public readonly pauseCommand = new Command(() => {
+  public readonly pauseCommand = command<void>(() => {
     this._game.pause();
     this.projectSnapshot();
   });
   /** Releases both joysticks when focus moves to application controls. @public */
-  public readonly releaseInputsCommand = new Command(() => this._game.releaseInputs());
+  public readonly releaseInputsCommand = command<void>(() => this._game.releaseInputs());
   /** Toggles pause during a match while retaining the original phase. @public */
-  public readonly togglePauseCommand = new Command(
+  public readonly togglePauseCommand = command<void>(
     () => {
       this._game.togglePause();
       this.projectSnapshot();
@@ -215,9 +215,11 @@ export class RealsportsBoxingView {
     computed(() => this.screen() === 'game' && this.canContinue()),
   );
   /** Enables or silences match effects. @public */
-  public readonly toggleSoundCommand = new Command(() => this.soundMuted.update((muted) => !muted));
+  public readonly toggleSoundCommand = command<void>(() =>
+    this.soundMuted.update((muted) => !muted),
+  );
   /** Exposes a browser drawing failure at the place it can be retried. @public */
-  public readonly screenUnavailableCommand = new Command(() => this.screenAvailable.set(false));
+  public readonly screenUnavailableCommand = command<void>(() => this.screenAvailable.set(false));
 
   private readonly _screen = viewChild<ElementRef<HTMLCanvasElement>>('ringCanvas');
   private readonly _renderer = new RealsportsBoxingRenderer();
@@ -231,7 +233,7 @@ export class RealsportsBoxingView {
 
   /** Connects shared browser input to the two original joysticks. @public */
   public constructor(router: Router) {
-    this.backArcadeCommand = new Command(() => {
+    this.backArcadeCommand = command<void>(() => {
       this._game.pause();
       void router.navigate(['/main/arcade']);
     });

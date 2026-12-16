@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
+import { VIEW_PRESENTER, View } from '@pixel-brewery/presenter-angular';
 import {
   ApplicationDatePipe as DatePipe,
   ApplicationDecimalPipe as DecimalPipe,
@@ -24,12 +25,7 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import {
-  PaneSizeDirective,
-  View,
-  VIEW_PRESENTER,
-  WindowToolbarDirective,
-} from '@symphony/frontend-core';
+import { PaneSizeDirective, WindowToolbarDirective } from '@symphony/frontend-core';
 import { OrbitCanvasComponent } from '@symphony/frontend-ui';
 import { OrbitViewPresenter } from '../view-presenters/OrbitViewPresenter';
 

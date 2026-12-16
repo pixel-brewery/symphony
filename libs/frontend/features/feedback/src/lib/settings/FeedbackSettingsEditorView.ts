@@ -7,6 +7,7 @@ import {
   effect,
   inject,
 } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   ButtonComponent,
@@ -23,7 +24,6 @@ import {
   ToggleSwitchComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { SettingsConditionalComponent, SettingsRowComponent } from '@symphony/frontend-setting';
 import { FeedbackSettingsEditorViewPresenter } from './FeedbackSettingsEditorViewPresenter';
 import { TeamsFeedbackValidationIssuesLabelPipe } from './TeamsFeedbackValidationIssuesLabelPipe';
@@ -53,7 +53,7 @@ import { TeamsFeedbackValidationIssuesLabelPipe } from './TeamsFeedbackValidatio
     ToggleSwitchComponent,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: FeedbackSettingsEditorViewPresenter }],
+  providers: [provideViewPresenter(FeedbackSettingsEditorViewPresenter)],
   templateUrl: './FeedbackSettingsEditorView.html',
   styleUrl: './FeedbackSettingsEditorView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

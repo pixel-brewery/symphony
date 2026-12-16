@@ -1,6 +1,7 @@
 // #region Imports
 
 import { AsyncPipe } from '@angular/common';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
@@ -23,7 +24,6 @@ import {
   TextComponent,
   ToggleButtonComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { mosaikEventText } from '@symphony/frontend-setting';
 import { WorkspaceAvatarSourcePipe } from '@symphony/frontend-ui';
 import { WorkspaceAvatarDialogViewPresenter } from './WorkspaceAvatarDialogViewPresenter';
@@ -42,7 +42,7 @@ import { WorkspaceAvatarIconsPipe } from './WorkspaceAvatarIconsPipe';
   templateUrl: './WorkspaceAvatarDialogView.html',
   styleUrl: './WorkspaceAvatarDialogView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [{ provide: VIEW_PRESENTER, useClass: WorkspaceAvatarDialogViewPresenter }],
+  providers: [provideViewPresenter(WorkspaceAvatarDialogViewPresenter)],
   imports: [
     TranslateDirective,
     AsyncPipe,

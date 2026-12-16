@@ -254,7 +254,7 @@ describe('BoardViewPresenter', () => {
 
     // act
     presenter.createTaskCommand.execute({ id: 'ready', label: 'Ready', stageId: 'ready' });
-    presenter.createTaskCommand.execute();
+    presenter.createTaskCommand.execute(undefined);
 
     // assert
     expect(openSheet).toHaveBeenNthCalledWith(1, { columnId: 'ready', stageId: 'ready' });

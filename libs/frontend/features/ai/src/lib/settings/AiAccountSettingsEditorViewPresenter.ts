@@ -8,7 +8,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { Hydratable, ViewPresenter, Command } from '@symphony/frontend-core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import {
   createTrackedSettingsDraft,
   upsertSettingsItem,
@@ -112,11 +112,11 @@ export class AiAccountSettingsEditorViewPresenter extends Hydratable(ViewPresent
    */
   public readonly aiRuntimes: readonly AiRuntimeKind[] = ['codex', 'claude', 'opencode'];
 
-  private readonly _saveCommand: Command<void> = new Command(
+  private readonly _saveCommand: Command<void> = command<void>(
     () => void this.onExecuteSaveCommand(),
   );
 
-  private readonly _closeCommand: Command<void> = new Command(
+  private readonly _closeCommand: Command<void> = command<void>(
     () => void this.onExecuteCloseCommand(),
   );
 
@@ -138,7 +138,7 @@ export class AiAccountSettingsEditorViewPresenter extends Hydratable(ViewPresent
 
   private readonly _confirmInstallAiRuntimeCommand: Command<
     readonly [runtime: Connection['kind'], label: string]
-  > = new Command(
+  > = command(
     (parameters) => void this.onExecuteConfirmInstallAiRuntimeCommand(...parameters),
     computed(() => this.store.nativeInstallAvailable),
   );
@@ -147,11 +147,11 @@ export class AiAccountSettingsEditorViewPresenter extends Hydratable(ViewPresent
     this.resolveHasExistingAiAccount(),
   );
 
-  private readonly _updateAiAccountProviderCommand: Command<unknown> = new Command(
+  private readonly _updateAiAccountProviderCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateAiAccountProviderCommand(event),
   );
 
-  private readonly _updateAiAccountLoginMethodCommand: Command<unknown> = new Command(
+  private readonly _updateAiAccountLoginMethodCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateAiAccountLoginMethodCommand(event),
   );
 
@@ -167,27 +167,27 @@ export class AiAccountSettingsEditorViewPresenter extends Hydratable(ViewPresent
     this.resolveCanConnectAiAccount(),
   );
 
-  private readonly _connectAiAccountCommand: Command<void> = new Command(
+  private readonly _connectAiAccountCommand: Command<void> = command<void>(
     () => void this.onExecuteConnectAiAccountCommand(),
   );
 
-  private readonly _confirmRemoveAiAccountCommand: Command<void> = new Command(
+  private readonly _confirmRemoveAiAccountCommand: Command<void> = command<void>(
     () => void this.onExecuteConfirmRemoveAiAccountCommand(),
   );
 
-  private readonly _completeClaudeLoginCommand: Command<void> = new Command(
+  private readonly _completeClaudeLoginCommand: Command<void> = command<void>(
     () => void this.onExecuteCompleteClaudeLoginCommand(),
   );
 
-  private readonly _refreshAiAccountStatusCommand: Command<void> = new Command(
+  private readonly _refreshAiAccountStatusCommand: Command<void> = command<void>(
     () => void this.onExecuteRefreshAiAccountStatusCommand(),
   );
 
-  private readonly _disconnectAiAccountCommand: Command<void> = new Command(
+  private readonly _disconnectAiAccountCommand: Command<void> = command<void>(
     () => void this.onExecuteDisconnectAiAccountCommand(),
   );
 
-  private readonly _confirmImportOpenCodeCredentialsCommand: Command<void> = new Command(
+  private readonly _confirmImportOpenCodeCredentialsCommand: Command<void> = command<void>(
     () => void this.onExecuteConfirmImportOpenCodeCredentialsCommand(),
   );
   // #endregion

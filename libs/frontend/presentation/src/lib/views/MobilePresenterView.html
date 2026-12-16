@@ -78,7 +78,7 @@
             [header]="'QR code expired'"
             [content]="'Generate and scan a new QR code in Symphony Desktop.'"
           />
-          } @case ('approved') { @if (presenter.loading()) {
+          } @case ('approved') { @if (presenter.storeLoading()) {
           <mosaik-busy-state
             class="h-auto min-h-24 shrink-0"
             test-id="mobile-connection-loading"

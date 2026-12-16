@@ -1,7 +1,7 @@
 // #region Imports
 
 import { inject, Injectable } from '@angular/core';
-import { Command } from '@symphony/frontend-core';
+import { command } from '@pixel-brewery/presenter-angular';
 import { createImmediateSetting, mosaikEventValue } from '@symphony/frontend-setting';
 import type { ApplicationSettingsDto } from '@symphony/ipc-contracts-composition';
 import { PLATFORM_SETTINGS_CONTEXT } from '../ports/PlatformSettingsContextToken';
@@ -39,7 +39,7 @@ export class AppearanceSettingsStore {
    * @public
    * @readonly
    */
-  public readonly updateThemeCommand = new Command<unknown>((event) => {
+  public readonly updateThemeCommand = command<unknown>((event) => {
     const value = mosaikEventValue(event);
     if (value === 'light' || value === 'dark' || value === 'system') void this.applyTheme(value);
   });

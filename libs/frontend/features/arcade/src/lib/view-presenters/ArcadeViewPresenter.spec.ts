@@ -7,8 +7,8 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
 import { Router } from '@angular/router';
-import { DialogService } from '@pixel-brewery/mosaik-elements-angular';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import type { ArcadeLeaderboardDialog } from '../leaderboard/ArcadeLeaderboardDialog';
 import { ArcadeLeaderboardStore } from '../leaderboard/ArcadeLeaderboardStore';
 import { ArcadeGameIds } from '../games/ArcadeGameIds';
 import { ArcadeViewPresenter } from './ArcadeViewPresenter';
@@ -22,16 +22,16 @@ describe('ArcadeViewPresenter', () => {
 
   function arrange() {
     const navigate = vi.fn<(commands: readonly string[]) => Promise<boolean>>(async () => true);
-    const show = vi.fn();
+    const open = vi.fn();
     const presenter = TestBed.runInInjectionContext(
       () =>
         new ArcadeViewPresenter(
           { navigate } as unknown as Router,
           { entries: signal([]) } as unknown as ArcadeLeaderboardStore,
-          { show } as unknown as DialogService,
+          { open } as unknown as ArcadeLeaderboardDialog,
         ),
     );
-    return { presenter, navigate, show };
+    return { presenter, navigate, open };
   }
 
   it('lists the eight active games in catalog order with their covers and player counts', () => {
@@ -66,7 +66,7 @@ describe('ArcadeViewPresenter', () => {
 
   it('opens each game on its unchanged route and the leaderboard as a dialog', () => {
     // arrange
-    const { presenter, navigate, show } = arrange();
+    const { presenter, navigate, open } = arrange();
 
     // act
     for (const game of presenter.games) game.play.execute();
@@ -76,6 +76,6 @@ describe('ArcadeViewPresenter', () => {
     expect(navigate.mock.calls.map(([commands]) => commands)).toEqual(
       presenter.games.map((game) => [`/main/arcade/${game.id}`]),
     );
-    expect(show).toHaveBeenCalledTimes(1);
+    expect(open).toHaveBeenCalledExactlyOnceWith([]);
   });
 });

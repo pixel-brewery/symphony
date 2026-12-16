@@ -1,17 +1,14 @@
 // #region Imports
 
 import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { DrawerService, type IDrawerRef } from '@pixel-brewery/mosaik-elements-angular';
 import type { ICiRun, ICiRunDetails, ICiWorkflow } from '@symphony/domain-ci';
 import {
   Clock,
-  Command,
   EXECUTION_OPERATIONS,
   ExternalLinkService,
-  Hydratable,
-  ViewPresenter,
   WorkspaceScopePresenter,
 } from '@symphony/frontend-core';
 import { ApplicationBootstrap } from '@symphony/frontend-core/bootstrap';
@@ -20,8 +17,7 @@ import { NotificationService } from '@symphony/frontend-notification';
 import type { ICollectionListMenuSelection } from '@symphony/frontend-ui';
 import { CI_ACTION_CONTEXT } from '../../ports/CiActionContextToken';
 import { CiStore } from '../../state/CiStore';
-import { ActionDrawerView } from '../views/drawers/ActionDrawerView';
-import type { IActionDrawerData } from '../views/drawers/IActionDrawerData';
+import { ActionDrawer } from '../services/ActionDrawer';
 import {
   type ActionsRunSort,
   resolveActionsListCommand,
@@ -92,7 +88,7 @@ export class ActionsViewPresenter extends Hydratable(ViewPresenter) {
   private readonly _bootstrap = inject(ApplicationBootstrap);
   private readonly _externalLinks = inject(ExternalLinkService);
   private readonly _notifications = inject(NotificationService);
-  private readonly _drawers = inject(DrawerService);
+  private readonly _actionDrawer = inject(ActionDrawer);
   private readonly _executions = inject(EXECUTION_OPERATIONS, { optional: true });
   private readonly _route = inject(ActivatedRoute);
   private readonly _router = inject(Router);
@@ -102,7 +98,6 @@ export class ActionsViewPresenter extends Hydratable(ViewPresenter) {
   private readonly _selectedRunId = signal<string | undefined>(undefined);
   private readonly _historyLimit = signal(HISTORY_PAGE_SIZE);
   private readonly _runDetails = signal<ISelectedRunDetails | undefined>(undefined);
-  private _activeDrawer?: IDrawerRef<IActionDrawerData>;
 
   /**
    * Current time from the shared clock, for elapsed and start times.
@@ -511,61 +506,61 @@ export class ActionsViewPresenter extends Hydratable(ViewPresenter) {
     query: this.searchQuery(),
   }));
 
-  private readonly _refreshCommand = new Command<void>(() => void this.onExecuteRefreshCommand());
-  private readonly _selectWorkflowCommand = new Command<'all' | string>(
+  private readonly _refreshCommand = command<void>(() => void this.onExecuteRefreshCommand());
+  private readonly _selectWorkflowCommand = command<'all' | string>(
     (workflowId) => void this.onExecuteSelectWorkflowCommand(workflowId),
   );
-  private readonly _openRunCommand = new Command<IActionRunRow>((row) =>
+  private readonly _openRunCommand = command<IActionRunRow>((row) =>
     this.onExecuteOpenRunCommand(row),
   );
-  private readonly _showOlderRunsCommand = new Command<void>(() =>
+  private readonly _showOlderRunsCommand = command<void>(() =>
     this._historyLimit.update((limit) => limit + HISTORY_PAGE_SIZE),
   );
-  private readonly _activateListMenuOptionCommand = new Command<ICollectionListMenuSelection>(
+  private readonly _activateListMenuOptionCommand = command<ICollectionListMenuSelection>(
     (selection) => void this.onExecuteActivateListMenuOptionCommand(selection),
   );
-  private readonly _viewLogCommand = new Command<IActionRunRow>(
+  private readonly _viewLogCommand = command<IActionRunRow>(
     (row) => void this.onExecuteViewLogCommand(row),
   );
-  private readonly _stopRunCommand = new Command<IActionRunRow>(
+  private readonly _stopRunCommand = command<IActionRunRow>(
     (row) => void this.onExecuteStopRunCommand(row),
   );
-  private readonly _cancelRunCommand = new Command<IActionRunRow>(
+  private readonly _cancelRunCommand = command<IActionRunRow>(
     (row) => void this.onExecuteCancelRunCommand(row),
   );
-  private readonly _rerunCommand = new Command<IActionRunRow>(
+  private readonly _rerunCommand = command<IActionRunRow>(
     (row) => void this.onExecuteRerunCommand(row),
   );
-  private readonly _runLocallyCommand = new Command<IActionRunRow>(
+  private readonly _runLocallyCommand = command<IActionRunRow>(
     (row) => void this.onExecuteRunLocallyCommand(row),
   );
-  private readonly _openInGitHubCommand = new Command<IActionRunRow>((row) =>
+  private readonly _openInGitHubCommand = command<IActionRunRow>((row) =>
     this._externalLinks.open(row.run?.externalUrl),
   );
-  private readonly _fixWithAiCommand = new Command<void>(() => void this.onExecuteFixWithAi());
-  private readonly _openAutomationSettingsCommand = new Command<void>(
+  private readonly _fixWithAiCommand = command<void>(() => void this.onExecuteFixWithAi());
+  private readonly _openAutomationSettingsCommand = command<void>(
     () =>
       void this._router.navigate(['/main/settings'], { queryParams: { section: 'automation' } }),
   );
-  private readonly _openLocalCiSettingsCommand = new Command<string>(
+  private readonly _openLocalCiSettingsCommand = command<string>(
     (workspaceId) =>
       void this._router.navigate(['/main/settings'], {
         queryParams: { workspace: workspaceId, section: 'local-ci' },
       }),
   );
-  private readonly _dispatchWorkflowCommand = new Command<ICiWorkflow>(
+  private readonly _dispatchWorkflowCommand = command<ICiWorkflow>(
     (workflow) => void this.onExecuteDispatchWorkflowCommand(workflow),
   );
-  private readonly _dispatchWorkflowLocallyCommand = new Command<ICiWorkflow>(
+  private readonly _dispatchWorkflowLocallyCommand = command<ICiWorkflow>(
     (workflow) => void this.onExecuteDispatchWorkflowLocallyCommand(workflow),
   );
-  private readonly _updateDispatchInputCommand = new Command<readonly [string, string]>(
-    ([id, value]) => this.dispatchInputs.update((inputs) => ({ ...inputs, [id]: value })),
+  private readonly _updateDispatchInputCommand = command<readonly [string, string]>(([id, value]) =>
+    this.dispatchInputs.update((inputs) => ({ ...inputs, [id]: value })),
   );
-  private readonly _confirmDispatchCommand = new Command<void>(
+  private readonly _confirmDispatchCommand = command<void>(
     () => void this.onExecuteConfirmDispatchCommand(),
   );
-  private readonly _cancelDispatchCommand = new Command<void>(() =>
+  private readonly _cancelDispatchCommand = command<void>(() =>
     this.dispatchProposal.set(undefined),
   );
 
@@ -735,20 +730,10 @@ export class ActionsViewPresenter extends Hydratable(ViewPresenter) {
   }
 
   private onExecuteViewLogCommand(row: IActionRunRow): void {
-    if (this._activeDrawer && this._drawers.isShown(this._activeDrawer)) {
-      this._activeDrawer.requestAttention();
-      return;
-    }
     const repository = this._context
       .settings()
       ?.repositoryBindings.find((candidate) => candidate.id === row.run?.repositoryBindingId);
-    const drawer = this._drawers.show<IActionDrawerData>(ActionDrawerView, {
-      data: { run: toActionDrawerRun(row, repository?.displayName) },
-    });
-    this._activeDrawer = drawer;
-    drawer.closed.subscribe(() => {
-      if (this._activeDrawer === drawer) this._activeDrawer = undefined;
-    });
+    this._actionDrawer.open({ run: toActionDrawerRun(row, repository?.displayName) });
   }
 
   private async onExecuteStopRunCommand(row: IActionRunRow): Promise<void> {

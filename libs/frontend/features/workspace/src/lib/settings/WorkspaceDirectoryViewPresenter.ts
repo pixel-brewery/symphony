@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
-import { Command } from '@symphony/frontend-core';
+import { command } from '@pixel-brewery/presenter-angular';
 import {
   SettingsAlertService,
   SettingsEditorService,
@@ -107,7 +107,7 @@ export class WorkspaceDirectoryViewPresenter {
    * @public
    * @readonly
    */
-  public readonly openSettingsWorkspaceCommand = new Command<string>((workspaceId) => {
+  public readonly openSettingsWorkspaceCommand = command<string>((workspaceId) => {
     if (this.entries().some((entry) => entry.workspace.id === workspaceId))
       this._session.openWorkspace(workspaceId);
   });
@@ -118,7 +118,7 @@ export class WorkspaceDirectoryViewPresenter {
    * @public
    * @readonly
    */
-  public readonly addWorkspaceCommand = new Command<void>(() => {
+  public readonly addWorkspaceCommand = command<void>(() => {
     void this._editors.open({ kind: 'workspace' });
   });
 
@@ -128,7 +128,7 @@ export class WorkspaceDirectoryViewPresenter {
    * @public
    * @readonly
    */
-  public readonly importWorkspaceCommand = new Command<void>(() => {
+  public readonly importWorkspaceCommand = command<void>(() => {
     void this.importWorkspace();
   });
 

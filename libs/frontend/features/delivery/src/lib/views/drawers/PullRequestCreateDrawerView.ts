@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { ApplicationDatePipe as DatePipe } from '@symphony/frontend-intl';
 import { FormField } from '@angular/forms/signals';
 import {
@@ -35,7 +36,6 @@ import {
   TooltipDirective,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { MarkdownComponent } from '@symphony/frontend-ui';
 import { PullRequestComparisonPresentationPipe } from '../../pipes/PullRequestComparisonPresentationPipe';
 import { ShortRevisionPipe } from '../../pipes/ShortRevisionPipe';
@@ -88,7 +88,7 @@ import { PullRequestCreateDrawerViewPresenter } from '../../view-presenters/Pull
     TooltipDirective,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: PullRequestCreateDrawerViewPresenter }],
+  providers: [provideViewPresenter(PullRequestCreateDrawerViewPresenter)],
   templateUrl: './PullRequestCreateDrawerView.html',
   styleUrl: './PullRequestCreateDrawerView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

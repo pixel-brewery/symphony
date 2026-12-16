@@ -1,27 +1,23 @@
 // #region Imports
 
 import { Location } from '@angular/common';
+import { command, type Command } from '@pixel-brewery/presenter-angular';
 import { computed, DestroyRef, effect, inject, Injectable, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
-import { DrawerService, THEME, type IDrawerRef } from '@pixel-brewery/mosaik-elements-angular';
+import { THEME } from '@pixel-brewery/mosaik-elements-angular';
 import { projectAgentActivity } from '@symphony/domain-execution';
 import {
   browserStorage,
   Clock,
-  Command,
   NavigationRegistry,
   WindowSidebar,
   type INavigationItem,
 } from '@symphony/frontend-core';
 import type { ApplicationSettingsDto } from '@symphony/ipc-contracts-composition';
 import { filter } from 'rxjs';
-import {
-  ActionDrawerView,
-  type IActionDrawerData,
-} from '@symphony/frontend-feature-ci/presentation';
-import { ExecutionDrawerView } from '@symphony/frontend-feature-execution';
-import { type IExecutionDrawerData } from '@symphony/frontend-feature-execution';
+import { ActionDrawer } from '@symphony/frontend-feature-ci/presentation';
+import { ExecutionDrawer } from '@symphony/frontend-feature-execution';
 import { buildRailRuns, type IRailRun } from '@symphony/frontend-feature-execution/projections';
 import { CommandPalette } from '@symphony/frontend-search';
 import { DesktopUpdateStore } from '@symphony/frontend-update';
@@ -70,7 +66,8 @@ export class PresenterViewPresenter {
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _store = inject(PRESENTATION_CONTEXT);
   private readonly _navigation = inject(NavigationRegistry);
-  private readonly _drawerService = inject(DrawerService);
+  private readonly _actionDrawer = inject(ActionDrawer);
+  private readonly _executionDrawer = inject(ExecutionDrawer);
   private readonly _palette = inject(CommandPalette);
   private readonly _clock = inject(Clock);
   private readonly _sidebar = inject(WindowSidebar);
@@ -83,9 +80,7 @@ export class PresenterViewPresenter {
   private _pendingTrigger: NavigationStart['navigationTrigger'];
   private _pendingRestoredId: number | undefined;
   private _pendingReplacesUrl = false;
-  private _activeExecutionDrawer?: IDrawerRef<IExecutionDrawerData>;
   private _openedRunLink = '';
-  private _activeActionDrawer?: IDrawerRef<IActionDrawerData>;
 
   /**
    * The theme.
@@ -392,49 +387,49 @@ export class PresenterViewPresenter {
 
   private readonly _navigationItems = this._navigation.byRegion('desktop-main');
 
-  private readonly _toggleSidebarCommand: Command<void> = new Command(() =>
+  private readonly _toggleSidebarCommand: Command<void> = command<void>(() =>
     this.setSidebarCollapsed(!this.isSidebarCollapsed()),
   );
-  private readonly _goBackCommand: Command<void> = new Command(() => {
+  private readonly _goBackCommand: Command<void> = command<void>(() => {
     if (this._history().index > 0) this._location.back();
     else void this._router.navigateByUrl(this._lastScreen.read() ?? '/main/home');
   }, this.canGoBack);
-  private readonly _goForwardCommand: Command<void> = new Command(
+  private readonly _goForwardCommand: Command<void> = command<void>(
     () => this._location.forward(),
     this.canGoForward,
   );
-  private readonly _navigateToRouteCommand: Command<string> = new Command((path) => {
+  private readonly _navigateToRouteCommand: Command<string> = command((path) => {
     void this._router.navigateByUrl(path);
   });
-  private readonly _selectWorkspaceCommand: Command<string> = new Command((workspaceId) => {
+  private readonly _selectWorkspaceCommand: Command<string> = command((workspaceId) => {
     void this._store.selectWorkspaceScope(workspaceId);
   });
-  private readonly _openSettingsCommand: Command<void> = new Command(
+  private readonly _openSettingsCommand: Command<void> = command<void>(
     () => void this._router.navigateByUrl('/main/settings'),
   );
-  private readonly _openPaletteCommand: Command<void> = new Command(() => this._palette.open());
-  private readonly _openRailRunCommand: Command<IRailRun> = new Command(
+  private readonly _openPaletteCommand: Command<void> = command<void>(() => this._palette.open());
+  private readonly _openRailRunCommand: Command<IRailRun> = command(
     (run) => void this.onExecuteOpenRailRunCommand(run),
   );
-  private readonly _openAgentCommand: Command<string | undefined> = new Command((executionId) => {
+  private readonly _openAgentCommand: Command<string | undefined> = command((executionId) => {
     if (executionId) this.openExecution(executionId);
   });
   private readonly _removeQueuedRunCommand: Command<readonly [run: IRailRun, event?: Event]> =
-    new Command((parameters) => void this.onExecuteRemoveQueuedRunCommand(...parameters));
-  private readonly _selectRunViewCommand: Command<RunView> = new Command((view) => {
+    command((parameters) => void this.onExecuteRemoveQueuedRunCommand(...parameters));
+  private readonly _selectRunViewCommand: Command<RunView> = command((view) => {
     this.selectedRunView.set(view);
     browserStorage()?.setItem(RUN_VIEW_STORAGE_KEY, view);
   });
   private readonly _syncBusy = signal(false);
-  private readonly _synchronizeCommand: Command<void> = new Command(
+  private readonly _synchronizeCommand: Command<void> = command<void>(
     () => void this.synchronize(),
     computed(() => !this._syncBusy()),
   );
-  private readonly _installUpdateCommand: Command<void> = new Command(
+  private readonly _installUpdateCommand: Command<void> = command<void>(
     () => void this.updates.install(),
     computed(() => this.updates.state()?.kind === 'ready' && !this.updates.busy()),
   );
-  private readonly _downloadUpdateCommand: Command<void> = new Command(
+  private readonly _downloadUpdateCommand: Command<void> = command<void>(
     () => void this.updates.download(),
     computed(() => this.updates.state()?.kind === 'available' && !this.updates.busy()),
   );
@@ -602,17 +597,7 @@ export class PresenterViewPresenter {
 
   private openExecution(executionId: string): void {
     if (!this.executionAvailable) return;
-    if (this._activeExecutionDrawer && this._drawerService.isShown(this._activeExecutionDrawer)) {
-      this._activeExecutionDrawer.requestAttention();
-      return;
-    }
-    const drawer = this._drawerService.show<IExecutionDrawerData>(ExecutionDrawerView, {
-      data: { executionId },
-    });
-    this._activeExecutionDrawer = drawer;
-    drawer.closed.subscribe(() => {
-      if (this._activeExecutionDrawer === drawer) this._activeExecutionDrawer = undefined;
-    });
+    this._executionDrawer.open(executionId);
   }
 
   private onExecuteOpenRailRunCommand(run: IRailRun): void {
@@ -633,17 +618,7 @@ export class PresenterViewPresenter {
 
   private openAction(run: IRailRun): void {
     if (!this.ciAvailable) return;
-    if (this._activeActionDrawer && this._drawerService.isShown(this._activeActionDrawer)) {
-      this._activeActionDrawer.requestAttention();
-      return;
-    }
-    const drawer = this._drawerService.show<IActionDrawerData>(ActionDrawerView, {
-      data: { run },
-    });
-    this._activeActionDrawer = drawer;
-    drawer.closed.subscribe(() => {
-      if (this._activeActionDrawer === drawer) this._activeActionDrawer = undefined;
-    });
+    this._actionDrawer.open({ run });
   }
 
   private setSidebarCollapsed(value: boolean): void {

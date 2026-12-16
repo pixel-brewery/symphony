@@ -1,7 +1,7 @@
 // #region Imports
 
 import { inject, Injectable, type Signal } from '@angular/core';
-import { Command, ViewPresenter } from '@symphony/frontend-core';
+import { ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { ArcadeGameIds } from '../games/ArcadeGameIds';
 import { ARCADE_GOD_MODE_STATE } from '../god-mode/ArcadeGodModeStateToken';
 import { ARCADE_SETTINGS_CONTEXT } from './ArcadeSettingsContextToken';
@@ -19,7 +19,7 @@ export class ArcadeSettingsCardViewPresenter extends ViewPresenter {
 
   private readonly _context = inject(ARCADE_SETTINGS_CONTEXT);
   private readonly _godMode = inject(ARCADE_GOD_MODE_STATE);
-  private readonly _updateArcadeEnabledCommand = new Command<boolean>(
+  private readonly _updateArcadeEnabledCommand = command<boolean>(
     (enabled) => void this.onExecuteUpdateArcadeEnabledCommand(enabled),
   );
 

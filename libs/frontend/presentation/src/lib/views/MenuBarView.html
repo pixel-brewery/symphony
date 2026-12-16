@@ -36,7 +36,7 @@
         [appearance]="'plain'"
         [attr.aria-label]="tr('loc.symphony.open.symphony.d5e8ef')"
         [mosaikTooltip]="tr('loc.symphony.open.symphony.d5e8ef')"
-        [command]="{ click: presenter.openSymphonyCommand }"
+        [presenterCommand]="{ click: presenter.openSymphonyCommand }"
       />
       <mosaik-button
         class="flex-none"
@@ -46,7 +46,7 @@
         [appearance]="'plain'"
         [attr.aria-label]="tr('loc.symphony.settings.74a883')"
         [mosaikTooltip]="tr('loc.symphony.settings.74a883')"
-        [command]="{ click: presenter.openSettingsCommand }"
+        [presenterCommand]="{ click: presenter.openSettingsCommand }"
       />
     </header>
 
@@ -139,8 +139,8 @@
             [attr.test-id]="'menu-bar-pause-' + executionId"
             [attr.aria-label]="tr('loc.symphony.pause.23266c', [agent.name])"
             [mosaikTooltip]="tr('loc.symphony.pause.858e4b')"
-            [command]="{ click: presenter.pauseExecutionCommand }"
-            [commandParameter]="executionId"
+            [presenterCommand]="{ click: presenter.pauseExecutionCommand }"
+            [presenterCommandParameter]="executionId"
           />
           } @else if (presenter.resumableExecutionIds().has(executionId)) {
           <mosaik-button
@@ -152,8 +152,8 @@
             [attr.test-id]="'menu-bar-resume-' + executionId"
             [attr.aria-label]="tr('loc.symphony.resume.3f06b5', [agent.name])"
             [mosaikTooltip]="tr('loc.symphony.resume.d640c7')"
-            [command]="{ click: presenter.resumeExecutionCommand }"
-            [commandParameter]="executionId"
+            [presenterCommand]="{ click: presenter.resumeExecutionCommand }"
+            [presenterCommandParameter]="executionId"
           />
           } }
         </div>
@@ -246,8 +246,8 @@
             [appearance]="'plain'"
             [attr.aria-label]="tr('loc.symphony.open.e71b40', [run.title])"
             [mosaikTooltip]="tr('loc.symphony.open.run.95fe73')"
-            [command]="{ click: presenter.openRunCommand }"
-            [commandParameter]="run"
+            [presenterCommand]="{ click: presenter.openRunCommand }"
+            [presenterCommandParameter]="run"
           />
         </div>
         } @empty { @if (!presenter.actionsError()) {
@@ -275,7 +275,7 @@
             [iconSize]="'small'"
             [iconPosition]="'after'"
             [appearance]="'plain'"
-            [command]="{ click: presenter.openAllRunsCommand }"
+            [presenterCommand]="{ click: presenter.openAllRunsCommand }"
           />
         </div>
       </div>
@@ -459,7 +459,7 @@
           [variant]="'primary'"
           [isChecked]="capacity.enabled"
           [disabled]="presenter.autonomyBusy()"
-          [command]="{
+          [presenterCommand]="{
           checked: presenter.enableAutonomyCommand,
           unchecked: presenter.disableAutonomyCommand
         }"
@@ -534,7 +534,7 @@
           [iconSize]="'small'"
           [appearance]="'outline'"
           [isBusy]="presenter.updates.busy()"
-          [command]="{ click: presenter.updateSymphonyCommand }"
+          [presenterCommand]="{ click: presenter.updateSymphonyCommand }"
         />
         } @else if (update?.kind === 'ready') {
         <mosaik-button
@@ -544,7 +544,7 @@
           [appearance]="'solid'"
           [variant]="'primary'"
           [isBusy]="presenter.updates.busy()"
-          [command]="{ click: presenter.updateSymphonyCommand }"
+          [presenterCommand]="{ click: presenter.updateSymphonyCommand }"
         />
         }
       </div>
@@ -558,7 +558,7 @@
         [horizontalContentAlignment]="'left'"
         [isBusy]="presenter.updates.busy()"
         [disabled]="!presenter.updateSymphonyCommand.canExecute()"
-        [command]="{ click: presenter.updateSymphonyCommand }"
+        [presenterCommand]="{ click: presenter.updateSymphonyCommand }"
       />
       }
     </section>
@@ -589,7 +589,7 @@
           [appearance]="'plain'"
           [fit]="'width'"
           [horizontalContentAlignment]="'left'"
-          [command]="{ click: presenter.openSymphonyCommand }"
+          [presenterCommand]="{ click: presenter.openSymphonyCommand }"
         />
         <span class="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2">
           <mosaik-kbd [value]="['Meta', 'O']" [isCompact]="true" />
@@ -603,7 +603,7 @@
           [appearance]="'plain'"
           [fit]="'width'"
           [horizontalContentAlignment]="'left'"
-          [command]="{ click: presenter.newWorkItemCommand }"
+          [presenterCommand]="{ click: presenter.newWorkItemCommand }"
         />
         <span class="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2">
           <mosaik-kbd [value]="['Meta', 'N']" [isCompact]="true" />
@@ -617,7 +617,7 @@
           [appearance]="'plain'"
           [fit]="'width'"
           [horizontalContentAlignment]="'left'"
-          [command]="{ click: presenter.openSettingsCommand }"
+          [presenterCommand]="{ click: presenter.openSettingsCommand }"
         />
         <span class="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2">
           <mosaik-kbd [value]="['Meta', ',']" [isCompact]="true" />
@@ -632,7 +632,7 @@
           [appearance]="'plain'"
           [fit]="'width'"
           [horizontalContentAlignment]="'left'"
-          [command]="{ click: presenter.quitSymphonyCommand }"
+          [presenterCommand]="{ click: presenter.quitSymphonyCommand }"
         />
         <span class="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2">
           <mosaik-kbd [value]="['Meta', 'Q']" [isCompact]="true" />

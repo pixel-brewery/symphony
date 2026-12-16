@@ -1,13 +1,13 @@
 // #region Imports
 
 import { inject, Injectable } from '@angular/core';
+import { ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import {
   Cancel,
   DIALOG_REF,
   DIALOG_REF_DATA,
   type IDialogRef,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, ViewPresenter } from '@symphony/frontend-core';
 import type { ArcadeLeaderboardEntry } from './ArcadeLeaderboardEntry';
 import type { IArcadeLeaderboardDialogData } from './IArcadeLeaderboardDialogData';
 
@@ -63,7 +63,7 @@ export class ArcadeLeaderboardDialogViewPresenter extends ViewPresenter {
     (entry): entry is RiverRaidLeaderboardEntry => entry.game === 'river-raid',
   );
   /** Closes the read-only leaderboard. @public @readonly */
-  public readonly closeCommand = new Command(() => {
+  public readonly closeCommand = command<void>(() => {
     this._dialogRef.close(Cancel.negative());
   });
 

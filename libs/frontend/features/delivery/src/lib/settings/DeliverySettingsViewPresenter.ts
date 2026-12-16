@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import {
   mosaikEventText,
   SETTINGS_WORKSPACE_CONTEXT,
@@ -76,13 +76,13 @@ export class DeliverySettingsViewPresenter extends Hydratable(ViewPresenter) {
     ),
   );
   /** @public */
-  public readonly selectDeliveryRepositoryCommand = new Command<unknown>((event) => {
+  public readonly selectDeliveryRepositoryCommand = command<unknown>((event) => {
     const id = mosaikEventText(event);
     if (this.deliveryRepositories().some((repository) => repository.id === id))
       this.deliveryRepositoryId.set(id!);
   });
   /** Opens an explicit draft in the existing settings editor. @public */
-  public readonly openDeliveryTargetCommand = new Command<string | undefined>((targetId) => {
+  public readonly openDeliveryTargetCommand = command<string | undefined>((targetId) => {
     const repository = this.deliveryRepository();
     if (
       !repository ||
@@ -97,7 +97,7 @@ export class DeliverySettingsViewPresenter extends Hydratable(ViewPresenter) {
     });
   });
   /** Removes configuration only, after an explicit confirmation. @public */
-  public readonly removeDeliveryTargetCommand = new Command<string>((targetId) => {
+  public readonly removeDeliveryTargetCommand = command<string>((targetId) => {
     const target = this.deliveryTargets().find((item) => item.id === targetId);
     if (!target || this._context.configurationBusy()) return;
     void this._alerts
@@ -133,7 +133,7 @@ export class DeliverySettingsViewPresenter extends Hydratable(ViewPresenter) {
     return repositories;
   });
   private readonly _selectWorkspaceSettingsSectionCommand: Command<WorkspaceSettingsSection> =
-    new Command((section) => void this.onExecuteSelectWorkspaceSettingsSectionCommand(section));
+    command((section) => void this.onExecuteSelectWorkspaceSettingsSectionCommand(section));
   private readonly _workspaceRepositories = computed(
     () => (workspaceId: string) => this.resolveWorkspaceRepositories(workspaceId),
   );
@@ -143,13 +143,13 @@ export class DeliverySettingsViewPresenter extends Hydratable(ViewPresenter) {
   private readonly _repositoryManaged = computed(
     () => (repositoryBindingId: string) => this.resolveRepositoryManaged(repositoryBindingId),
   );
-  private readonly _prepareRepositoryCommand: Command<RepositoryBinding> = new Command(
+  private readonly _prepareRepositoryCommand: Command<RepositoryBinding> = command(
     (repository) => void this.onExecutePrepareRepositoryCommand(repository),
   );
   private readonly _openRepositoryCommand: Command<
     readonly [workspaceId: string, repositoryBindingId?: string]
-  > = new Command((parameters) => void this.onExecuteOpenRepositoryCommand(...parameters));
-  private readonly _confirmRemoveRepositoryCommand: Command<RepositoryBinding> = new Command(
+  > = command((parameters) => void this.onExecuteOpenRepositoryCommand(...parameters));
+  private readonly _confirmRemoveRepositoryCommand: Command<RepositoryBinding> = command(
     (repository) => void this.onExecuteConfirmRemoveRepositoryCommand(repository),
   );
   // #endregion

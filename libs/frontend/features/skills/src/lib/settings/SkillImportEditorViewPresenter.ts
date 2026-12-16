@@ -1,7 +1,7 @@
 // #region Imports
 import { ApplicationRef, ChangeDetectorRef, inject, Injectable, signal } from '@angular/core';
+import { Hydratable, ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { DIALOG_REF, DIALOG_REF_DATA } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
 import { SkillStore } from '../catalog/SkillStore';
 import type { ISkillImportEditorRequest } from './ISkillImportEditorRequest';
 import { SKILL_IMPORT_PATHS } from './SkillImportPathsToken';
@@ -28,13 +28,13 @@ export class SkillImportEditorViewPresenter extends Hydratable(ViewPresenter) {
   public readonly editorBusy = inject(SKILLS_SETTINGS_CONTEXT).editorBusy;
   /** Whether the import may be confirmed. @public @readonly */
   public readonly canSave = (): boolean => true;
-  private readonly _chooseImportDirectoryCommand = new Command<void>(() => {
+  private readonly _chooseImportDirectoryCommand = command<void>(() => {
     void this.onExecuteChooseImportDirectoryCommand();
   });
-  private readonly _saveCommand = new Command<void>(() => {
+  private readonly _saveCommand = command<void>(() => {
     void this.onExecuteSaveCommand();
   });
-  private readonly _closeCommand = new Command<void>(() => this._dialogRef.close());
+  private readonly _closeCommand = command<void>(() => this._dialogRef.close());
   // #endregion
   // #region Properties
   /** Chooses the portable directory through the typed native bridge. @public @readonly */

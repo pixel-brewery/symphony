@@ -1,6 +1,7 @@
 // #region Imports
 
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { Router } from '@angular/router';
 import {
   Cancel,
@@ -10,7 +11,6 @@ import {
 } from '@pixel-brewery/mosaik-elements-angular';
 import type { IBoardColumn, IWorkItem } from '@symphony/domain-work';
 import { findStage, stageExecutesRole } from '@symphony/domain-workflow';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
 import { DesktopSpeechRecognitionService } from '@symphony/frontend-interaction';
 import { WORK_SKILLS_READ } from '../../ports/WorkSkillsReadToken';
 import { WORK_TASK_CONTEXT } from '../../ports/WorkTaskContextToken';
@@ -211,49 +211,47 @@ export class NewWorkItemSheetViewPresenter extends Hydratable(ViewPresenter) {
     this._attempted() ? this._work.workItemMutationError() : undefined,
   );
 
-  private readonly _selectInputModeCommand = new Command<WorkflowInputMode>((mode) =>
+  private readonly _selectInputModeCommand = command<WorkflowInputMode>((mode) =>
     this.inputMode.set(mode),
   );
-  private readonly _updateDraftPromptCommand = new Command<unknown>((event) => {
+  private readonly _updateDraftPromptCommand = command<unknown>((event) => {
     const value = readEventText(event);
     if (value !== undefined) this.draftPrompt.set(value);
   });
-  private readonly _updateCreationAgentCommand = new Command<unknown>((event) => {
+  private readonly _updateCreationAgentCommand = command<unknown>((event) => {
     const value = String(readEventValue(event) ?? '');
     if (this.creationAgents().some((agent) => agent.id === value)) this.creationAgentId.set(value);
   });
-  private readonly _draftCommand = new Command<unknown>((event) => void this.onExecuteDraft(event));
-  private readonly _cancelDraftCommand = new Command<void>(() => void this.onExecuteCancelDraft());
-  private readonly _startOverCommand = new Command<void>(() => this.creatorStage.set('prompt'));
-  private readonly _openSkillsCommand = new Command<void>(
+  private readonly _draftCommand = command<unknown>((event) => void this.onExecuteDraft(event));
+  private readonly _cancelDraftCommand = command<void>(() => void this.onExecuteCancelDraft());
+  private readonly _startOverCommand = command<void>(() => this.creatorStage.set('prompt'));
+  private readonly _openSkillsCommand = command<void>(
     () => {
       this._dialogRef.close(Cancel.negative());
       void this._router.navigate(['/main/settings'], { queryParams: { section: 'skills' } });
     },
     computed(() => this.skillsAvailable),
   );
-  private readonly _selectRepositoryCommand = new Command<string>(
+  private readonly _selectRepositoryCommand = command<string>(
     (repository) => void this.editor.selectRepository(repository),
   );
-  private readonly _selectColumnCommand = new Command<string>((columnId) =>
+  private readonly _selectColumnCommand = command<string>((columnId) =>
     this.selectColumn(columnId),
   );
-  private readonly _toggleAnalyzeAfterCreatingCommand = new Command<void>(
+  private readonly _toggleAnalyzeAfterCreatingCommand = command<void>(
     () => this._analyzeRequested.update((requested) => !requested),
     this.canAnalyzeAfterCreating,
   );
-  private readonly _createCommand = new Command<void>(
+  private readonly _createCommand = command<void>(
     () => void this.onExecuteCreate(),
     this.canCreate,
   );
-  private readonly _cancelCommand = new Command<void>(() =>
-    this._dialogRef.close(Cancel.negative()),
-  );
-  private readonly _startVoiceInputCommand = new Command<void>(() => this.onExecuteStartVoice());
-  private readonly _stopVoiceInputCommand = new Command<void>(
+  private readonly _cancelCommand = command<void>(() => this._dialogRef.close(Cancel.negative()));
+  private readonly _startVoiceInputCommand = command<void>(() => this.onExecuteStartVoice());
+  private readonly _stopVoiceInputCommand = command<void>(
     () => void this._speechRecognition.stop(),
   );
-  private readonly _cancelVoiceInputCommand = new Command<void>(() => {
+  private readonly _cancelVoiceInputCommand = command<void>(() => {
     this._isRecording.set(false);
     void this._speechRecognition.cancel();
   });

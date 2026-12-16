@@ -1,10 +1,10 @@
 // #region Imports
 
 import { computed, DestroyRef, effect, inject, Injectable, signal } from '@angular/core';
+import { command, type Command } from '@pixel-brewery/presenter-angular';
 import { projectAgentActivity, type IExecutionRecord } from '@symphony/domain-execution';
 import {
   browserStorage,
-  Command,
   continuousIntegrationRefreshDelay,
   INBOX_SUMMARY,
   ORCHESTRATION_CLIENT,
@@ -381,52 +381,52 @@ export class MenuBarViewPresenter {
       ),
   );
 
-  private readonly _enableAutonomyCommand: Command<void> = new Command(
+  private readonly _enableAutonomyCommand: Command<void> = command<void>(
     () => void this.onExecuteSetAutonomyEnabledCommand(true),
     computed(() => this.autonomyAvailable && !this.autonomyBusy()),
   );
-  private readonly _disableAutonomyCommand: Command<void> = new Command(
+  private readonly _disableAutonomyCommand: Command<void> = command<void>(
     () => void this.onExecuteSetAutonomyEnabledCommand(false),
     computed(() => this.autonomyAvailable && !this.autonomyBusy()),
   );
-  private readonly _pauseExecutionCommand: Command<string> = new Command(
+  private readonly _pauseExecutionCommand: Command<string> = command(
     (executionId) => void this.onExecutePauseExecutionCommand(executionId),
     computed(() => this.executionAvailable && this.executionBusy() === undefined),
   );
-  private readonly _resumeExecutionCommand: Command<string> = new Command(
+  private readonly _resumeExecutionCommand: Command<string> = command(
     (executionId) => void this.onExecuteResumeExecutionCommand(executionId),
     computed(() => this.executionAvailable && this.executionBusy() === undefined),
   );
-  private readonly _selectRunViewCommand: Command<RunView> = new Command((view) => {
+  private readonly _selectRunViewCommand: Command<RunView> = command((view) => {
     this.selectedRunView.set(view);
     browserStorage()?.setItem(RUN_VIEW_STORAGE_KEY, view);
   });
-  private readonly _openSymphonyCommand: Command<void> = new Command(
+  private readonly _openSymphonyCommand: Command<void> = command<void>(
     () => void this.showWindow('current'),
   );
-  private readonly _openSettingsCommand: Command<void> = new Command(
+  private readonly _openSettingsCommand: Command<void> = command<void>(
     () => void this.showWindow('settings'),
   );
-  private readonly _openRunCommand: Command<IRailRun> = new Command(
+  private readonly _openRunCommand: Command<IRailRun> = command(
     (run) => void this.showWindow(run.kind === 'agent' ? 'current' : 'actions'),
   );
-  private readonly _openAllRunsCommand: Command<void> = new Command(
+  private readonly _openAllRunsCommand: Command<void> = command<void>(
     () => void this.showWindow('actions'),
   );
-  private readonly _openInboxCommand: Command<void> = new Command(
+  private readonly _openInboxCommand: Command<void> = command<void>(
     () => void this.showWindow('inbox'),
   );
-  private readonly _openNotificationsCommand: Command<void> = new Command(
+  private readonly _openNotificationsCommand: Command<void> = command<void>(
     () => void this.showWindow('notifications'),
   );
-  private readonly _newWorkItemCommand: Command<void> = new Command(
+  private readonly _newWorkItemCommand: Command<void> = command<void>(
     () => void this.showWindow('new-work-item'),
   );
-  private readonly _updateSymphonyCommand: Command<void> = new Command(
+  private readonly _updateSymphonyCommand: Command<void> = command<void>(
     () => void this.onExecuteUpdateSymphonyCommand(),
     computed(() => !this.updates.busy() && this.updates.state()?.kind !== 'disabled'),
   );
-  private readonly _quitSymphonyCommand: Command<void> = new Command(
+  private readonly _quitSymphonyCommand: Command<void> = command<void>(
     () => void this.onExecuteQuitSymphonyCommand(),
   );
 

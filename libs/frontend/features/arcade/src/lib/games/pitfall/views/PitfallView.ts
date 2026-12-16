@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ApplicationDecimalPipe as DecimalPipe } from '@symphony/frontend-intl';
+import { CommandDirective, command, type Command } from '@pixel-brewery/presenter-angular';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -29,7 +30,6 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, CommandDirective } from '@symphony/frontend-core';
 import { ArcadeGodModeStore } from '../../../god-mode/ArcadeGodModeStore';
 import { ArcadeLeaderboardStore } from '../../../leaderboard/ArcadeLeaderboardStore';
 import { ArcadeCanvasController } from '../../shared/browser/ArcadeCanvasController';
@@ -124,7 +124,7 @@ export class PitfallView {
   /** Returns to the Arcade selection. @public */
   public readonly backArcadeCommand: Command<void>;
   /** Starts a fresh expedition, awaiting directional input as on the cartridge. @public */
-  public readonly newGameCommand = new Command(() => {
+  public readonly newGameCommand = command<void>(() => {
     this._game.startNewGame();
     this._runRecorded = false;
     this.hasExpedition.set(true);
@@ -132,36 +132,36 @@ export class PitfallView {
     this.projectSnapshot();
   });
   /** Returns to the title while preserving the current expedition. @public */
-  public readonly menuCommand = new Command(() => this.openMenu('intro'));
+  public readonly menuCommand = command<void>(() => this.openMenu('intro'));
   /** Opens the controls and expedition rules. @public */
-  public readonly instructionsCommand = new Command(() => this.openMenu('instructions'));
+  public readonly instructionsCommand = command<void>(() => this.openMenu('instructions'));
   /** Continues the preserved expedition. @public */
-  public readonly resumeCommand = new Command(() => {
+  public readonly resumeCommand = command<void>(() => {
     if (this._game.snapshot.status === 'paused') this._game.togglePause();
     this.screen.set('game');
     this.projectSnapshot();
   }, this.canContinue);
   /** Advances the simulation only while its playfield is open. @public */
-  public readonly advanceFrameCommand = new Command<number>((elapsed) => {
+  public readonly advanceFrameCommand = command<number>((elapsed) => {
     if (this.screen() !== 'game') return;
     this._game.step(elapsed);
     this.projectSnapshot();
   });
   /** Presses or releases a game control. @public */
-  public readonly inputCommand = new Command<{ input: PitfallInput; active: boolean }>((value) => {
+  public readonly inputCommand = command<{ input: PitfallInput; active: boolean }>((value) => {
     if (this.screen() !== 'game') return;
     this._game.setInput(value.input, value.active);
     this.projectSnapshot();
   });
   /** Suspends the expedition on focus loss. @public */
-  public readonly pauseCommand = new Command(() => {
+  public readonly pauseCommand = command<void>(() => {
     this._game.pause();
     this.projectSnapshot();
   });
   /** Releases controls when another application surface gains focus. @public */
-  public readonly releaseInputsCommand = new Command(() => this._game.releaseInputs());
+  public readonly releaseInputsCommand = command<void>(() => this._game.releaseInputs());
   /** Pauses or resumes the expedition. @public */
-  public readonly togglePauseCommand = new Command(
+  public readonly togglePauseCommand = command<void>(
     () => {
       this._game.togglePause();
       this.projectSnapshot();
@@ -169,9 +169,11 @@ export class PitfallView {
     computed(() => this.screen() === 'game' && !['gameOver', 'won'].includes(this.status())),
   );
   /** Enables or silences the original event sounds. @public */
-  public readonly toggleSoundCommand = new Command(() => this.soundMuted.update((muted) => !muted));
+  public readonly toggleSoundCommand = command<void>(() =>
+    this.soundMuted.update((muted) => !muted),
+  );
   /** Reports a missing browser drawing context. @public */
-  public readonly screenUnavailableCommand = new Command(() => this.screenAvailable.set(false));
+  public readonly screenUnavailableCommand = command<void>(() => this.screenAvailable.set(false));
 
   // #endregion
 
@@ -179,7 +181,7 @@ export class PitfallView {
 
   /** Connects browser input and drawing to the command-owned simulation. @public */
   public constructor(router: Router) {
-    this.backArcadeCommand = new Command(() => {
+    this.backArcadeCommand = command<void>(() => {
       this._game.pause();
       void router.navigate(['/main/arcade']);
     });

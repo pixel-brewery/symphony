@@ -1,8 +1,8 @@
 // #region Imports
 
 import { computed, DestroyRef, effect, inject, Injectable, signal, untracked } from '@angular/core';
+import { ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Command, ViewPresenter } from '@symphony/frontend-core';
 import { OrbitStateStore } from '../state/OrbitStateStore';
 import { NotificationService } from '@symphony/frontend-notification';
 import {
@@ -360,28 +360,26 @@ export class OrbitViewPresenter extends ViewPresenter {
     this.operations().filter((operation) => operation.plan.targetId === this.selectedTarget()?.id),
   );
 
-  /** @public */ public readonly changeLaunchRefCommand = new Command<string>(
+  /** @public */ public readonly changeLaunchRefCommand = command<string>(
     (args) => void this.changeLaunchRef(args),
   );
-  /** @public */ public readonly selectCommand = new Command<string>(
-    (args) => void this.select(args),
-  );
-  /** @public */ public readonly selectTicketCommand = new Command<string>(
+  /** @public */ public readonly selectCommand = command<string>((args) => void this.select(args));
+  /** @public */ public readonly selectTicketCommand = command<string>(
     (args) => void this.selectTicket(args),
   );
-  /** @public */ public readonly selectTargetCommand = new Command<string>((id) => {
+  /** @public */ public readonly selectTargetCommand = command<string>((id) => {
     const node = this.orbitScene().nodes.find((entry) => entry.targetId === id);
     if (!node) return;
     this.select(node.id);
     this.requestFocus(node.id);
   });
   /** Moves the inspected cluster's list one page back or forward. @public */
-  public readonly changeClusterPageCommand = new Command<number>((step) => {
+  public readonly changeClusterPageCommand = command<number>((step) => {
     const page = this.clusterPage() + step;
     if (page >= 0 && page < this.clusterPageCount()) this.clusterPage.set(page);
   });
   /** Opens the Board narrowed to the inspected cluster: its column, or `Needs attention`. @public */
-  public readonly showOnBoardCommand = new Command<void>(() => {
+  public readonly showOnBoardCommand = command<void>(() => {
     const cluster = this.inspectedCluster();
     if (!cluster) return;
     void this._router.navigate(['/main/board'], {
@@ -390,7 +388,7 @@ export class OrbitViewPresenter extends ViewPresenter {
     });
   });
   /** Opens Settings › Delivery destinations for the shown project, without editing a target. @public */
-  public readonly openDeliverySettingsCommand = new Command<void>(() => {
+  public readonly openDeliverySettingsCommand = command<void>(() => {
     const repository = this.selectedRepository();
     const workspaceId = repository?.workspaceId ?? this.store.selectedWorkspaceIds()[0];
     if (!workspaceId) return;
@@ -398,30 +396,26 @@ export class OrbitViewPresenter extends ViewPresenter {
       queryParams: { workspace: workspaceId, section: 'delivery', repository: repository?.id },
     });
   });
-  /** @public */ public readonly openDetailsCommand = new Command<readonly [string, boolean?]>(
+  /** @public */ public readonly openDetailsCommand = command<readonly [string, boolean?]>(
     (args) => void this.openDetails(args[0], args[1]),
   );
-  /** @public */ public readonly searchCommand = new Command<string>(
-    (args) => void this.search(args),
-  );
-  /** @public */ public readonly clearFiltersCommand = new Command<void>(
+  /** @public */ public readonly searchCommand = command<string>((args) => void this.search(args));
+  /** @public */ public readonly clearFiltersCommand = command<void>(
     () => void this.clearFilters(),
   );
-  /** @public */ public readonly refreshDeliveryCommand = new Command<void>(
+  /** @public */ public readonly refreshDeliveryCommand = command<void>(
     () => void this.refreshDelivery(),
   );
-  /** @public */ public readonly previewLaunchCommand = new Command<void>(
+  /** @public */ public readonly previewLaunchCommand = command<void>(
     () => void this.previewLaunch(),
   );
-  /** @public */ public readonly startLaunchCommand = new Command<void>(
-    () => void this.startLaunch(),
-  );
-  /** @public */ public readonly reconcileCommand = new Command<string>(
+  /** @public */ public readonly startLaunchCommand = command<void>(() => void this.startLaunch());
+  /** @public */ public readonly reconcileCommand = command<string>(
     (args) => void this.reconcile(args),
   );
-  /** @public */ public readonly closeDetailsCommand = new Command<void>(() => this.closeDetails());
+  /** @public */ public readonly closeDetailsCommand = command<void>(() => this.closeDetails());
   /** Opens the selected project's destination editor without saving or starting delivery. @public */
-  public readonly configureDeliveryCommand = new Command<void>(() => {
+  public readonly configureDeliveryCommand = command<void>(() => {
     if (!this.deliveryAvailable) return;
     const repository = this.selectedRepository();
     const target = this.selectedTarget();
@@ -452,10 +446,10 @@ export class OrbitViewPresenter extends ViewPresenter {
       },
     });
   });
-  /** @public */ public readonly focusSearchCommand = new Command<void>(() => this.focusSearch());
+  /** @public */ public readonly focusSearchCommand = command<void>(() => this.focusSearch());
   /** Dismisses the inspector's selection from the keyboard. @public */
-  public readonly dismissOverlayCommand = new Command<void>(() => this.closeDetails());
-  /** @public */ public readonly cameraChangedCommand = new Command<IOrbitCamera>((camera) => {
+  public readonly dismissOverlayCommand = command<void>(() => this.closeDetails());
+  /** @public */ public readonly cameraChangedCommand = command<IOrbitCamera>((camera) => {
     const scope = this.scopeKey();
     this.orbitState.orbitCameras.update((cameras) => ({ ...cameras, [scope]: camera }));
   });

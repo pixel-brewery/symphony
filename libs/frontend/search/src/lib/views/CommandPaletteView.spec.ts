@@ -3,9 +3,9 @@
 // #region Imports
 
 import { signal } from '@angular/core';
+import { VIEW_PRESENTER } from '@pixel-brewery/presenter-angular';
 import { TestBed } from '@angular/core/testing';
 import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
-import { VIEW_PRESENTER } from '@symphony/frontend-core';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { CommandPaletteView } from './CommandPaletteView';
 
@@ -20,11 +20,11 @@ describe('CommandPaletteView', () => {
   afterAll(() => TestBed.resetTestEnvironment());
 
   it.each([
-    ['ArrowDown', 'moveSelectionCommand', 'next'],
-    ['ArrowUp', 'moveSelectionCommand', 'previous'],
-    ['Enter', 'openCommand', undefined],
-    ['Escape', 'closeCommand', undefined],
-  ] as const)('turns %s into the presenter’s %s', (key, command, parameter) => {
+    ['ArrowDown', 'moveSelectionCommand', ['next']],
+    ['ArrowUp', 'moveSelectionCommand', ['previous']],
+    ['Enter', 'openCommand', [undefined]],
+    ['Escape', 'closeCommand', []],
+  ] as const)('turns %s into the presenter’s %s', (key, command, parameters) => {
     // arrange
     const { view, presenter } = setup();
     const event = new KeyboardEvent('keydown', { key, cancelable: true, bubbles: true });
@@ -35,9 +35,7 @@ describe('CommandPaletteView', () => {
 
     // assert
     expect(event.defaultPrevented).toBe(true);
-    expect(presenter[command].execute).toHaveBeenCalledExactlyOnceWith(
-      ...(parameter ? [parameter] : []),
-    );
+    expect(presenter[command].execute).toHaveBeenCalledExactlyOnceWith(...parameters);
     expect(stopPropagation).toHaveBeenCalledTimes(key === 'Escape' ? 1 : 0);
   });
 
@@ -99,6 +97,7 @@ function setup() {
   const presenter = {
     initialize: vi.fn(),
     dispose: vi.fn(),
+    disposed: signal(false),
     selectedIndex: signal(0),
     moveSelectionCommand: { execute: vi.fn() },
     selectCommand: { execute: vi.fn() },

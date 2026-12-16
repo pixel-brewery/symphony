@@ -1,12 +1,13 @@
 // #region Imports
 
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { ViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   DRAWER_REF,
   DRAWER_REF_DATA,
   type IDrawerRef,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { ExternalLinkService, ViewPresenter } from '@symphony/frontend-core';
+import { ExternalLinkService } from '@symphony/frontend-core';
 import type { IDeliveryGroupDrawerData } from './IDeliveryGroupDrawerData';
 import { WorkStore } from '../../state/WorkStore';
 import { WORK_DELIVERY_GROUP_CONTEXT } from '../../ports/WorkDeliveryGroupContextToken';

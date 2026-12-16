@@ -84,7 +84,7 @@ describe('MobileWorkItemCreateViewPresenter', () => {
     await vi.waitFor(() => expect(presenter.isHydrating()).toBe(false));
 
     presenter.updateDraftPromptCommand.execute('Create a complete mobile work item for the board.');
-    presenter.draftWithAiCommand.execute();
+    presenter.draftWithAiCommand.execute(undefined);
 
     await vi.waitFor(() => expect(presenter.isAiDraft()).toBe(true));
     expect(presenter.title()).toBe('AI-created work item');

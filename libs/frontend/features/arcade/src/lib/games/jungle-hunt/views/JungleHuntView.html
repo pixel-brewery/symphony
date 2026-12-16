@@ -15,7 +15,7 @@
         [label]="tr('loc.symphony.all.games.cf2bf1')"
         [appearance]="'plain'"
         [variant]="'neutral'"
-        [command]="{ click: backArcadeCommand }"
+        [presenterCommand]="{ click: backArcadeCommand }"
       />
       @if (screen() === 'game' && state().status !== 'gameOver') {
       <div
@@ -52,7 +52,7 @@
           [attr.aria-pressed]="!soundMuted()"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: toggleSoundCommand }"
+          [presenterCommand]="{ click: toggleSoundCommand }"
           (click)="enableAudio()"
         />
         @if (screen() === 'game') {
@@ -61,7 +61,7 @@
           [label]="tr('loc.symphony.menu.99af66')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: menuCommand }"
+          [presenterCommand]="{ click: menuCommand }"
         />
         @if (state().status !== 'gameOver') {
         <mosaik-button
@@ -69,7 +69,7 @@
           [label]="state().status === 'paused' ? tr('loc.symphony.resume.d640c7') : tr('loc.symphony.pause.858e4b')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: togglePauseCommand }"
+          [presenterCommand]="{ click: togglePauseCommand }"
           (click)="focusScreen()"
         />
         }
@@ -78,7 +78,7 @@
           [label]="tr('loc.symphony.new.game.946ed7')"
           [appearance]="'outline'"
           [variant]="'primary'"
-          [command]="{ click: newGameCommand }"
+          [presenterCommand]="{ click: newGameCommand }"
           (click)="focusScreen()"
         />
         }
@@ -168,7 +168,7 @@
               [label]="tr('loc.symphony.back.to.title.2bc63f')"
               [appearance]="'solid'"
               [variant]="'primary'"
-              [command]="{ click: menuCommand }"
+              [presenterCommand]="{ click: menuCommand }"
           /></mosaik-card-actions>
           } @else if (screen() === 'game' && state().status === 'gameOver') {
           <mosaik-card-header [text]="tr('loc.symphony.game.over.8690cf')" />
@@ -190,13 +190,13 @@
                 [label]="tr('loc.symphony.play.again.5ef30d')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [command]="{ click: newGameCommand }"
+                [presenterCommand]="{ click: newGameCommand }"
                 (click)="focusScreen()"
               /><mosaik-button
                 [label]="tr('loc.symphony.back.to.title.2bc63f')"
                 [appearance]="'plain'"
                 [variant]="'neutral'"
-                [command]="{ click: menuCommand }"
+                [presenterCommand]="{ click: menuCommand }"
               /></div
           ></mosaik-card-actions>
           } @else if (screen() === 'game' && state().status === 'paused') {
@@ -208,14 +208,14 @@
                 [label]="tr('loc.symphony.resume.d640c7')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [command]="{ click: resumeCommand }"
+                [presenterCommand]="{ click: resumeCommand }"
                 (click)="focusScreen()"
               /><mosaik-button
                 test-id="jungle-hunt-end"
                 [label]="tr('loc.symphony.end.game.1d2c93')"
                 [appearance]="'outline'"
                 [variant]="'neutral'"
-                [command]="{ click: endGameCommand }"
+                [presenterCommand]="{ click: endGameCommand }"
               /></div
           ></mosaik-card-actions>
           } @else {
@@ -238,7 +238,7 @@
                 [label]="skill() === 1 ? tr('loc.symphony.skill.1.easy.884ecd') : tr('loc.symphony.skill.2.expert.595e35')"
                 [appearance]="'outline'"
                 [variant]="'neutral'"
-                [command]="{ click: selectSkillCommand }"
+                [presenterCommand]="{ click: selectSkillCommand }"
               /></div
           ></mosaik-card-content>
           <mosaik-card-actions
@@ -248,7 +248,7 @@
                 [label]="tr('loc.symphony.continue.31fbef')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [command]="{ click: resumeCommand }"
+                [presenterCommand]="{ click: resumeCommand }"
                 (click)="focusScreen()"
               />}
               <mosaik-button
@@ -257,7 +257,7 @@
                 [iconName]="'play'"
                 [appearance]="canContinue() ? 'outline' : 'solid'"
                 [variant]="'primary'"
-                [command]="{ click: newGameCommand }"
+                [presenterCommand]="{ click: newGameCommand }"
                 (click)="focusScreen()"
               />
               <mosaik-button
@@ -265,14 +265,14 @@
                 [label]="tr('loc.symphony.how.to.play.13a6b2')"
                 [appearance]="'plain'"
                 [variant]="'neutral'"
-                [command]="{ click: instructionsCommand }"
+                [presenterCommand]="{ click: instructionsCommand }"
               />
               @if (canContinue()) {<mosaik-button
                 test-id="jungle-hunt-end-menu"
                 [label]="tr('loc.symphony.end.game.1d2c93')"
                 [appearance]="'plain'"
                 [variant]="'neutral'"
-                [command]="{ click: endGameCommand }"
+                [presenterCommand]="{ click: endGameCommand }"
               />}
             </div></mosaik-card-actions
           >

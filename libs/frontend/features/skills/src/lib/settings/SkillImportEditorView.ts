@@ -6,6 +6,7 @@ import {
   effect,
   inject,
 } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   ButtonComponent,
@@ -20,7 +21,6 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { SkillImportEditorViewPresenter } from './SkillImportEditorViewPresenter';
 // #endregion
 /** The `Import skill` sheet of the Skills section. @public */
@@ -41,7 +41,7 @@ import { SkillImportEditorViewPresenter } from './SkillImportEditorViewPresenter
     TextComponent,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: SkillImportEditorViewPresenter }],
+  providers: [provideViewPresenter(SkillImportEditorViewPresenter)],
   templateUrl: './SkillImportEditorView.html',
   styleUrl: './SkillImportEditorView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

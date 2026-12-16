@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ApplicationDecimalPipe as DecimalPipe } from '@symphony/frontend-intl';
+import { CommandDirective, command, type Command } from '@pixel-brewery/presenter-angular';
 import {
   type AfterViewInit,
   ChangeDetectionStrategy,
@@ -23,7 +24,6 @@ import {
   CardComponent,
   CardContentComponent,
   CardHeaderComponent,
-  DialogService,
   type IDialogRef,
   KBD_DEFAULT_PROPS,
   KbdComponent,
@@ -33,7 +33,6 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, CommandDirective } from '@symphony/frontend-core';
 import { take } from 'rxjs';
 import { ArcadeGodModeStore } from '../../../god-mode/ArcadeGodModeStore';
 import { ArcadeLeaderboardStore } from '../../../leaderboard/ArcadeLeaderboardStore';
@@ -46,7 +45,7 @@ import type { IBreakoutOptions } from '../model/IBreakoutOptions';
 import type { IBreakoutSnapshot } from '../model/IBreakoutSnapshot';
 import { BreakoutRenderer } from '../rendering/BreakoutRenderer';
 import type { BreakoutMenuDialogResult } from './BreakoutMenuDialogResult';
-import { BreakoutMenuDialogView } from './BreakoutMenuDialogView';
+import { BreakoutMenuDialog } from '../services/BreakoutMenuDialog';
 import type { BreakoutScreen } from './BreakoutScreen';
 import type { IBreakoutMenuDialogData } from './IBreakoutMenuDialogData';
 import type { IBreakoutSetup } from './IBreakoutSetup';
@@ -96,7 +95,7 @@ export class BreakoutView implements AfterViewInit {
   private readonly _game = new BreakoutGame();
   private readonly _godMode = inject(ArcadeGodModeStore);
   private readonly _leaderboard = inject(ArcadeLeaderboardStore);
-  private readonly _dialogService = inject(DialogService);
+  private readonly _menuDialog = inject(BreakoutMenuDialog);
   private _snapshot = this._game.snapshot;
   private _matchRecorded = false;
   private _activeMenuDialog:
@@ -154,44 +153,44 @@ export class BreakoutView implements AfterViewInit {
   /** Returns to the Arcade hub. @public */
   public readonly backArcadeCommand: Command<void>;
   /** Starts a new match with the menu selections. @public */
-  public readonly newGameCommand = new Command(() => this.startMatch(this.selectedOptions()));
+  public readonly newGameCommand = command<void>(() => this.startMatch(this.selectedOptions()));
   /** Replays the last match with the same cartridge options. @public */
-  public readonly rematchCommand = new Command(() => this.startMatch(this.matchOptions()));
+  public readonly rematchCommand = command<void>(() => this.startMatch(this.matchOptions()));
   /** Preserves the match while opening its menu. @public */
-  public readonly menuCommand = new Command(() => this.openMenu());
+  public readonly menuCommand = command<void>(() => this.openMenu());
   /** Continues a preserved match. @public */
-  public readonly resumeCommand = new Command(() => {
+  public readonly resumeCommand = command<void>(() => {
     if (this._game.snapshot.status === 'paused') this._game.togglePause();
     this.screen.set('game');
     this.projectSnapshot();
   }, this.canContinue);
   /** Advances the simulation while the playfield is open. @public */
-  public readonly advanceFrameCommand = new Command<number>((elapsed) => {
+  public readonly advanceFrameCommand = command<number>((elapsed) => {
     if (this.screen() !== 'game') return;
     this._game.step(elapsed);
     this.projectSnapshot();
   });
   /** Applies the currently active team's paddle or button input. @public */
-  public readonly inputCommand = new Command<{ input: BreakoutInput; active: boolean }>((value) => {
+  public readonly inputCommand = command<{ input: BreakoutInput; active: boolean }>((value) => {
     if (this.screen() !== 'game') return;
     this._game.setInput(value.input, value.active);
     this.projectSnapshot();
   });
   /** Moves the paddle under the pointer within its permitted field. @public */
-  public readonly pointerCommand = new Command<number>((x) => {
+  public readonly pointerCommand = command<number>((x) => {
     if (this.screen() !== 'game') return;
     this._game.movePointer(x);
     this.projectSnapshot();
   });
   /** Pauses safely when application focus is lost. @public */
-  public readonly pauseCommand = new Command(() => {
+  public readonly pauseCommand = command<void>(() => {
     this._game.pause();
     this.projectSnapshot();
   });
   /** Releases held inputs when focus moves to a menu control. @public */
-  public readonly releaseInputsCommand = new Command(() => this._game.releaseInputs());
+  public readonly releaseInputsCommand = command<void>(() => this._game.releaseInputs());
   /** Toggles pause without losing a ball or elapsed time. @public */
-  public readonly togglePauseCommand = new Command(
+  public readonly togglePauseCommand = command<void>(
     () => {
       this._game.togglePause();
       this.projectSnapshot();
@@ -199,9 +198,11 @@ export class BreakoutView implements AfterViewInit {
     computed(() => this.screen() === 'game' && this.status() !== 'gameOver'),
   );
   /** Enables or silences game sounds. @public */
-  public readonly toggleSoundCommand = new Command(() => this.soundMuted.update((muted) => !muted));
+  public readonly toggleSoundCommand = command<void>(() =>
+    this.soundMuted.update((muted) => !muted),
+  );
   /** Reports a missing drawing context. @public */
-  public readonly screenUnavailableCommand = new Command(() => this.screenAvailable.set(false));
+  public readonly screenUnavailableCommand = command<void>(() => this.screenAvailable.set(false));
 
   private readonly _screen = viewChild<ElementRef<HTMLCanvasElement>>('playfieldCanvas');
   private readonly _renderer = new BreakoutRenderer();
@@ -217,7 +218,7 @@ export class BreakoutView implements AfterViewInit {
 
   /** Owns the match and connects its canvas lifecycle, releasing resources on route exit. @public */
   public constructor(router: Router) {
-    this.backArcadeCommand = new Command(() => {
+    this.backArcadeCommand = command<void>(() => {
       this._game.pause();
       void router.navigate(['/main/arcade']);
     });
@@ -386,65 +387,39 @@ export class BreakoutView implements AfterViewInit {
 
   private showMenuDialog(): void {
     if (this._activeMenuDialog || this._destroyed) return;
-    const dialog = this._dialogService.show<IBreakoutMenuDialogData, BreakoutMenuDialogResult>(
-      BreakoutMenuDialogView,
-      {
-        data: { canContinue: this.canContinue(), setup: { ...this._setup() } },
-        hasBackdrop: true,
-        backdropStrategy: 'own',
-        clickOutsideToClose: false,
-        pressEscapeToClose: true,
-        size: { width: '50rem', height: '90dvh' },
-        minSize: { width: '20rem' },
-        maxSize: { width: '100vw', height: '100dvh' },
-      },
+    const dialog = this._menuDialog.open(
+      { canContinue: this.canContinue(), setup: { ...this._setup() } },
+      (decision) => this.applyMenuDecision(decision),
     );
     this._activeMenuDialog = dialog;
-    let accepted = false;
-    let decision: BreakoutMenuDialogResult | undefined;
-    dialog.closed.pipe(take(1)).subscribe((result) => {
+    dialog.closed.pipe(take(1)).subscribe(() => {
       if (this._activeMenuDialog === dialog) this._activeMenuDialog = undefined;
-      accepted = result.reason === 'positive';
-      decision = result.result;
     });
-    dialog.overlayRef
-      .detachments()
-      .pipe(take(1))
-      .subscribe(() => {
-        const applyDecision = (): void => {
-          if (this._destroyed) return;
-          if (!accepted || !decision) {
-            if (this.canContinue()) {
-              this.resumeCommand.execute();
-              this.focusScreen();
-            } else {
-              this.backArcadeCommand.execute();
-            }
-            return;
-          }
-          if (decision.action === 'allGames') {
-            this.backArcadeCommand.execute();
-            return;
-          }
-          if (decision.action === 'continue') {
-            this.resumeCommand.execute();
-            this.focusScreen();
-            return;
-          }
-          this._setup.set({ ...decision.setup });
-          this.newGameCommand.execute();
-          this.focusScreen();
-        };
-        const applyAfterPortalCleanup = (): void => {
-          if (this._destroyed) return;
-          if (dialog.overlayRef.overlayElement.childElementCount > 0) {
-            requestAnimationFrame(applyAfterPortalCleanup);
-            return;
-          }
-          applyDecision();
-        };
-        requestAnimationFrame(applyAfterPortalCleanup);
-      });
+  }
+
+  private applyMenuDecision(decision: BreakoutMenuDialogResult | undefined): void {
+    if (this._destroyed) return;
+    if (!decision) {
+      if (this.canContinue()) {
+        this.resumeCommand.execute();
+        this.focusScreen();
+      } else {
+        this.backArcadeCommand.execute();
+      }
+      return;
+    }
+    if (decision.action === 'allGames') {
+      this.backArcadeCommand.execute();
+      return;
+    }
+    if (decision.action === 'continue') {
+      this.resumeCommand.execute();
+      this.focusScreen();
+      return;
+    }
+    this._setup.set({ ...decision.setup });
+    this.newGameCommand.execute();
+    this.focusScreen();
   }
 
   // #endregion

@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { ViewPresenter, Command } from '@symphony/frontend-core/mobile';
+import { ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { MobileCompanionStore } from '@symphony/frontend-feature-mobile/browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
@@ -33,12 +33,12 @@ export class MobileTicketDetailViewPresenter extends ViewPresenter {
   private readonly _prompts = signal<Readonly<Record<string, string>>>({});
 
   /**
-   * The loading.
+   * Whether the mobile companion store is loading.
    *
    * @public
    * @readonly
    */
-  public readonly loading = this._store.loading;
+  public readonly storeLoading = this._store.loading;
 
   /**
    * The ticket.
@@ -177,27 +177,27 @@ export class MobileTicketDetailViewPresenter extends ViewPresenter {
 
   private readonly _updatePromptCommand: Command<
     readonly [action: MobileTicketAction, event: unknown]
-  > = new Command((parameters) => void this.onExecuteUpdatePromptCommand(...parameters));
+  > = command((parameters) => void this.onExecuteUpdatePromptCommand(...parameters));
   private readonly _canRun = computed(
     () => (action: MobileTicketAction) => this.resolveCanRun(action),
   );
 
-  private readonly _runCommand: Command<MobileTicketAction> = new Command(
+  private readonly _runCommand: Command<MobileTicketAction> = command(
     (action) => void this.onExecuteRunCommand(action),
   );
-  private readonly _moveToCommand: Command<string> = new Command(
+  private readonly _moveToCommand: Command<string> = command(
     (columnId) => void this.onExecuteMoveToCommand(columnId),
   );
-  private readonly _moveByOffsetCommand: Command<1 | -1> = new Command(
+  private readonly _moveByOffsetCommand: Command<1 | -1> = command(
     (offset) => void this.onExecuteMoveByOffsetCommand(offset),
   );
-  private readonly _moveToSelectionCommand: Command<unknown> = new Command(
+  private readonly _moveToSelectionCommand: Command<unknown> = command(
     (event) => void this.onExecuteMoveToSelectionCommand(event),
   );
-  private readonly _openProcessCommand: Command<MobileTicket> = new Command(
+  private readonly _openProcessCommand: Command<MobileTicket> = command(
     (ticket) => void this.onExecuteOpenProcessCommand(ticket),
   );
-  private readonly _backCommand: Command<void> = new Command(
+  private readonly _backCommand: Command<void> = command<void>(
     () => void this.onExecuteBackCommand(),
   );
   // #endregion
@@ -319,7 +319,7 @@ export class MobileTicketDetailViewPresenter extends ViewPresenter {
    * @private
    */
   private resolveCanRun(action: MobileTicketAction): boolean {
-    if (this.loading() || action.blockedReason) return false;
+    if (this.storeLoading() || action.blockedReason) return false;
     return !action.requiresFeedback || this.resolvePrompt(action).trim().length > 0;
   }
 
@@ -394,7 +394,7 @@ export class MobileTicketDetailViewPresenter extends ViewPresenter {
    */
   private async onExecuteMoveToCommand(columnId: string): Promise<void> {
     const ticket = this.ticket();
-    if (!ticket || this.loading() || columnId === this.currentColumnId()) return;
+    if (!ticket || this.storeLoading() || columnId === this.currentColumnId()) return;
     if (!ticket.moveTargetColumnIds.includes(columnId)) return;
     await this._store.runCommand({
       action: 'move',

@@ -1,7 +1,10 @@
 // #region Imports
 
 import { inject, Injectable } from '@angular/core';
-import { DialogService, type IDialogRef } from '@pixel-brewery/mosaik-elements-angular';
+import {
+  DialogService,
+  type IDialogRef,
+} from '@pixel-brewery/mosaik-elements-angular/cdk/overlays';
 import type { IWorkItem } from '@symphony/domain-work';
 import { NewWorkItemSheetView } from '../views/dialogs/NewWorkItemSheetView';
 import type { INewWorkItemSheetOptions } from './INewWorkItemSheetOptions';

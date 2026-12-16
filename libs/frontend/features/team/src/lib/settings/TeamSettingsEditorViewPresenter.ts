@@ -8,7 +8,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { Hydratable, ViewPresenter, Command } from '@symphony/frontend-core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { defaultAgentAppearance, type IAgentAppearance } from '@symphony/domain-team';
 import { type CodexConfigurationDto } from '@symphony/ipc-contracts-ai';
 import {
@@ -202,7 +202,7 @@ export class TeamSettingsEditorViewPresenter extends Hydratable(ViewPresenter) {
   ];
 
   /** Chooses a catalogue figure in the existing agent draft. @public */
-  public readonly chooseAppearanceCommand = new Command<unknown>((event) => {
+  public readonly chooseAppearanceCommand = command<unknown>((event) => {
     const value = this.resolveEventText(event);
     const color = this.characterColors.find((candidate) => candidate === value);
     if (color) this.ai.appearance = { figure: 'dot', color, accessories: [] };
@@ -216,11 +216,11 @@ export class TeamSettingsEditorViewPresenter extends Hydratable(ViewPresenter) {
    */
   public readonly aiRoles = SKILL_FLOW_ROLES;
 
-  private readonly _saveCommand: Command<void> = new Command(
+  private readonly _saveCommand: Command<void> = command<void>(
     () => void this.onExecuteSaveCommand(),
   );
 
-  private readonly _closeCommand: Command<void> = new Command(
+  private readonly _closeCommand: Command<void> = command<void>(
     () => void this.onExecuteCloseCommand(),
   );
 
@@ -236,7 +236,7 @@ export class TeamSettingsEditorViewPresenter extends Hydratable(ViewPresenter) {
     () => (event: unknown) => this.resolveEventNumber(event),
   );
 
-  private readonly _updateAiRouteStrategyCommand: Command<unknown> = new Command(
+  private readonly _updateAiRouteStrategyCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateAiRouteStrategyCommand(event),
   );
 
@@ -250,11 +250,11 @@ export class TeamSettingsEditorViewPresenter extends Hydratable(ViewPresenter) {
     () => (kind: string) => this.resolveAiRuntimeLabel(kind),
   );
 
-  private readonly _updateAiAccountCommand: Command<unknown> = new Command(
+  private readonly _updateAiAccountCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateAiAccountCommand(event),
   );
 
-  private readonly _openAiAccountEditorCommand: Command<void> = new Command(
+  private readonly _openAiAccountEditorCommand: Command<void> = command<void>(
     () => void this.onExecuteOpenAiAccountEditorCommand(),
   );
 
@@ -264,7 +264,7 @@ export class TeamSettingsEditorViewPresenter extends Hydratable(ViewPresenter) {
     this.resolveSelectedAiModelChoice(),
   );
 
-  private readonly _updateAiModelChoiceCommand: Command<unknown> = new Command(
+  private readonly _updateAiModelChoiceCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateAiModelChoiceCommand(event),
   );
 
@@ -276,7 +276,7 @@ export class TeamSettingsEditorViewPresenter extends Hydratable(ViewPresenter) {
     this.resolveSelectedAiEffortChoice(),
   );
 
-  private readonly _updateAiEffortChoiceCommand: Command<unknown> = new Command(
+  private readonly _updateAiEffortChoiceCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateAiEffortChoiceCommand(event),
   );
 
@@ -298,7 +298,7 @@ export class TeamSettingsEditorViewPresenter extends Hydratable(ViewPresenter) {
 
   private readonly _setAiFallbackCommand: Command<
     readonly [connectionId: string, enabled: boolean]
-  > = new Command((parameters) => void this.onExecuteSetAiFallbackCommand(...parameters));
+  > = command((parameters) => void this.onExecuteSetAiFallbackCommand(...parameters));
 
   private readonly _fallbackModelChoices = computed(
     () => (connection: AiConnection) => this.resolveFallbackModelChoices(connection),
@@ -318,24 +318,24 @@ export class TeamSettingsEditorViewPresenter extends Hydratable(ViewPresenter) {
 
   private readonly _updateFallbackModelCommand: Command<
     readonly [connectionId: string, event: unknown]
-  > = new Command((parameters) => void this.onExecuteUpdateFallbackModelCommand(...parameters));
+  > = command((parameters) => void this.onExecuteUpdateFallbackModelCommand(...parameters));
 
   private readonly _updateFallbackEffortCommand: Command<
     readonly [connectionId: string, event: unknown]
-  > = new Command((parameters) => void this.onExecuteUpdateFallbackEffortCommand(...parameters));
+  > = command((parameters) => void this.onExecuteUpdateFallbackEffortCommand(...parameters));
 
   private readonly _aiRoleEnabled = computed(
     () => (role: SkillFlowRole) => this.resolveAiRoleEnabled(role),
   );
 
   private readonly _setAiRoleCommand: Command<readonly [role: SkillFlowRole, enabled: boolean]> =
-    new Command((parameters) => void this.onExecuteSetAiRoleCommand(...parameters));
+    command((parameters) => void this.onExecuteSetAiRoleCommand(...parameters));
 
   private readonly _selectedAiProviderId = this.createDraftProjection(() =>
     this.resolveSelectedAiProviderId(),
   );
 
-  private readonly _updateOpenCodeProviderCommand: Command<string> = new Command(
+  private readonly _updateOpenCodeProviderCommand: Command<string> = command(
     (providerId) => void this.onExecuteUpdateOpenCodeProviderCommand(providerId),
   );
 
@@ -345,12 +345,12 @@ export class TeamSettingsEditorViewPresenter extends Hydratable(ViewPresenter) {
 
   private readonly _confirmInstallAiRuntimeCommand: Command<
     readonly [runtime: Connection['kind'], label: string]
-  > = new Command(
+  > = command(
     (parameters) => void this.onExecuteConfirmInstallAiRuntimeCommand(...parameters),
     computed(() => this.store.nativeInstallAvailable),
   );
 
-  private readonly _refreshAiConfigurationCommand: Command<string | undefined> = new Command(
+  private readonly _refreshAiConfigurationCommand: Command<string | undefined> = command(
     (connectionId) => void this.onExecuteRefreshAiConfigurationCommand(connectionId),
   );
 

@@ -1,6 +1,7 @@
 // #region Imports
 
 import { NgTemplateOutlet } from '@angular/common';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
@@ -16,7 +17,6 @@ import {
   TooltipDirective,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { SettingsGroupComponent, SettingsRowComponent } from '@symphony/frontend-setting';
 import { AgenticSwitchLabelPipe } from '../pipes/AgenticSwitchLabelPipe';
 import { AutomationPolicySettingsViewPresenter } from './AutomationPolicySettingsViewPresenter';
@@ -50,7 +50,7 @@ import { AutomationPolicySettingsViewPresenter } from './AutomationPolicySetting
     TooltipDirective,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: AutomationPolicySettingsViewPresenter }],
+  providers: [provideViewPresenter(AutomationPolicySettingsViewPresenter)],
   templateUrl: './AutomationPolicySettingsView.html',
   styleUrl: './AutomationPolicySettingsView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

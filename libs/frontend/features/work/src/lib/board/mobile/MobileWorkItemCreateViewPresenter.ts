@@ -1,9 +1,9 @@
 // #region Imports
 
 import { Location } from '@angular/common';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Hydratable, ViewPresenter, Command } from '@symphony/frontend-core/mobile';
 import { MobileCompanionStore } from '@symphony/frontend-feature-mobile/browser';
 import type {
   MobileProjectFieldDefinition,
@@ -170,19 +170,19 @@ export class MobileWorkItemCreateViewPresenter extends Hydratable(ViewPresenter)
       (this.inputMode() === 'manual' || this.creatorStage() === 'review'),
   );
 
-  private readonly _selectInputModeCommand: Command<WorkItemCreationMode> = new Command(
+  private readonly _selectInputModeCommand: Command<WorkItemCreationMode> = command(
     (mode) => void this.onExecuteSelectInputModeCommand(mode),
   );
-  private readonly _updateTitleCommand: Command<unknown> = new Command(
+  private readonly _updateTitleCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateTitleCommand(event),
   );
-  private readonly _updateBodyCommand: Command<unknown> = new Command(
+  private readonly _updateBodyCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateBodyCommand(event),
   );
-  private readonly _updateDraftPromptCommand: Command<unknown> = new Command(
+  private readonly _updateDraftPromptCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateDraftPromptCommand(event),
   );
-  private readonly _repositoryChangedCommand: Command<unknown> = new Command(
+  private readonly _repositoryChangedCommand: Command<unknown> = command(
     (event) => void this.onExecuteRepositoryChangedCommand(event),
   );
   private readonly _projectFieldText = computed(
@@ -208,42 +208,40 @@ export class MobileWorkItemCreateViewPresenter extends Hydratable(ViewPresenter)
 
   private readonly _updateProjectFieldCommand: Command<
     readonly [field: MobileProjectFieldDefinition, event: unknown]
-  > = new Command((parameters) => void this.onExecuteUpdateProjectFieldCommand(...parameters));
-  private readonly _clearProjectFieldCommand: Command<MobileProjectFieldDefinition> = new Command(
+  > = command((parameters) => void this.onExecuteUpdateProjectFieldCommand(...parameters));
+  private readonly _clearProjectFieldCommand: Command<MobileProjectFieldDefinition> = command(
     (field) => void this.onExecuteClearProjectFieldCommand(field),
   );
   private readonly _toggleProjectFieldOptionCommand: Command<
     readonly [fieldId: string, optionId: string]
-  > = new Command(
-    (parameters) => void this.onExecuteToggleProjectFieldOptionCommand(...parameters),
-  );
+  > = command((parameters) => void this.onExecuteToggleProjectFieldOptionCommand(...parameters));
   private readonly _isLabelSelected = computed(
     () => (label: string) => this.resolveIsLabelSelected(label),
   );
 
-  private readonly _toggleLabelCommand: Command<string> = new Command(
+  private readonly _toggleLabelCommand: Command<string> = command(
     (label) => void this.onExecuteToggleLabelCommand(label),
   );
   private readonly _isAssigneeSelected = computed(
     () => (login: string) => this.resolveIsAssigneeSelected(login),
   );
 
-  private readonly _toggleAssigneeCommand: Command<string> = new Command(
+  private readonly _toggleAssigneeCommand: Command<string> = command(
     (login) => void this.onExecuteToggleAssigneeCommand(login),
   );
-  private readonly _draftWithAiCommand: Command<unknown | undefined> = new Command(
+  private readonly _draftWithAiCommand: Command<unknown | undefined> = command(
     (event) => void this.onExecuteDraftWithAiCommand(event),
   );
-  private readonly _startOverCommand: Command<void> = new Command(
+  private readonly _startOverCommand: Command<void> = command<void>(
     () => void this.onExecuteStartOverCommand(),
   );
-  private readonly _cancelDraftCommand: Command<void> = new Command(
+  private readonly _cancelDraftCommand: Command<void> = command<void>(
     () => void this.onExecuteCancelDraftCommand(),
   );
-  private readonly _createWorkItemCommand: Command<void> = new Command(
+  private readonly _createWorkItemCommand: Command<void> = command<void>(
     () => void this.onExecuteCreateWorkItemCommand(),
   );
-  private readonly _backCommand: Command<void> = new Command(
+  private readonly _backCommand: Command<void> = command<void>(
     () => void this.onExecuteBackCommand(),
   );
   // #endregion

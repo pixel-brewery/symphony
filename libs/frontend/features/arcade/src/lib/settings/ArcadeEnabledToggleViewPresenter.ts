@@ -1,7 +1,7 @@
 // #region Imports
 
 import { inject, Injectable } from '@angular/core';
-import { Command, ViewPresenter } from '@symphony/frontend-core';
+import { ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { createImmediateSetting } from '@symphony/frontend-setting';
 import { ARCADE_SETTINGS_CONTEXT } from './ArcadeSettingsContextToken';
 
@@ -32,7 +32,7 @@ export class ArcadeEnabledToggleViewPresenter extends ViewPresenter {
    * @public
    * @readonly
    */
-  public readonly setEnabledCommand = new Command<boolean>((enabled) => {
+  public readonly setEnabledCommand = command<boolean>((enabled) => {
     void this.enabled.apply(enabled, (next) => this._context.setEnabled(next));
   });
 

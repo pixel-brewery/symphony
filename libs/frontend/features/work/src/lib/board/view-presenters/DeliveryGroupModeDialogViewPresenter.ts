@@ -1,8 +1,8 @@
 // #region Imports
 
 import { inject, Injectable, signal } from '@angular/core';
+import { ViewPresenter } from '@pixel-brewery/presenter-angular';
 import { Cancel, DIALOG_REF, type IDialogRef } from '@pixel-brewery/mosaik-elements-angular';
-import { ViewPresenter } from '@symphony/frontend-core';
 import type { DeliveryGroupAssessmentMode } from './DeliveryGroupAssessmentMode';
 
 // #endregion

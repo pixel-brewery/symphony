@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
-import { Command } from '@symphony/frontend-core';
+import { command } from '@pixel-brewery/presenter-angular';
 import { SETTINGS_WORKSPACE_CONTEXT, SettingsEditorService } from '@symphony/frontend-setting';
 import { FEEDBACK_SETTINGS_CONTEXT } from '../ports/FeedbackSettingsContextToken';
 import type { IFeedbackSettingsEditorRequest } from './IFeedbackSettingsEditorRequest';
@@ -34,7 +34,7 @@ export class FeedbackSettingsViewPresenter {
       this._context.settings()?.repositoryBindings.find((repository) => repository.id === id),
   );
   /** Opens the one registered channel editor. @public @readonly */
-  public readonly openTeamsFeedbackCommand = new Command<[workspaceId: string, sourceId?: string]>(
+  public readonly openTeamsFeedbackCommand = command<[workspaceId: string, sourceId?: string]>(
     ([workspaceId, sourceId]) => {
       const request: IFeedbackSettingsEditorRequest = {
         kind: 'teams-feedback',

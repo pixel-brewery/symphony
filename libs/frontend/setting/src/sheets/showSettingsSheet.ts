@@ -1,7 +1,10 @@
 // #region Imports
 
 import type { Type } from '@angular/core';
-import type { DialogService, IDialogRef } from '@pixel-brewery/mosaik-elements-angular';
+import type {
+  DialogService,
+  IDialogRef,
+} from '@pixel-brewery/mosaik-elements-angular/cdk/overlays';
 
 // #endregion
 

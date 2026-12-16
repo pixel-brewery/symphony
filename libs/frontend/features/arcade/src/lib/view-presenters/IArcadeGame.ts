@@ -1,6 +1,6 @@
 // #region Imports
 
-import type { Command } from '@symphony/frontend-core';
+import { type Command } from '@pixel-brewery/presenter-angular';
 
 // #endregion
 

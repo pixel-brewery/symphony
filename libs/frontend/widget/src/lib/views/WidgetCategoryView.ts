@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { RouterLink } from '@angular/router';
 import {
   TranslateDirective,
@@ -17,7 +18,6 @@ import {
   TooltipDirective,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { PseudoLinkDirective } from '@symphony/frontend-ui';
 import { WidgetCategoryViewPresenter } from '../view-presenters/WidgetCategoryViewPresenter';
 
@@ -44,7 +44,7 @@ import { WidgetCategoryViewPresenter } from '../view-presenters/WidgetCategoryVi
     TooltipDirective,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: WidgetCategoryViewPresenter }],
+  providers: [provideViewPresenter(WidgetCategoryViewPresenter)],
   templateUrl: './WidgetCategoryView.html',
   styleUrl: './WidgetCategoryView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

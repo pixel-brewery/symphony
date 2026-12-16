@@ -17,6 +17,7 @@
     "@angular/common": "22.3.3",
     "@angular/core": "22.3.3",
     "@pixel-brewery/mosaik-elements-angular": "0.1.260",
+    "@pixel-brewery/presenter-angular": "0.1.2",
     "@symphony/domain-work": "workspace:*",
     "@symphony/domain-workflow": "workspace:*",
     "@symphony/frontend-core": "workspace:*",

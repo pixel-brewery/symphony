@@ -17,7 +17,7 @@
         [appearance]="'solid'"
         [variant]="'primary'"
         [disabled]="presenter.configurationBusy() || !presenter.deliveryRepositories().length"
-        (click)="presenter.openDeliveryTargetCommand.execute()"
+        (click)="presenter.openDeliveryTargetCommand.execute(undefined)"
       />
       @if (presenter.deliveryRepositories().length) {
       <symphony-settings-row [label]="tr('loc.symphony.project.985959')">

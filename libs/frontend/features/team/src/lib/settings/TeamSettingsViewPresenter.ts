@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, effect, inject, Injectable } from '@angular/core';
-import { Command } from '@symphony/frontend-core';
+import { command, type Command } from '@pixel-brewery/presenter-angular';
 import {
   SETTINGS_WORKSPACE_CONTEXT,
   SettingsAlertService,
@@ -66,11 +66,11 @@ export class TeamSettingsViewPresenter {
 
   private readonly _openAgentAccountCommand: Command<
     readonly [workspaceId: string, agentProfileId: string]
-  > = new Command((parameters) => void this.onExecuteOpenAgentAccountCommand(...parameters));
+  > = command((parameters) => void this.onExecuteOpenAgentAccountCommand(...parameters));
 
   private readonly _openAiConnectionCommand: Command<
     readonly [workspaceId: string, connectionId?: string, agentProfileId?: string]
-  > = new Command((parameters) => void this.onExecuteOpenAiConnectionCommand(...parameters));
+  > = command((parameters) => void this.onExecuteOpenAiConnectionCommand(...parameters));
 
   private readonly _deliveryFlow = computed(
     () => (workspaceId: string) => this.resolveDeliveryFlow(workspaceId),
@@ -98,7 +98,7 @@ export class TeamSettingsViewPresenter {
 
   private readonly _confirmRemoveAgentCommand: Command<
     IWorkspaceOrganizationView['agents'][number]
-  > = new Command((agent) => void this.onExecuteConfirmRemoveAgentCommand(agent));
+  > = command((agent) => void this.onExecuteConfirmRemoveAgentCommand(agent));
 
   // #endregion
   // #region Ctor

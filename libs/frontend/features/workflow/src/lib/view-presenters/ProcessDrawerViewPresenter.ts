@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { Hydratable, ViewPresenter, Command } from '@symphony/frontend-core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import {
   DRAWER_REF,
   DRAWER_REF_DATA,
@@ -155,22 +155,22 @@ export class ProcessDrawerViewPresenter extends Hydratable(ViewPresenter) {
     this.graph()?.edges.find((edge) => edge.transitionId === this.selectedTransitionId()),
   );
 
-  private readonly _selectStageCommand: Command<string> = new Command(
+  private readonly _selectStageCommand: Command<string> = command(
     (stageId) => void this.onExecuteSelectStageCommand(stageId),
   );
-  private readonly _selectTransitionCommand: Command<string> = new Command(
+  private readonly _selectTransitionCommand: Command<string> = command(
     (transitionId) => void this.onExecuteSelectTransitionCommand(transitionId),
   );
-  private readonly _clearSelectionCommand: Command<void> = new Command(
+  private readonly _clearSelectionCommand: Command<void> = command<void>(
     () => void this.onExecuteClearSelectionCommand(),
   );
-  private readonly _refreshCommand: Command<void> = new Command(
+  private readonly _refreshCommand: Command<void> = command<void>(
     () => void this.onExecuteRefreshCommand(),
   );
-  private readonly _answerQuestionCommand: Command<string | undefined> = new Command(
+  private readonly _answerQuestionCommand: Command<string | undefined> = command(
     (option) => void this.onExecuteAnswerQuestionCommand(option),
   );
-  private readonly _closeCommand: Command<void> = new Command(
+  private readonly _closeCommand: Command<void> = command<void>(
     () => void this.onExecuteCloseCommand(),
   );
   // #endregion

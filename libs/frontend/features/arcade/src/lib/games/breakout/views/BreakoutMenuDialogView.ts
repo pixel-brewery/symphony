@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { CommandDirective, View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { FormField } from '@angular/forms/signals';
 import {
   TranslateDirective,
@@ -19,7 +20,6 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { CommandDirective, View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { BreakoutMenuDialogViewPresenter } from './BreakoutMenuDialogViewPresenter';
 
 // #endregion
@@ -47,7 +47,7 @@ import { BreakoutMenuDialogViewPresenter } from './BreakoutMenuDialogViewPresent
   ],
   providers: [
     { provide: KBD_DEFAULT_PROPS, useValue: { value: [] } },
-    { provide: VIEW_PRESENTER, useClass: BreakoutMenuDialogViewPresenter },
+    provideViewPresenter(BreakoutMenuDialogViewPresenter),
   ],
   templateUrl: './BreakoutMenuDialogView.html',
   styleUrl: './BreakoutMenuDialogView.scss',

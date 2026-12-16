@@ -1,9 +1,9 @@
 // #region Imports
 
 import { computed, inject, signal, type Signal, type WritableSignal } from '@angular/core';
+import { command, type Command } from '@pixel-brewery/presenter-angular';
 import { type FieldTree, form, required } from '@angular/forms/signals';
 import type { IWorkItem, ProjectFieldDefinition, ProjectFieldValue } from '@symphony/domain-work';
-import { Command } from '@symphony/frontend-core';
 import type {
   IssueDraftDto,
   WorkItemEditorMetadataDto,
@@ -163,15 +163,15 @@ export class WorkItemForm {
         return value?.type === 'multi-select' && value.value.includes(optionId);
       };
     });
-    this._toggleLabelCommand = new Command((label) => this.toggleListValue('labels', label));
-    this._toggleAssigneeCommand = new Command((login) => this.toggleListValue('assignees', login));
-    this._updateProjectFieldCommand = new Command(([field, event]) =>
+    this._toggleLabelCommand = command((label) => this.toggleListValue('labels', label));
+    this._toggleAssigneeCommand = command((login) => this.toggleListValue('assignees', login));
+    this._updateProjectFieldCommand = command(([field, event]) =>
       this.updateProjectField(field, event),
     );
-    this._clearProjectFieldCommand = new Command((field) =>
+    this._clearProjectFieldCommand = command((field) =>
       this.replaceProjectFieldValue(this.emptyProjectFieldValue(field)),
     );
-    this._toggleProjectFieldOptionCommand = new Command(([fieldId, optionId]) =>
+    this._toggleProjectFieldOptionCommand = command(([fieldId, optionId]) =>
       this.toggleProjectFieldOption(fieldId, optionId),
     );
   }

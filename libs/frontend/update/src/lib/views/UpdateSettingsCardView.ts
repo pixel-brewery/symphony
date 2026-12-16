@@ -1,13 +1,13 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { VIEW_PRESENTER, View } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   ButtonComponent,
   SelectComponent,
   SelectItemComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { SettingsGroupComponent, SettingsRowComponent } from '@symphony/frontend-setting';
 import { UpdateDetailsPipe } from '../pipes/UpdateDetailsPipe';
 import { UpdateStatusLabelPipe } from '../pipes/UpdateStatusLabelPipe';

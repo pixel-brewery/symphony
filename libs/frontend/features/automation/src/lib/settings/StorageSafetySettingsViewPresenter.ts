@@ -1,8 +1,8 @@
 // #region Imports
 
 import { DOCUMENT } from '@angular/common';
+import { Hydratable, ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { computed, inject, Injectable } from '@angular/core';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
 import {
   createImmediateSetting,
   mosaikEventValue,
@@ -184,7 +184,7 @@ export class StorageSafetySettingsViewPresenter extends Hydratable(ViewPresenter
    * @public
    * @readonly
    */
-  public readonly commitLimitCommand = new Command<readonly [limit: IStorageLimit, event: unknown]>(
+  public readonly commitLimitCommand = command<readonly [limit: IStorageLimit, event: unknown]>(
     ([limit, event]) => {
       const value = Number(mosaikEventValue(event));
       const stored = limit.setting.value();
@@ -205,7 +205,7 @@ export class StorageSafetySettingsViewPresenter extends Hydratable(ViewPresenter
    * @public
    * @readonly
    */
-  public readonly openWorkspaceAdministrationCommand = new Command<string>((workspaceId) =>
+  public readonly openWorkspaceAdministrationCommand = command<string>((workspaceId) =>
     this._session.openWorkspace(workspaceId, 'administration'),
   );
 

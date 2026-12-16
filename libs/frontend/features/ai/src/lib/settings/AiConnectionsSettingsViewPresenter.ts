@@ -1,8 +1,8 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
+import { command, type Command } from '@pixel-brewery/presenter-angular';
 import { VIEW_SLOT_CONTEXT, type IViewSlotContext } from '@pixel-brewery/mosaik-elements-angular';
-import { Command } from '@symphony/frontend-core';
 import {
   SettingsAlertService,
   SettingsEditorService,
@@ -49,7 +49,7 @@ export class AiConnectionsSettingsViewPresenter {
       : undefined;
   });
   /** Opens this AI-owned account editor. @public @readonly */
-  public readonly openAccountCommand = new Command<ProviderConnection>((account) => {
+  public readonly openAccountCommand = command<ProviderConnection>((account) => {
     if (account.kind === 'codex' || account.kind === 'claude' || account.kind === 'opencode')
       this.openEditor({
         kind: 'ai-account',
@@ -80,13 +80,13 @@ export class AiConnectionsSettingsViewPresenter {
     () => (account: ProviderConnection) => this.resolveAiAccountSummary(account),
   );
 
-  private readonly _confirmRemoveAiAccountCommand: Command<ProviderConnection> = new Command(
+  private readonly _confirmRemoveAiAccountCommand: Command<ProviderConnection> = command(
     (account) => void this.onExecuteConfirmRemoveAiAccountCommand(account),
   );
 
   private readonly _openAiAccountCommand: Command<
     readonly [workspaceId: string, runtime?: 'codex' | 'claude' | 'opencode']
-  > = new Command((parameters) => void this.onExecuteOpenAiAccountCommand(...parameters));
+  > = command((parameters) => void this.onExecuteOpenAiAccountCommand(...parameters));
   // #endregion
   // #region Properties
 

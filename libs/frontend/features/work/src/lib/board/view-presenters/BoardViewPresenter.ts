@@ -1,14 +1,9 @@
 // #region Imports
 
 import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import {
-  DialogService,
-  DrawerService,
-  type IDrawerRef,
-} from '@pixel-brewery/mosaik-elements-angular';
-import { firstValueFrom } from 'rxjs';
 import {
   activeWorkItemCoordination,
   projectFieldDisplayValue,
@@ -29,19 +24,18 @@ import {
 import {
   ClipboardService,
   ExternalLinkService,
-  Hydratable,
   resolveBoardColumnLayout,
   resolvePullRequestRun,
   UNASSIGNED_BOARD_COLUMN_ID,
-  ViewPresenter,
   watchCreateIntent,
   workItemIdsInProgress,
   workItemIdsNeedingAttention,
-  Command,
 } from '@symphony/frontend-core';
 import { NotificationService } from '@symphony/frontend-notification';
 import { LocalExecutionApprovalService } from '../services/LocalExecutionApprovalService';
-import { DeliveryGroupModeDialogView } from '../views/dialogs/DeliveryGroupModeDialogView';
+import { DeliveryGroupDrawer } from '../services/DeliveryGroupDrawer';
+import { DeliveryGroupModeDialog } from '../services/DeliveryGroupModeDialog';
+import { ProcessDrawer } from '../services/ProcessDrawer';
 import { NewWorkItemSheet } from '../services/NewWorkItemSheet';
 import { resolveBoardContextActions, type IBoardContextAction } from './boardContextAction';
 import {
@@ -54,7 +48,6 @@ import { resolveBoardCardState, type IBoardCardState } from './boardCard';
 import type { BoardSegment } from './BoardSegment';
 import type { ITaskRuntimeState } from '../pipes/ITaskRuntimeState';
 import type { IDeliveryGroupDrawerData } from './IDeliveryGroupDrawerData';
-import type { DeliveryGroupAssessmentMode } from './DeliveryGroupAssessmentMode';
 import type { IBoardColumnEntry } from './IBoardColumnEntry';
 import { hydrateBoardRoute } from './routeHydration';
 import { isWorkItemScopeUnavailable } from './isWorkItemScopeUnavailable';
@@ -91,11 +84,12 @@ export class BoardViewPresenter extends Hydratable(ViewPresenter) {
   /** Shared stage selection with the landscape. @public */ public readonly selectedStageId =
     this._landscape.stageId;
   /** Clear the landscape's stage filter from this view. @public */ public readonly clearStageFilterCommand =
-    new Command<void>(() => this._landscape.stageId.set(undefined));
+    command<void>(() => this._landscape.stageId.set(undefined));
   /** Clears the contextual search query (`q`) the board was opened with. @public */
-  public readonly clearSearchCommand = new Command<void>(() => this._landscape.query.set(''));
-  private readonly _dialogService = inject(DialogService);
-  private readonly _drawerService = inject(DrawerService);
+  public readonly clearSearchCommand = command<void>(() => this._landscape.query.set(''));
+  private readonly _deliveryGroupDrawer = inject(DeliveryGroupDrawer);
+  private readonly _deliveryGroupModeDialog = inject(DeliveryGroupModeDialog);
+  private readonly _processDrawer = inject(ProcessDrawer);
   private readonly _localExecutionApproval = inject(LocalExecutionApprovalService);
   private readonly _clipboard = inject(ClipboardService);
   private readonly _externalLinks = inject(ExternalLinkService);
@@ -108,9 +102,6 @@ export class BoardViewPresenter extends Hydratable(ViewPresenter) {
     initialValue: this._route.snapshot.queryParamMap,
   });
   private readonly _newWorkItemSheet = inject(NewWorkItemSheet);
-  private _activeProcessDrawer?: IDrawerRef<{ workItemId: string }>;
-  private _activeGroupDrawer?: IDrawerRef<IDeliveryGroupDrawerData>;
-  private _processDrawerPending = false;
 
   /**
    * Boards (work-item sources) inside the selected workspaces.
@@ -956,21 +947,21 @@ export class BoardViewPresenter extends Hydratable(ViewPresenter) {
     () => (columnId: string) => this.resolveIsColumnExpanded(columnId),
   );
 
-  private readonly _setColumnExpandedCommand: Command<unknown> = new Command(
+  private readonly _setColumnExpandedCommand: Command<unknown> = command(
     (event) => void this.onExecuteSetColumnExpandedCommand(event),
   );
-  private readonly _selectSegmentCommand: Command<BoardSegment> = new Command((segment) =>
+  private readonly _selectSegmentCommand: Command<BoardSegment> = command((segment) =>
     this.onExecuteSelectSegmentCommand(segment),
   );
-  private readonly _filterByRepositoryCommand: Command<string | undefined> = new Command(
-    (repository) => this.selectedRepository.set(repository),
+  private readonly _filterByRepositoryCommand: Command<string | undefined> = command((repository) =>
+    this.selectedRepository.set(repository),
   );
   private readonly _cardState = computed(() => (item: IWorkItem) => this.resolveCardState(item));
   private readonly _isBoardSelected = computed(
     () => (sourceId: string) => this.resolveIsBoardSelected(sourceId),
   );
 
-  private readonly _selectBoardCommand: Command<string | undefined> = new Command(
+  private readonly _selectBoardCommand: Command<string | undefined> = command(
     (sourceId) => void this.onExecuteSelectBoardCommand(sourceId),
   );
   private readonly _assignees = computed(() => (item: IWorkItem) => this.resolveAssignees(item));
@@ -979,16 +970,16 @@ export class BoardViewPresenter extends Hydratable(ViewPresenter) {
     () => (item: IWorkItem) => this.resolveProjectFieldEntries(item),
   );
 
-  private readonly _filterByColumnCommand: Command<string | undefined> = new Command(
+  private readonly _filterByColumnCommand: Command<string | undefined> = command(
     (columnId) => void this.onExecuteFilterByColumnCommand(columnId),
   );
-  private readonly _clearAttentionFilterCommand: Command<void> = new Command(
+  private readonly _clearAttentionFilterCommand: Command<void> = command(
     () => void this.onExecuteClearAttentionFilterCommand(),
   );
-  private readonly _filterByLabelCommand: Command<string | undefined> = new Command(
+  private readonly _filterByLabelCommand: Command<string | undefined> = command(
     (label) => void this.onExecuteFilterByLabelCommand(label),
   );
-  private readonly _filterByAssigneeCommand: Command<string | undefined> = new Command(
+  private readonly _filterByAssigneeCommand: Command<string | undefined> = command(
     (login) => void this.onExecuteFilterByAssigneeCommand(login),
   );
   private readonly _workspaceFor = computed(
@@ -1031,10 +1022,8 @@ export class BoardViewPresenter extends Hydratable(ViewPresenter) {
 
   private readonly _executePullRequestActionCommand: Command<
     readonly [item: IWorkItem, action: IBoardPullRequestAction]
-  > = new Command(
-    (parameters) => void this.onExecuteExecutePullRequestActionCommand(...parameters),
-  );
-  private readonly _prepareContextActionsCommand: Command<IWorkItem> = new Command(
+  > = command((parameters) => void this.onExecuteExecutePullRequestActionCommand(...parameters));
+  private readonly _prepareContextActionsCommand: Command<IWorkItem> = command(
     (item) => void this.onExecutePrepareContextActionsCommand(item),
   );
   private readonly _moveTargets = computed(
@@ -1050,12 +1039,12 @@ export class BoardViewPresenter extends Hydratable(ViewPresenter) {
   );
 
   private readonly _moveToColumnCommand: Command<readonly [item: IWorkItem, columnId: string]> =
-    new Command((parameters) => void this.onExecuteMoveToColumnCommand(...parameters));
+    command((parameters) => void this.onExecuteMoveToColumnCommand(...parameters));
   private readonly _moveByOffsetCommand: Command<readonly [item: IWorkItem, offset: 1 | -1]> =
-    new Command((parameters) => void this.onExecuteMoveByOffsetCommand(...parameters));
+    command((parameters) => void this.onExecuteMoveByOffsetCommand(...parameters));
   private readonly _openContextActionsCommand: Command<
     readonly [event: MouseEvent, item: IWorkItem]
-  > = new Command((parameters) => void this.onExecuteOpenContextActionsCommand(...parameters));
+  > = command((parameters) => void this.onExecuteOpenContextActionsCommand(...parameters));
   private readonly _assignableUsers = computed(
     () => (item: IWorkItem) => this.resolveAssignableUsers(item),
   );
@@ -1065,30 +1054,30 @@ export class BoardViewPresenter extends Hydratable(ViewPresenter) {
   );
 
   private readonly _toggleAssigneeCommand: Command<readonly [item: IWorkItem, login: string]> =
-    new Command((parameters) => void this.onExecuteToggleAssigneeCommand(...parameters));
+    command((parameters) => void this.onExecuteToggleAssigneeCommand(...parameters));
   private readonly _openTaskFromCardCommand: Command<
     readonly [event: MouseEvent, workItemId: string]
-  > = new Command((parameters) => void this.onExecuteOpenTaskFromCardCommand(...parameters));
+  > = command((parameters) => void this.onExecuteOpenTaskFromCardCommand(...parameters));
   private readonly _executeContextActionCommand: Command<
     readonly [item: IWorkItem, action: IBoardContextAction]
-  > = new Command((parameters) => void this.onExecuteExecuteContextActionCommand(...parameters));
-  private readonly _openWorkItemUrlCommand: Command<IWorkItem> = new Command(
+  > = command((parameters) => void this.onExecuteExecuteContextActionCommand(...parameters));
+  private readonly _openWorkItemUrlCommand: Command<IWorkItem> = command(
     (item) => void this.onExecuteOpenWorkItemUrlCommand(item),
   );
-  private readonly _copyWorkItemUrlCommand: Command<IWorkItem> = new Command(
+  private readonly _copyWorkItemUrlCommand: Command<IWorkItem> = command(
     (item) => void this.onExecuteCopyWorkItemUrlCommand(item),
   );
-  private readonly _openTaskCommand: Command<string> = new Command(
+  private readonly _openTaskCommand: Command<string> = command(
     (id) => void this.onExecuteOpenTaskCommand(id),
   );
-  private readonly _openProcessCommand: Command<string> = new Command(
+  private readonly _openProcessCommand: Command<string> = command(
     (id) => void this.onExecuteOpenProcessCommand(id),
     computed(() => this.workflowAvailable),
   );
-  private readonly _createTaskCommand: Command<IBoardColumn | undefined> = new Command(
+  private readonly _createTaskCommand: Command<IBoardColumn | undefined> = command(
     (column) => void this.onExecuteCreateTaskCommand(column),
   );
-  private readonly _refreshCommand: Command<void> = new Command(
+  private readonly _refreshCommand: Command<void> = command(
     () => void this.onExecuteRefreshCommand(),
   );
   // #endregion
@@ -1766,7 +1755,7 @@ export class BoardViewPresenter extends Hydratable(ViewPresenter) {
     const workItemIds = [...this._selectedItemKeys()];
     const [rootWorkItemId] = workItemIds;
     if (!rootWorkItemId || !this.selectionEligibility().canDeliver) return;
-    const mode = await this.chooseDeliveryGroupMode();
+    const mode = await this._deliveryGroupModeDialog.choose();
     if (!mode) return;
     if (mode === 'direct') {
       if (await this._work.groupDeliveryDirectly(workItemIds, rootWorkItemId, 'manual-select')) {
@@ -1800,7 +1789,7 @@ export class BoardViewPresenter extends Hydratable(ViewPresenter) {
       detail.targetRootItemKey,
       ...detail.sourceMemberKeys.filter((value): value is string => typeof value === 'string'),
     ];
-    const mode = await this.chooseDeliveryGroupMode();
+    const mode = await this._deliveryGroupModeDialog.choose();
     if (!mode) return;
     if (mode === 'direct') {
       await this._work.groupDeliveryDirectly(
@@ -1930,21 +1919,10 @@ export class BoardViewPresenter extends Hydratable(ViewPresenter) {
       'requestedWorkItemId' | 'requestedColumnId' | 'requestedColumnLabel'
     >,
   ): Promise<void> {
-    if (this._activeGroupDrawer && this._drawerService.isShown(this._activeGroupDrawer)) {
-      this._activeGroupDrawer.requestAttention();
-      return;
-    }
-    const { DeliveryGroupDrawerView } = await import('../views/dialogs/DeliveryGroupDrawerView');
-    const drawer = this._drawerService.show<IDeliveryGroupDrawerData>(DeliveryGroupDrawerView, {
-      data: {
-        ...(deliveryGroupId ? { deliveryGroupId } : {}),
-        ...(proposalId ? { proposalId } : {}),
-        ...requestedMove,
-      },
-    });
-    this._activeGroupDrawer = drawer;
-    drawer.closed.subscribe(() => {
-      if (this._activeGroupDrawer === drawer) this._activeGroupDrawer = undefined;
+    await this._deliveryGroupDrawer.open({
+      ...(deliveryGroupId ? { deliveryGroupId } : {}),
+      ...(proposalId ? { proposalId } : {}),
+      ...requestedMove,
     });
   }
 
@@ -2777,29 +2755,7 @@ export class BoardViewPresenter extends Hydratable(ViewPresenter) {
    */
   private async onExecuteOpenProcessCommand(id: string): Promise<void> {
     if (!this.workflowAvailable) return;
-    // Claimed before the await below: the drawer reference only exists once the view has loaded,
-    // so a second activation during the import would open a second drawer.
-    if (this._processDrawerPending) return;
-    if (this._activeProcessDrawer && this._drawerService.isShown(this._activeProcessDrawer)) {
-      this._activeProcessDrawer.requestAttention();
-      return;
-    }
-    this._processDrawerPending = true;
-
-    try {
-      // Imported on demand: this view is the only code that pulls in the graph rendering
-      // library, and the board feature barrel is reachable from the eager entry bundle.
-      const { ProcessDrawerView } = await import('@symphony/frontend-feature-workflow');
-      const drawer = this._drawerService.show<{ workItemId: string }>(ProcessDrawerView, {
-        data: { workItemId: id },
-      });
-      this._activeProcessDrawer = drawer;
-      drawer.closed.subscribe(() => {
-        if (this._activeProcessDrawer === drawer) this._activeProcessDrawer = undefined;
-      });
-    } finally {
-      this._processDrawerPending = false;
-    }
+    await this._processDrawer.open(id);
   }
 
   /**
@@ -2858,23 +2814,6 @@ export class BoardViewPresenter extends Hydratable(ViewPresenter) {
    */
   private async onExecuteRefreshCommand(): Promise<void> {
     await this._boardRoute.refresh();
-  }
-
-  private async chooseDeliveryGroupMode(): Promise<DeliveryGroupAssessmentMode | undefined> {
-    const dialog = this._dialogService.show<undefined, DeliveryGroupAssessmentMode>(
-      DeliveryGroupModeDialogView,
-      {
-        hasBackdrop: true,
-        backdropStrategy: 'own',
-        clickOutsideToClose: false,
-        pressEscapeToClose: true,
-        size: { width: '34rem' },
-        minSize: { width: '20rem' },
-        maxSize: { width: '100vw' },
-      },
-    );
-    const result = await firstValueFrom(dialog.closed);
-    return result.reason === 'positive' ? result.result : undefined;
   }
 
   private createProjectFieldEntries(

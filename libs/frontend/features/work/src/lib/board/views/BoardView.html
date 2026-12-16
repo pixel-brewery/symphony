@@ -211,7 +211,7 @@
                 test-id="board-column-filter-all"
                 [label]="tr('loc.symphony.all.columns.002768')"
                 [isChecked]="!presenter.selectedColumnId()"
-                (click)="presenter.filterByColumnCommand.execute(); filterMenu.invoke('close')"
+                (click)="presenter.filterByColumnCommand.execute(undefined); filterMenu.invoke('close')"
               />
               @for (column of presenter.allColumns(); track column.id) {
               <mosaik-menu-item
@@ -236,7 +236,7 @@
                 test-id="board-label-filter-all"
                 [label]="tr('loc.symphony.all.labels.3e8340')"
                 [isChecked]="!presenter.selectedLabel()"
-                (click)="presenter.filterByLabelCommand.execute(); filterMenu.invoke('close')"
+                (click)="presenter.filterByLabelCommand.execute(undefined); filterMenu.invoke('close')"
               />
               @for (label of presenter.availableLabels(); track label) {
               <mosaik-menu-item
@@ -261,7 +261,7 @@
                 test-id="board-assignee-filter-all"
                 [label]="tr('loc.symphony.all.assignees.c095ce')"
                 [isChecked]="!presenter.selectedAssigneeLogin()"
-                (click)="presenter.filterByAssigneeCommand.execute(); filterMenu.invoke('close')"
+                (click)="presenter.filterByAssigneeCommand.execute(undefined); filterMenu.invoke('close')"
               />
               @for (assignee of presenter.availableAssignees(); track assignee.login) {
               <mosaik-menu-item
@@ -290,7 +290,7 @@
           [mosaikTooltip]="tr('loc.symphony.select.one.board.to.create.a.work.item.ed35c2')"
           [mosaikTooltipPlacement]="'bottom'"
           [mosaikTooltipDisabled]="presenter.isHydrating() || presenter.canCreateWorkItem()"
-          (click)="presenter.createTaskCommand.execute()"
+          (click)="presenter.createTaskCommand.execute(undefined)"
         />
       </div>
     </div>

@@ -45,7 +45,7 @@
         [label]="tr('loc.symphony.all.games.cf2bf1')"
         [appearance]="'plain'"
         [variant]="'neutral'"
-        [command]="{ click: backArcadeCommand }"
+        [presenterCommand]="{ click: backArcadeCommand }"
       />
       <div slot="suffix" class="flex flex-wrap items-center gap-2">
         <mosaik-button
@@ -54,7 +54,7 @@
           [attr.aria-pressed]="!soundMuted()"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: toggleSoundCommand }"
+          [presenterCommand]="{ click: toggleSoundCommand }"
           (click)="enableAudio()"
         />
         @if (screen() === 'game') {
@@ -63,7 +63,7 @@
           [label]="tr('loc.symphony.menu.99af66')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: menuCommand }"
+          [presenterCommand]="{ click: menuCommand }"
         />
         @if (status() !== 'gameOver') {
         <mosaik-button
@@ -71,7 +71,7 @@
           [label]="status() === 'paused' ? tr('loc.symphony.resume.d640c7') : tr('loc.symphony.pause.858e4b')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: togglePauseCommand }"
+          [presenterCommand]="{ click: togglePauseCommand }"
           (click)="focusScreen()"
         />
         <mosaik-button
@@ -79,7 +79,7 @@
           [label]="tr('loc.symphony.restart.6b983a')"
           [appearance]="'outline'"
           [variant]="'primary'"
-          [command]="{ click: rematchCommand }"
+          [presenterCommand]="{ click: rematchCommand }"
           (click)="focusScreen()"
         />
         } }
@@ -120,7 +120,7 @@
                 [label]="tr('loc.symphony.resume.d640c7')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [command]="{ click: togglePauseCommand }"
+                [presenterCommand]="{ click: togglePauseCommand }"
                 (click)="focusScreen()"
               />
               <mosaik-button
@@ -128,7 +128,7 @@
                 [label]="tr('loc.symphony.menu.99af66')"
                 [appearance]="'plain'"
                 [variant]="'neutral'"
-                [command]="{ click: menuCommand }"
+                [presenterCommand]="{ click: menuCommand }"
               />
             </div>
           </mosaik-card-actions>
@@ -174,7 +174,7 @@
                 [label]="tr('loc.symphony.play.again.5ef30d')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [command]="{ click: rematchCommand }"
+                [presenterCommand]="{ click: rematchCommand }"
                 (click)="focusScreen()"
               />
               <mosaik-button
@@ -182,7 +182,7 @@
                 [label]="tr('loc.symphony.change.game.7529d5')"
                 [appearance]="'outline'"
                 [variant]="'neutral'"
-                [command]="{ click: menuCommand }"
+                [presenterCommand]="{ click: menuCommand }"
               />
             </div>
           </mosaik-card-actions>

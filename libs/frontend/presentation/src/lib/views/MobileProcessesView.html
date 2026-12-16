@@ -30,7 +30,7 @@
               <mosaik-button
                 [appearance]="'outline'"
                 [label]="tr('loc.symphony.cancel.process.1a1836')"
-                [disabled]="presenter.loading()"
+                [disabled]="presenter.storeLoading()"
                 (click)="presenter.cancelCommand.execute(execution)"
               />
             </mosaik-card-content>
@@ -58,7 +58,7 @@
               <mosaik-button
                 [appearance]="'outline'"
                 [label]="tr('loc.symphony.remove.from.queue.c0b9d9')"
-                [disabled]="presenter.loading()"
+                [disabled]="presenter.storeLoading()"
                 (click)="presenter.removeFromQueueCommand.execute(entry)"
               />
             </mosaik-card-content>

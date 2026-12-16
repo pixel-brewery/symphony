@@ -1,7 +1,7 @@
 // #region Imports
 
 import { inject, Injectable } from '@angular/core';
-import { Command, ViewPresenter } from '@symphony/frontend-core';
+import { ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { CI_SETTINGS_CONFIGURATION } from '../ports/CiSettingsConfigurationToken';
 import { CI_SETTINGS_CONTEXT } from '../ports/CiSettingsContextToken';
 import { CiSettingsViewPresenter } from './CiSettingsViewPresenter';
@@ -37,7 +37,7 @@ export class VirtualMachinesCardViewPresenter extends ViewPresenter {
    * @public
    * @readonly
    */
-  public readonly setResourcePresetCommand = new Command<unknown>((event) => {
+  public readonly setResourcePresetCommand = command<unknown>((event) => {
     this.ci.updateLocalCiResourcePresetCommand.execute(event);
     this.save();
   });
@@ -48,7 +48,7 @@ export class VirtualMachinesCardViewPresenter extends ViewPresenter {
    * @public
    * @readonly
    */
-  public readonly setReuseCommand = new Command<boolean>((enabled) => {
+  public readonly setReuseCommand = command<boolean>((enabled) => {
     if (this.ci.localCi().reuseVirtualMachine === enabled) return;
     this.ci.updateLocalCiReuseCommand.execute(enabled);
     this.save();
@@ -60,7 +60,7 @@ export class VirtualMachinesCardViewPresenter extends ViewPresenter {
    * @public
    * @readonly
    */
-  public readonly commitCustomResourcesCommand = new Command<void>(() => this.save());
+  public readonly commitCustomResourcesCommand = command<void>(() => this.save());
 
   // #endregion
 

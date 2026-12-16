@@ -7,6 +7,7 @@ import {
   effect,
   inject,
 } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -17,7 +18,6 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import {
   SettingsConditionalComponent,
   SettingsGroupComponent,
@@ -44,7 +44,7 @@ import { DeliverySettingsViewPresenter } from './DeliverySettingsViewPresenter';
     TextComponent,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: DeliverySettingsViewPresenter }],
+  providers: [provideViewPresenter(DeliverySettingsViewPresenter)],
   templateUrl: './DeliverySettingsCardView.html',
   styleUrl: './DeliverySettingsCardView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ApplicationDatePipe as DatePipe } from '@symphony/frontend-intl';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
@@ -27,7 +28,6 @@ import {
   TimelineMarkerComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import {
   ProcessGraphComponent,
   WorkflowTriggerLabelPipe,
@@ -71,7 +71,7 @@ import { ProcessDrawerViewPresenter } from '../../view-presenters/ProcessDrawerV
     WorkflowRuntimeStatePresentationPipe,
     WorkflowTriggerLabelPipe,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: ProcessDrawerViewPresenter }],
+  providers: [provideViewPresenter(ProcessDrawerViewPresenter)],
   templateUrl: './ProcessDrawerView.html',
   styleUrl: './ProcessDrawerView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

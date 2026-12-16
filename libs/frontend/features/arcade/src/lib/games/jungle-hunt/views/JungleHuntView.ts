@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ApplicationDecimalPipe as DecimalPipe } from '@symphony/frontend-intl';
+import { CommandDirective, command, type Command } from '@pixel-brewery/presenter-angular';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -28,7 +29,6 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, CommandDirective } from '@symphony/frontend-core';
 import { ArcadeGodModeStore } from '../../../god-mode/ArcadeGodModeStore';
 import { ArcadeLeaderboardStore } from '../../../leaderboard/ArcadeLeaderboardStore';
 import { ArcadeCanvasController } from '../../shared/browser/ArcadeCanvasController';
@@ -108,7 +108,7 @@ export class JungleHuntView {
   /** Returns to the game catalog. @public */
   public readonly backArcadeCommand: Command<void>;
   /** Starts a fresh run at the selected skill. @public */
-  public readonly newGameCommand = new Command(() => {
+  public readonly newGameCommand = command<void>(() => {
     this._audio.reset();
     this._game.startNewGame({ skill: this.skill() });
     this._recorded = false;
@@ -117,46 +117,44 @@ export class JungleHuntView {
     this.projectSnapshot();
   });
   /** Cycles the cartridge GAME SELECT positions for the next run. @public */
-  public readonly selectSkillCommand = new Command(() =>
+  public readonly selectSkillCommand = command<void>(() =>
     this.skill.update((skill) => (skill === 1 ? 2 : 1)),
   );
   /** Opens the title while keeping a run available. @public */
-  public readonly menuCommand = new Command(() => this.openMenu('intro'));
+  public readonly menuCommand = command<void>(() => this.openMenu('intro'));
   /** Opens the controls and scoring rules. @public */
-  public readonly instructionsCommand = new Command(() => this.openMenu('instructions'));
+  public readonly instructionsCommand = command<void>(() => this.openMenu('instructions'));
   /** Restores the current run and animation phase. @public */
-  public readonly resumeCommand = new Command(() => {
+  public readonly resumeCommand = command<void>(() => {
     if (this._game.snapshot.status === 'paused') this._game.togglePause();
     this.screen.set('game');
     this.projectSnapshot();
   }, this.canContinue);
   /** Finalizes and records an explicitly ended run. @public */
-  public readonly endGameCommand = new Command(() => {
+  public readonly endGameCommand = command<void>(() => {
     this._game.endGame();
     this.screen.set('game');
     this.projectSnapshot();
   }, this.canContinue);
   /** Advances only while the game surface is open. @public */
-  public readonly advanceFrameCommand = new Command<number>((elapsed) => {
+  public readonly advanceFrameCommand = command<number>((elapsed) => {
     if (this.screen() !== 'game') return;
     this._game.step(elapsed);
     this.projectSnapshot();
   });
   /** Routes physical joystick input to the simulation. @public */
-  public readonly inputCommand = new Command<{ input: JungleHuntInput; active: boolean }>(
-    (value) => {
-      if (this.screen() === 'game') this._game.setInput(value.input, value.active);
-    },
-  );
+  public readonly inputCommand = command<{ input: JungleHuntInput; active: boolean }>((value) => {
+    if (this.screen() === 'game') this._game.setInput(value.input, value.active);
+  });
   /** Clears held switches after losing input ownership. @public */
-  public readonly releaseInputsCommand = new Command(() => this._game.releaseInputs());
+  public readonly releaseInputsCommand = command<void>(() => this._game.releaseInputs());
   /** Pauses on loss of application focus. @public */
-  public readonly pauseCommand = new Command(() => {
+  public readonly pauseCommand = command<void>(() => {
     this._game.pause();
     this.projectSnapshot();
   });
   /** Toggles pause without changing the underlying phase. @public */
-  public readonly togglePauseCommand = new Command(
+  public readonly togglePauseCommand = command<void>(
     () => {
       this._game.togglePause();
       this.projectSnapshot();
@@ -164,9 +162,11 @@ export class JungleHuntView {
     computed(() => this.screen() === 'game' && this.state().status !== 'gameOver'),
   );
   /** Toggles audio independently of gameplay. @public */
-  public readonly toggleSoundCommand = new Command(() => this.soundMuted.update((muted) => !muted));
+  public readonly toggleSoundCommand = command<void>(() =>
+    this.soundMuted.update((muted) => !muted),
+  );
   /** Reports an unavailable drawing context. @public */
-  public readonly screenUnavailableCommand = new Command(() => this.screenAvailable.set(false));
+  public readonly screenUnavailableCommand = command<void>(() => this.screenAvailable.set(false));
 
   // #endregion
 
@@ -180,7 +180,7 @@ export class JungleHuntView {
     destroyRef: DestroyRef,
   ) {
     this._leaderboard = leaderboard;
-    this.backArcadeCommand = new Command(() => {
+    this.backArcadeCommand = command<void>(() => {
       this._game.pause();
       void router.navigate(['/main/arcade']);
     });

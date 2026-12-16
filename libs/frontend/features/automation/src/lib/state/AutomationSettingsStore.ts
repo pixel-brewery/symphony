@@ -1,11 +1,11 @@
 // #region Imports
 
 import { computed, effect, inject, Injectable, Injector, signal } from '@angular/core';
+import { command, type Command } from '@pixel-brewery/presenter-angular';
 import {
   defaultAgenticDeliveryPolicy,
   type IAgenticDeliveryPolicy,
 } from '@symphony/domain-automation';
-import { Command } from '@symphony/frontend-core';
 import {
   mosaikEventValue,
   SettingsAlertService,
@@ -93,7 +93,7 @@ export class AutomationSettingsStore {
     }));
   };
 
-  private readonly _chooseWorkspaceRootCommand: Command<void> = new Command(
+  private readonly _chooseWorkspaceRootCommand: Command<void> = command(
     () => void this.onExecuteChooseWorkspaceRootCommand(),
   );
 
@@ -108,7 +108,7 @@ export class AutomationSettingsStore {
         | 'maximumVerificationRepairAttempts',
       event: unknown,
     ]
-  > = new Command((parameters) => void this.onExecuteUpdateRuntimeNumberCommand(...parameters));
+  > = command((parameters) => void this.onExecuteUpdateRuntimeNumberCommand(...parameters));
 
   private readonly _updateAgenticDeliveryNumberCommand: Command<
     readonly [
@@ -121,15 +121,13 @@ export class AutomationSettingsStore {
         | 'cooldownMinutes',
       event: unknown,
     ]
-  > = new Command(
-    (parameters) => void this.onExecuteUpdateAgenticDeliveryNumberCommand(...parameters),
-  );
+  > = command((parameters) => void this.onExecuteUpdateAgenticDeliveryNumberCommand(...parameters));
 
-  private readonly _saveRuntimeCommand: Command<void> = new Command(
+  private readonly _saveRuntimeCommand: Command<void> = command(
     () => void this.onExecuteSaveRuntimeCommand(),
   );
 
-  private readonly _confirmClearWorkspacesCommand: Command<void> = new Command(
+  private readonly _confirmClearWorkspacesCommand: Command<void> = command(
     () => void this.onExecuteConfirmClearWorkspacesCommand(),
     computed(() => this._context.workspaceCleanupAvailable),
   );

@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { mosaikEventValue, SettingsHostSession } from '@symphony/frontend-setting';
 import { AUTOMATION_SETTINGS_CONTEXT } from '../ports/AutomationSettingsContextToken';
 import type { AgenticLevel } from '../state/agentic-ladder/AgenticLevel';
@@ -124,27 +124,27 @@ export class AutomationPolicySettingsViewPresenter extends Hydratable(ViewPresen
    */
   public readonly confirmClearWorkspacesCommand = this._draft.confirmClearWorkspacesCommand;
 
-  private readonly _selectLevelCommand: Command<AgenticLevel> = new Command(
+  private readonly _selectLevelCommand: Command<AgenticLevel> = command(
     (level) => void this.onExecuteSelectLevelCommand(level),
   );
 
   private readonly _setAgenticSwitchCommand: Command<
     readonly [key: AgenticSwitch, value: boolean]
-  > = new Command((parameters) => void this.onExecuteSetAgenticSwitchCommand(...parameters));
+  > = command((parameters) => void this.onExecuteSetAgenticSwitchCommand(...parameters));
 
   private readonly _setAgenticFlagCommand: Command<readonly [key: AgenticFlag, value: boolean]> =
-    new Command((parameters) => void this.onExecuteSetAgenticFlagCommand(...parameters));
+    command((parameters) => void this.onExecuteSetAgenticFlagCommand(...parameters));
 
   private readonly _setRuntimeFlagCommand: Command<readonly [key: RuntimeFlag, value: boolean]> =
-    new Command((parameters) => void this.onExecuteSetRuntimeFlagCommand(...parameters));
+    command((parameters) => void this.onExecuteSetRuntimeFlagCommand(...parameters));
 
   private readonly _commitRuntimeNumberCommand: Command<
     readonly [key: RuntimeNumber, event: unknown]
-  > = new Command((parameters) => void this.onExecuteCommitRuntimeNumberCommand(...parameters));
+  > = command((parameters) => void this.onExecuteCommitRuntimeNumberCommand(...parameters));
 
   private readonly _commitAgenticNumberCommand: Command<
     readonly [key: AgenticNumber, event: unknown]
-  > = new Command((parameters) => void this.onExecuteCommitAgenticNumberCommand(...parameters));
+  > = command((parameters) => void this.onExecuteCommitAgenticNumberCommand(...parameters));
 
   // #endregion
 
