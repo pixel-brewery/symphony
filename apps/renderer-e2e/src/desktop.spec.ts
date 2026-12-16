@@ -741,9 +741,9 @@ test('runs the Example Workspace-aligned shell and secure Analyzer slice through
     await expect(settings.getByTestId('teams-feedback-credential-ref')).toBeVisible();
     await expect(settings.getByTestId('teams-feedback-team-id')).toBeVisible();
     await expect(settings.getByTestId('teams-feedback-channel-id')).toBeVisible();
-    await expect(settings.getByTestId('test-teams-feedback-connection')).toHaveAttribute(
-      'aria-disabled',
-      'true',
+    await expect(settings.getByTestId('test-teams-feedback-connection')).toHaveJSProperty(
+      'disabled',
+      true,
     );
     await settings.getByTestId('cancel-settings-editor').click();
 

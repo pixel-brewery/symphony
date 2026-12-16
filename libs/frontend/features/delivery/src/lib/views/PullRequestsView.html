@@ -291,7 +291,7 @@
               #pullRequestRow
               part="pull-request-row"
               tabindex="0"
-              [key]="pullRequest.id"
+              [rowKey]="pullRequest.id"
               [attr.test-id]="'pull-request-' + pullRequest.id"
               [attr.aria-label]="pullRequest.title + ', #' + pullRequest.number"
               [isSelected]="presenter.selectedRow()?.pullRequest?.id === pullRequest.id"

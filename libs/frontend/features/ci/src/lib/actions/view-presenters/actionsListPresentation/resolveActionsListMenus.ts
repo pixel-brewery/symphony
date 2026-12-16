@@ -39,6 +39,7 @@ export function resolveActionsListMenus(
       options: [
         {
           id: ALL_STATUSES_OPTION_ID,
+          testId: 'actions-status-all',
           get label() {
             return translateLabel('loc.symphony.labels.all.statuses.8ee5732');
           },

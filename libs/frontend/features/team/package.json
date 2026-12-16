@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@angular/core": "22.3.3",
-    "@pixel-brewery/mosaik-elements-angular": "0.1.222",
+    "@pixel-brewery/mosaik-elements-angular": "0.1.260",
     "@symphony/configuration-composition": "workspace:*",
     "@symphony/domain-skills": "workspace:*",
     "@symphony/domain-team": "workspace:*",

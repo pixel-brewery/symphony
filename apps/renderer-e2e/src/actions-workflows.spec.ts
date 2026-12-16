@@ -158,7 +158,7 @@ test('navigates repository workflows and exposes remote and managed-local dispat
       fullPage: true,
     });
     await page.getByTestId('actions-status-filter').click();
-    const allStatusesOption = page.getByLabel('All statuses');
+    const allStatusesOption = page.getByTestId('actions-status-all');
     await expect(allStatusesOption).toBeVisible();
     await allStatusesOption.click();
     await expect(filterMenu).toHaveJSProperty('isDropDownOpen', false);

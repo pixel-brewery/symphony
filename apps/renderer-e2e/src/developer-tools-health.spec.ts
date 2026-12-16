@@ -69,10 +69,8 @@ test('shows developer-tool health without treating the OpenCode app as a CLI', a
       await page.getByTestId(`open-workspace-settings-${workspaceId}`).click();
       await page.getByTestId('workspace-settings-section-services').click();
       await page.getByTestId(`add-ai-runtime-account-opencode-${workspaceId}`).click();
-      await expect(page.getByTestId('ai-provider-opencode')).toHaveAttribute(
-        'aria-disabled',
-        'true',
-      );
+      // Mosaik 0.1.260 reflects the disabled state as the host's `disabled` attribute.
+      await expect(page.getByTestId('ai-provider-opencode')).toHaveAttribute('disabled', '');
       await expect(page.getByTestId('missing-ai-runtime-opencode')).toBeVisible();
       await expect(page.getByTestId('install-ai-runtime-opencode')).toBeVisible();
     }

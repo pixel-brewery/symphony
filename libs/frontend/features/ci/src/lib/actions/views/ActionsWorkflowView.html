@@ -127,7 +127,8 @@
         test-id="actions-workflow-table"
         [attr.aria-label]="tr('loc.symphony.workflow.runs.c454be')"
         [virtualized]="true"
-        [ngpContextMenuTriggerFor]="runMenu()"
+        [mosaikContextMenuFor]="runMenu()"
+        mosaikContextMenuItemsOnly
       >
         <mosaik-table-header test-id="actions-workflow-table-header">
           <mosaik-table-header-row>
@@ -167,7 +168,7 @@
             [attr.test-id]="'action-run-' + row.id"
             [attr.aria-selected]="presenter.selectedRun()?.id === row.id"
             [isSelected]="presenter.selectedRun()?.id === row.id"
-            [key]="row.id"
+            [rowKey]="row.id"
             [value]="row"
             (click)="presenter.openRunCommand.execute(row)"
             (keydown.enter)="$event.preventDefault(); presenter.openRunCommand.execute(row)"
