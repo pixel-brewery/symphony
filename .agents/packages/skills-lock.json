@@ -209,7 +209,7 @@
       "source": ".agents/skills/symphony-designer",
       "archive": ".agents/packages/symphony-designer.skill",
       "claude": ".claude/skills/symphony-designer/SKILL.md",
-      "sha256": "9d9b229330eca285c4e6b901c11925a8469ad1aaee9595329060a87c554afbc8"
+      "sha256": "555df5b6c7f4e24680584e95021a001587551499da9ea5540e49736a99f5597d"
     },
     {
       "name": "symphony-docs",
