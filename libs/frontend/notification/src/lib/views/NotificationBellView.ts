@@ -1,13 +1,10 @@
 // #region Imports
 
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
 import { CdkTrapFocus } from '@angular/cdk/a11y';
-import {
-  CdkConnectedOverlay,
-  CdkOverlayOrigin,
-  type ConnectedPosition,
-} from '@angular/cdk/overlay';
+import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
 import { ApplicationDatePipe as DatePipe } from '@symphony/frontend-intl';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   BadgeComponent,
@@ -55,29 +52,9 @@ import { NotificationBellViewPresenter } from '../view-presenters/NotificationBe
     TooltipDirective,
     TypographyDirective,
   ],
-  providers: [NotificationBellViewPresenter],
+  providers: [provideViewPresenter(NotificationBellViewPresenter)],
   templateUrl: './NotificationBellView.html',
   styleUrl: './NotificationBellView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NotificationBellView {
-  // #region Fields
-
-  /**
-   * The popover opens upwards from the bell, its right edge just past the bell's.
-   */
-  protected readonly positions: ConnectedPosition[] = [
-    {
-      originX: 'end',
-      originY: 'top',
-      overlayX: 'end',
-      overlayY: 'bottom',
-      offsetX: 4,
-      offsetY: -8,
-    },
-  ];
-
-  protected readonly presenter = inject(NotificationBellViewPresenter);
-
-  // #endregion
-}
+export class NotificationBellView extends View<NotificationBellViewPresenter> {}

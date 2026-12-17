@@ -1,6 +1,10 @@
 <ng-container *mosaikTranslate="let tr">
-  @let item = workspace();
-  <div class="flex min-w-0 flex-col gap-3" test-id="workspace-local-ci-card">
+  @if (presenter.workspace(); as item) {
+  <div
+    class="flex min-w-0 flex-col gap-3"
+    test-id="workspace-local-ci-card"
+    [symphonyNextFrameRefresh]="presenter.refreshTrigger()"
+  >
     <symphony-settings-group
       test-id="local-ci-activation-settings-group"
       [heading]="tr('loc.symphony.activation.5d939d')"
@@ -144,4 +148,5 @@
       }
     </symphony-settings-group>
   </div>
+  }
 </ng-container>

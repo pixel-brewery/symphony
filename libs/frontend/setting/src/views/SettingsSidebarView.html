@@ -13,7 +13,7 @@
         [placeholder]="tr('loc.symphony.search.settings.255b07')"
         [value]="presenter.searchQuery()"
         [attr.aria-label]="tr('loc.symphony.search.settings.255b07')"
-        (input)="presenter.searchCommand.execute(eventText($event))"
+        (input)="presenter.searchCommand.execute(presenter.eventText($event))"
         (cleared)="presenter.searchCommand.execute('')"
       />
     </div>
@@ -56,7 +56,7 @@
           [size]="'tiny'"
           [text]="workspace.shortCode"
           [src]="(workspace | workspaceAvatarSource | async) ?? undefined"
-          [textAccessor]="shortCodeAccessor"
+          [textAccessor]="presenter.shortCodeAccessor"
           [appearance]="'solid'"
           [variant]="'neutral'"
         />

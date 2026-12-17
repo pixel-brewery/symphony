@@ -2,15 +2,15 @@
   <mosaik-page
     class="flex h-full min-h-0 w-full min-w-0 flex-1 overflow-hidden"
     test-id="breakout-view"
-    [attr.data-screen]="screen()"
-    [attr.data-status]="status()"
+    [attr.data-screen]="presenter.screen()"
+    [attr.data-status]="presenter.status()"
   >
     <mosaik-page-header
       [text]="tr('loc.symphony.breakout.921b14')"
       [inset]="'all'"
       test-id="breakout-header"
     >
-      @if (screen() === 'game') {
+      @if (presenter.screen() === 'game') {
       <div
         slot="subHeader"
         id="breakout-controls"
@@ -26,7 +26,7 @@
         <div class="flex items-center gap-2">
           <mosaik-kbd [value]="['Space']" /><span>{{ tr('loc.symphony.serve.catch.a691cd') }}</span>
         </div>
-        @if (pairedTurn()) {
+        @if (presenter.pairedTurn()) {
         <div class="flex items-center gap-2">
           <mosaik-kbd [value]="['J']" /><mosaik-kbd [value]="['L']" /><mosaik-kbd
             [value]="['K']"
@@ -45,42 +45,41 @@
         [label]="tr('loc.symphony.all.games.cf2bf1')"
         [appearance]="'plain'"
         [variant]="'neutral'"
-        [presenterCommand]="{ click: backArcadeCommand }"
+        [presenterCommand]="{ click: presenter.backArcadeCommand }"
       />
       <div slot="suffix" class="flex flex-wrap items-center gap-2">
         <mosaik-button
           test-id="breakout-sound"
-          [label]="soundMuted() ? tr('loc.symphony.sound.off.3f5d70') : tr('loc.symphony.sound.on.8c477e')"
-          [attr.aria-pressed]="!soundMuted()"
+          [label]="presenter.soundMuted() ? tr('loc.symphony.sound.off.3f5d70') : tr('loc.symphony.sound.on.8c477e')"
+          [attr.aria-pressed]="!presenter.soundMuted()"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{ click: toggleSoundCommand }"
-          (click)="enableAudio()"
+          [presenterCommand]="{ click: presenter.toggleSoundCommand }"
         />
-        @if (screen() === 'game') {
+        @if (presenter.screen() === 'game') {
         <mosaik-button
           test-id="breakout-menu"
           [label]="tr('loc.symphony.menu.99af66')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{ click: menuCommand }"
+          [presenterCommand]="{ click: presenter.menuCommand }"
         />
-        @if (status() !== 'gameOver') {
+        @if (presenter.status() !== 'gameOver') {
         <mosaik-button
           test-id="breakout-pause"
-          [label]="status() === 'paused' ? tr('loc.symphony.resume.d640c7') : tr('loc.symphony.pause.858e4b')"
+          [label]="presenter.status() === 'paused' ? tr('loc.symphony.resume.d640c7') : tr('loc.symphony.pause.858e4b')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{ click: togglePauseCommand }"
-          (click)="focusScreen()"
+          [presenterCommand]="{ click: presenter.togglePauseCommand }"
+          (click)="playfield.focus()"
         />
         <mosaik-button
           test-id="breakout-reset"
           [label]="tr('loc.symphony.restart.6b983a')"
           [appearance]="'outline'"
           [variant]="'primary'"
-          [presenterCommand]="{ click: rematchCommand }"
-          (click)="focusScreen()"
+          [presenterCommand]="{ click: presenter.rematchCommand }"
+          (click)="playfield.focus()"
         />
         } }
       </div>
@@ -91,22 +90,25 @@
       test-id="breakout-playfield"
     >
       <canvas
-        #playfieldCanvas
+        #playfield="symphonyArcadeCanvas"
+        [symphonyArcadeCanvas]="presenter.canvas"
+        [symphonyArcadeCanvasInputsReleased]="presenter.inputsReleased()"
+        [symphonyArcadeCanvasFocusRequest]="presenter.focusRequest()"
         test-id="breakout-screen"
         class="absolute inset-0 block h-full w-full"
-        [attr.tabindex]="screen() === 'game' ? 0 : -1"
+        [attr.tabindex]="presenter.screen() === 'game' ? 0 : -1"
         role="img"
         [attr.aria-label]="tr('loc.symphony.breakout.playfield.left.and.right.move.the.paddle.sp.6bb2cc')"
-        [attr.aria-describedby]="screen() === 'game' ? 'breakout-controls' : null"
+        [attr.aria-describedby]="presenter.screen() === 'game' ? 'breakout-controls' : null"
       ></canvas>
-      @if (!screenAvailable()) {
+      @if (!presenter.screenAvailable()) {
       <div class="absolute inset-x-4 top-4" role="alert">
         <mosaik-text
           [text]="tr('loc.symphony.the.playfield.could.not.be.loaded.return.to.arcade.a.42eb0f')"
           [wrap]="true"
         />
       </div>
-      } @if (screen() === 'game' && status() === 'paused') {
+      } @if (presenter.screen() === 'game' && presenter.status() === 'paused') {
       <div class="absolute inset-0 flex items-center justify-center overflow-y-auto p-4">
         <mosaik-card class="w-full max-w-md" test-id="breakout-paused">
           <mosaik-card-header
@@ -120,33 +122,34 @@
                 [label]="tr('loc.symphony.resume.d640c7')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [presenterCommand]="{ click: togglePauseCommand }"
-                (click)="focusScreen()"
+                [presenterCommand]="{ click: presenter.togglePauseCommand }"
+                (click)="playfield.focus()"
               />
               <mosaik-button
                 test-id="breakout-paused-menu"
                 [label]="tr('loc.symphony.menu.99af66')"
                 [appearance]="'plain'"
                 [variant]="'neutral'"
-                [presenterCommand]="{ click: menuCommand }"
+                [presenterCommand]="{ click: presenter.menuCommand }"
               />
             </div>
           </mosaik-card-actions>
         </mosaik-card>
       </div>
-      } @else if (screen() === 'game' && status() === 'gameOver') {
+      } @else if (presenter.screen() === 'game' && presenter.status() === 'gameOver') {
       <div class="absolute inset-0 flex items-start justify-center overflow-y-auto p-4 sm:p-8">
         <mosaik-card class="my-auto w-full max-w-xl shrink-0" test-id="breakout-result">
           <mosaik-card-header
-            [text]="winner() === 'tie' ? tr('loc.symphony.a.tie.883f66') : teams().length === 1 ? tr('loc.symphony.game.over.8690cf') : tr('loc.symphony.match.complete.f7a6ed')"
+            [text]="presenter.winner() === 'tie' ? tr('loc.symphony.a.tie.883f66') : presenter.teams().length === 1 ? tr('loc.symphony.game.over.8690cf') : tr('loc.symphony.match.complete.f7a6ed')"
           />
           <mosaik-card-content>
             <div class="flex flex-col gap-5">
-              @if (teams().length > 1 && winner() !== 'tie' && winner() !== null) {
+              @if (presenter.teams().length > 1 && presenter.winner() !== 'tie' &&
+              presenter.winner() !== null) {
               <span [mosaikTypography]="'h4'"
-                >{{ tr('loc.symphony.team.wins.5fcf6b', [winner() === 0 ? 1 : 2]) }}</span
+                >{{ tr('loc.symphony.team.wins.5fcf6b', [presenter.winner() === 0 ? 1 : 2]) }}</span
               >
-              } @for (team of teams(); track team.index) {
+              } @for (team of presenter.teams(); track team.index) {
               <div
                 class="flex flex-col gap-2"
                 test-id="breakout-team-result"
@@ -155,13 +158,14 @@
                 [attr.data-walls]="team.wallsCleared"
               >
                 <span [mosaikTypography]="'h5'"
-                  >@if (teams().length > 1) { {{ tr('loc.symphony.team.a991fd', [team.index + 1]) }}
-                  }{{ tr('loc.symphony.points.b71788', [team.score]) }}</span
+                  >@if (presenter.teams().length > 1) { {{ tr('loc.symphony.team.a991fd',
+                  [team.index + 1]) }} }{{ tr('loc.symphony.points.b71788', [team.score]) }}</span
                 >
                 <span [mosaikTypography]="'body2'"
                   >{{ tr('loc.symphony.2.walls.cleared.balls.remaining.dc9ec6', [team.wallsCleared,
-                  team.ballsRemaining]) }} @if (timedMatch()) { {{ tr('loc.symphony.seconds.ddc9ce',
-                  [team.elapsedSeconds | number:'1.1-1']) }} }</span
+                  team.ballsRemaining]) }} @if (presenter.timedMatch()) { {{
+                  tr('loc.symphony.seconds.ddc9ce', [team.elapsedSeconds | number:'1.1-1']) }}
+                  }</span
                 >
               </div>
               }
@@ -174,15 +178,15 @@
                 [label]="tr('loc.symphony.play.again.5ef30d')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [presenterCommand]="{ click: rematchCommand }"
-                (click)="focusScreen()"
+                [presenterCommand]="{ click: presenter.rematchCommand }"
+                (click)="playfield.focus()"
               />
               <mosaik-button
                 test-id="breakout-change-game"
                 [label]="tr('loc.symphony.change.game.7529d5')"
                 [appearance]="'outline'"
                 [variant]="'neutral'"
-                [presenterCommand]="{ click: menuCommand }"
+                [presenterCommand]="{ click: presenter.menuCommand }"
               />
             </div>
           </mosaik-card-actions>
@@ -194,17 +198,18 @@
         role="status"
         aria-live="polite"
         test-id="breakout-status"
-        [attr.data-status]="status()"
-        [attr.data-current-team]="currentTeamIndex()"
-        [attr.data-score]="currentTeam()?.score"
-        [attr.data-balls]="currentTeam()?.ballsRemaining"
-        [attr.data-variation]="matchOptions().variation"
-        [attr.data-players]="matchOptions().players"
+        [attr.data-status]="presenter.status()"
+        [attr.data-current-team]="presenter.currentTeamIndex()"
+        [attr.data-score]="presenter.currentTeam()?.score"
+        [attr.data-balls]="presenter.currentTeam()?.ballsRemaining"
+        [attr.data-variation]="presenter.matchOptions().variation"
+        [attr.data-players]="presenter.matchOptions().players"
       >
-        @if (screen() !== 'game') {
+        @if (presenter.screen() !== 'game') {
         <span>{{ tr('loc.symphony.breakout.menu.89b26f') }}</span>
-        } @else { @switch (status()) { @case ('ready') { @if (teams().length > 1) {
-        <span>Team {{ currentTeamIndex() + 1 }}.</span>
+        } @else { @switch (presenter.status()) { @case ('ready') { @if (presenter.teams().length >
+        1) {
+        <span>Team {{ presenter.currentTeamIndex() + 1 }}.</span>
         }
         <span>Press Space or click to serve.</span>
         } @case ('paused') {

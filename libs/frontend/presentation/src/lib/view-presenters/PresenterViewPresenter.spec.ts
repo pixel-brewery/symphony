@@ -10,7 +10,7 @@ import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 import { THEME } from '@pixel-brewery/mosaik-elements-angular';
 import { ActionDrawer } from '@symphony/frontend-feature-ci/presentation';
 import { ExecutionDrawer } from '@symphony/frontend-feature-execution';
-import { Clock, type INavigationItem, WindowSidebar } from '@symphony/frontend-core';
+import { Clock, type INavigationItem, WindowSidebar, WindowToolbar } from '@symphony/frontend-core';
 import { provideNavigation, withNavigationItems } from '@symphony/frontend-core/navigation';
 import { DESKTOP_CLIENT } from '@symphony/frontend-core/desktop';
 import type {
@@ -42,6 +42,7 @@ vi.mock('@symphony/frontend-core', async () => {
     browserStorage: () => window.localStorage,
     Clock: class Clock {},
     WindowSidebar: class WindowSidebar {},
+    WindowToolbar: class WindowToolbar {},
     Command: class Command<TParameter> {
       // #region Fields
 
@@ -146,6 +147,10 @@ function configure(options: {
       { provide: Router, useValue: router },
       { provide: Location, useValue: location },
       { provide: WindowSidebar, useValue: sidebar },
+      {
+        provide: WindowToolbar,
+        useValue: { title: signal(undefined), subtitle: signal(undefined), actions: signal([]) },
+      },
       { provide: LastScreenMemory, useValue: lastScreen },
       { provide: ActionDrawer, useValue: { open: openActionDrawer } },
       { provide: ExecutionDrawer, useValue: { open: vi.fn() } },

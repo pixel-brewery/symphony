@@ -1,10 +1,11 @@
 // #region Imports
 
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
 import {
   ApplicationDatePipe as DatePipe,
   ApplicationDecimalPipe as DecimalPipe,
 } from '@symphony/frontend-intl';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   ButtonComponent,
@@ -15,7 +16,7 @@ import {
 } from '@pixel-brewery/mosaik-elements-angular';
 import { NotificationBellView } from '@symphony/frontend-notification/views';
 import { RelativeTimePipe } from '@symphony/frontend-ui';
-import { PresenterViewPresenter } from '../view-presenters/PresenterViewPresenter';
+import { WindowStatusBarViewPresenter } from '../view-presenters/WindowStatusBarViewPresenter';
 
 // #endregion
 
@@ -40,14 +41,9 @@ import { PresenterViewPresenter } from '../view-presenters/PresenterViewPresente
     RelativeTimePipe,
     TooltipDirective,
   ],
+  providers: [provideViewPresenter(WindowStatusBarViewPresenter)],
   templateUrl: './WindowStatusBarView.html',
   styleUrl: './WindowStatusBarView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WindowStatusBarView {
-  // #region Fields
-
-  protected readonly presenter = inject(PresenterViewPresenter);
-
-  // #endregion
-}
+export class WindowStatusBarView extends View<WindowStatusBarViewPresenter> {}

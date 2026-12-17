@@ -1,32 +1,20 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { NextFrameRefreshDirective } from '@symphony/frontend-core';
 import { TranslateDirective, ButtonComponent } from '@pixel-brewery/mosaik-elements-angular';
-import { UpdateSettingsCardViewPresenter } from '../view-presenters/UpdateSettingsCardViewPresenter';
+import { UpdateActionsViewPresenter } from '../view-presenters/UpdateActionsViewPresenter';
 
 // #endregion
 
 @Component({
   selector: 'symphony-update-actions',
   host: { class: 'block' },
-  imports: [TranslateDirective, ButtonComponent],
+  imports: [NextFrameRefreshDirective, TranslateDirective, ButtonComponent],
+  providers: [provideViewPresenter(UpdateActionsViewPresenter)],
   templateUrl: './UpdateActionsView.html',
   styleUrl: './UpdateActionsView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class UpdateActionsView {
-  // #region Fields
-
-  protected readonly presenter = inject(UpdateSettingsCardViewPresenter);
-  private readonly _changeDetector = inject(ChangeDetectorRef);
-
-  // #endregion
-
-  // #region Ctor
-
-  public constructor() {
-    window.requestAnimationFrame(() => this._changeDetector.detectChanges());
-  }
-
-  // #endregion
-}
+export class UpdateActionsView extends View<UpdateActionsViewPresenter> {}

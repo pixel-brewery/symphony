@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, DestroyRef, effect, inject, Injectable, signal } from '@angular/core';
-import { command, type Command } from '@pixel-brewery/presenter-angular';
+import { command, type Command, ViewPresenter } from '@pixel-brewery/presenter-angular';
 import { projectAgentActivity, type IExecutionRecord } from '@symphony/domain-execution';
 import {
   browserStorage,
@@ -34,6 +34,10 @@ type RunView = 'agents' | 'actions';
 type WindowRoute = 'current' | 'settings' | 'actions' | 'inbox' | 'notifications' | 'new-work-item';
 
 const RUN_VIEW_STORAGE_KEY = 'presentation.menuBarRunView';
+
+/** The main process accepts menu-bar panel heights between these bounds. */
+const MINIMUM_PANEL_HEIGHT = 180;
+const MAXIMUM_PANEL_HEIGHT = 760;
 const MAXIMUM_ACTION_ROWS = 4;
 const AGENT_STATE_ORDER: readonly IMenuBarAgentRow['state'][] = [
   'needs-input',
@@ -53,7 +57,7 @@ const AGENT_STATE_ORDER: readonly IMenuBarAgentRow['state'][] = [
  * @public
  */
 @Injectable()
-export class MenuBarViewPresenter {
+export class MenuBarViewPresenter extends ViewPresenter {
   // #region Fields
 
   private readonly _client = inject(ORCHESTRATION_CLIENT);
@@ -136,7 +140,7 @@ export class MenuBarViewPresenter {
    * @public
    * @readonly
    */
-  public readonly loading = signal(true);
+  public readonly panelLoading = signal(true);
 
   /**
    * The last failure of a panel command or load.
@@ -430,11 +434,52 @@ export class MenuBarViewPresenter {
     () => void this.onExecuteQuitSymphonyCommand(),
   );
 
+  private _requestedPanelHeight?: number;
+
+  /**
+   * Sizes the menu-bar window to the panel's reported content height, bounded by the heights the
+   * main process accepts, and only when the bounded height changed.
+   *
+   * @public
+   * @readonly
+   */
+  public readonly resizePanelCommand: Command<number> = command<number>((contentHeight) => {
+    const height = Math.min(MAXIMUM_PANEL_HEIGHT, Math.max(MINIMUM_PANEL_HEIGHT, contentHeight));
+    if (height === this._requestedPanelHeight) return;
+    this._requestedPanelHeight = height;
+    void this._desktop.request('menu-bar.resize', { height }).catch(() => undefined);
+  });
+
+  /**
+   * The panel's application shortcuts: ⌘O opens Symphony, ⌘N a new work item, ⌘, the settings and
+   * ⌘Q quits.
+   *
+   * @public
+   * @readonly
+   */
+  public readonly shortcutCommand: Command<KeyboardEvent> = command<KeyboardEvent>((event) => {
+    if (!event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const shortcut =
+      event.key === 'o' || event.key === 'O'
+        ? this._openSymphonyCommand
+        : event.key === 'n' || event.key === 'N'
+          ? this._newWorkItemCommand
+          : event.key === ','
+            ? this._openSettingsCommand
+            : event.key === 'q' || event.key === 'Q'
+              ? this._quitSymphonyCommand
+              : undefined;
+    if (!shortcut) return;
+    event.preventDefault();
+    shortcut.execute();
+  });
+
   // #endregion
 
   // #region Ctor
 
   public constructor() {
+    super();
     document.title = 'Symphony Menu Bar';
     const clock = window.setInterval(() => this.now.set(Date.now()), 1_000);
     const unsubscribe =
@@ -612,7 +657,8 @@ export class MenuBarViewPresenter {
    *
    * @public
    */
-  public initialize(): Promise<void> {
+  public override initialize(): Promise<void> {
+    super.initialize();
     return this.refresh();
   }
 
@@ -686,7 +732,7 @@ export class MenuBarViewPresenter {
             ),
       );
     } finally {
-      this.loading.set(false);
+      this.panelLoading.set(false);
     }
   }
 

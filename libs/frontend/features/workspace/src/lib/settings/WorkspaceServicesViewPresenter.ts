@@ -1,5 +1,6 @@
 // #region Imports
 
+import { ViewPresenter } from '@pixel-brewery/presenter-angular';
 import { computed, inject, Injectable } from '@angular/core';
 import { ViewSlotRegistry } from '@pixel-brewery/mosaik-elements-angular';
 import { SETTINGS_WORKSPACE_CONTEXT, SettingsViewSlot } from '@symphony/frontend-setting';
@@ -9,7 +10,7 @@ import { WORKSPACE_SETTINGS_CONTEXT } from '../ports/WorkspaceSettingsContextTok
 
 /** Preserves one workspace Services card while native slots own each feature's content. @public */
 @Injectable()
-export class WorkspaceServicesViewPresenter {
+export class WorkspaceServicesViewPresenter extends ViewPresenter {
   // #region Fields
 
   private readonly _context = inject(WORKSPACE_SETTINGS_CONTEXT);
@@ -40,6 +41,9 @@ export class WorkspaceServicesViewPresenter {
   public readonly hasAvailable = this._registry.hasViews(
     SettingsViewSlot.WorkspaceServicesAvailableConnections,
   );
+
+  /** The Mosaik slot identifiers the card's groups render into. @public @readonly */
+  public readonly slots = SettingsViewSlot;
 
   // #endregion
 }

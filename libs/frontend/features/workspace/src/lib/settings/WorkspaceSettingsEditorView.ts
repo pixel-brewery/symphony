@@ -2,13 +2,7 @@
 
 import { AsyncPipe } from '@angular/common';
 import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  effect,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -25,9 +19,10 @@ import {
   ToggleSwitchComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { mosaikEventText, SettingsRowComponent } from '@symphony/frontend-setting';
+import { SettingsRowComponent } from '@symphony/frontend-setting';
 import { WorkspaceAvatarSourcePipe } from '@symphony/frontend-ui';
 import { WorkspaceSettingsEditorViewPresenter } from './WorkspaceSettingsEditorViewPresenter';
+import { NextFrameRefreshDirective } from '@symphony/frontend-core';
 
 // #endregion
 
@@ -40,6 +35,7 @@ import { WorkspaceSettingsEditorViewPresenter } from './WorkspaceSettingsEditorV
   selector: 'symphony-workspace-settings-editor-view',
   host: { class: 'block' },
   imports: [
+    NextFrameRefreshDirective,
     TranslateDirective,
     AsyncPipe,
     AvatarComponent,
@@ -63,31 +59,4 @@ import { WorkspaceSettingsEditorViewPresenter } from './WorkspaceSettingsEditorV
   styleUrl: './WorkspaceSettingsEditorView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WorkspaceSettingsEditorView extends View<WorkspaceSettingsEditorViewPresenter> {
-  // #region Fields
-
-  private readonly _changeDetector = inject(ChangeDetectorRef);
-  /** Native input parsing belongs to the owning View. @protected @readonly */
-  protected readonly eventText = (event: unknown): string => mosaikEventText(event) ?? '';
-  /** Shows the configured short code while the preview is loading. @protected @readonly */
-  protected readonly shortCodeAccessor = (value: string): string => value.slice(0, 2).toUpperCase();
-
-  // #endregion
-
-  // #region Ctor
-
-  /**
-   * Preserves the sheet's native render scheduling after hydration.
-   *
-   * @public
-   */
-  public constructor() {
-    super();
-    effect(() => {
-      if (!this.presenter.isHydrating())
-        window.requestAnimationFrame(() => this._changeDetector.detectChanges());
-    });
-  }
-
-  // #endregion
-}
+export class WorkspaceSettingsEditorView extends View<WorkspaceSettingsEditorViewPresenter> {}

@@ -1,12 +1,7 @@
 // #region Imports
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  effect,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
+import { NextFrameRefreshDirective } from '@symphony/frontend-core';
 import {
   TranslateDirective,
   ButtonComponent,
@@ -28,6 +23,7 @@ import { SkillImportEditorViewPresenter } from './SkillImportEditorViewPresenter
   selector: 'symphony-skill-import-editor',
   host: { class: 'block' },
   imports: [
+    NextFrameRefreshDirective,
     TranslateDirective,
     ButtonComponent,
     DialogContentDirective,
@@ -46,18 +42,4 @@ import { SkillImportEditorViewPresenter } from './SkillImportEditorViewPresenter
   styleUrl: './SkillImportEditorView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SkillImportEditorView extends View<SkillImportEditorViewPresenter> {
-  // #region Fields
-  private readonly _changeDetector = inject(ChangeDetectorRef);
-  // #endregion
-  // #region Ctor
-  /** Preserves the existing sheet render scheduling after hydration. @public */
-  public constructor() {
-    super();
-    effect(() => {
-      if (this.presenter.isHydrating()) return;
-      window.requestAnimationFrame(() => this._changeDetector.detectChanges());
-    });
-  }
-  // #endregion
-}
+export class SkillImportEditorView extends View<SkillImportEditorViewPresenter> {}

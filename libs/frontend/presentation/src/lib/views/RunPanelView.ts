@@ -1,6 +1,7 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -13,11 +14,10 @@ import {
   TooltipDirective,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { Router } from '@angular/router';
 import { AgentActivityLabelPipe } from '../pipes/AgentActivityLabelPipe';
 import { AgentActivityVariantPipe } from '../pipes/AgentActivityVariantPipe';
 import { RailRunStatePresentationPipe } from '../pipes/RailRunStatePresentationPipe';
-import { PresenterViewPresenter } from '../view-presenters/PresenterViewPresenter';
+import { RunPanelViewPresenter } from '../view-presenters/RunPanelViewPresenter';
 
 // #endregion
 
@@ -45,28 +45,9 @@ import { PresenterViewPresenter } from '../view-presenters/PresenterViewPresente
     TooltipDirective,
     TypographyDirective,
   ],
+  providers: [provideViewPresenter(RunPanelViewPresenter)],
   templateUrl: './RunPanelView.html',
   styleUrl: './RunPanelView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RunPanelView {
-  // #region Fields
-
-  protected readonly presenter = inject(PresenterViewPresenter);
-
-  private readonly _router = inject(Router);
-
-  // #endregion
-
-  // #region Methods
-
-  /** Opens Settings at the active workspace's AI team, where agents are added. */
-  protected openAiTeam(): void {
-    const workspaceId = this.presenter.activeWorkspace()?.id;
-    void this._router.navigate(['/main/settings'], {
-      queryParams: { ...(workspaceId ? { workspace: workspaceId } : {}), section: 'team' },
-    });
-  }
-
-  // #endregion
-}
+export class RunPanelView extends View<RunPanelViewPresenter> {}

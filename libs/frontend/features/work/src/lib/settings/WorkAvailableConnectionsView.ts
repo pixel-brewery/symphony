@@ -1,6 +1,7 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -14,14 +15,9 @@ import { WorkConnectionsSettingsViewPresenter } from './WorkConnectionsSettingsV
   selector: 'symphony-work-available-connections-view',
   host: { class: 'block min-w-0' },
   imports: [TranslateDirective, AvatarComponent, ButtonComponent, SettingsRowComponent],
-  providers: [WorkConnectionsSettingsViewPresenter],
+  providers: [provideViewPresenter(WorkConnectionsSettingsViewPresenter)],
   templateUrl: './WorkAvailableConnectionsView.html',
   styleUrl: './WorkAvailableConnectionsView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WorkAvailableConnectionsView {
-  // #region Fields
-  /** Actual feature-owned projections and commands. @protected @readonly */
-  protected readonly presenter = inject(WorkConnectionsSettingsViewPresenter);
-  // #endregion
-}
+export class WorkAvailableConnectionsView extends View<WorkConnectionsSettingsViewPresenter> {}

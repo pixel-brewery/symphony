@@ -1,10 +1,11 @@
 # Pitfall II: Lost Caverns
 
 A self-contained reconstruction of David Crane's 1984 Atari 2600 NTSC expedition.
-The Arcade catalog opens the lazy `/main/arcade/pitfall-ii` route. The View owns
-menus, commands and browser lifecycle directly, as requested; there is no game
-ViewPresenter. The deterministic model, pixel renderer and synthesized audio stay
-in separate game-owned modules. Existing `ArcadeCanvasController`, public Mosaik
+The Arcade catalog opens the lazy `/main/arcade/pitfall-ii` route. `PitfallIIViewPresenter`
+owns menus, commands, sound and the leaderboard record; `PitfallIIView` is an empty
+View whose playfield canvas is driven by the shared `ArcadeCanvasDirective`. The
+deterministic model, pixel renderer and synthesized audio stay in separate
+game-owned modules. Existing `ArcadeCanvasController`, public Mosaik
 palette, Arcade test mode and consolidated leaderboard remain the shared owners.
 
 ## Scope and original reference

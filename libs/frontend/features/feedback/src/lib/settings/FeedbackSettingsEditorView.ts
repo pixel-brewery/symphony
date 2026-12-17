@@ -1,12 +1,6 @@
 // #region Imports
 
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  effect,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
@@ -27,6 +21,7 @@ import {
 import { SettingsConditionalComponent, SettingsRowComponent } from '@symphony/frontend-setting';
 import { FeedbackSettingsEditorViewPresenter } from './FeedbackSettingsEditorViewPresenter';
 import { TeamsFeedbackValidationIssuesLabelPipe } from './TeamsFeedbackValidationIssuesLabelPipe';
+import { NextFrameRefreshDirective } from '@symphony/frontend-core';
 
 // #endregion
 
@@ -35,6 +30,7 @@ import { TeamsFeedbackValidationIssuesLabelPipe } from './TeamsFeedbackValidatio
   selector: 'symphony-feedback-settings-editor-view',
   host: { class: 'block' },
   imports: [
+    NextFrameRefreshDirective,
     TranslateDirective,
     ButtonComponent,
     DialogContentDirective,
@@ -58,23 +54,4 @@ import { TeamsFeedbackValidationIssuesLabelPipe } from './TeamsFeedbackValidatio
   styleUrl: './FeedbackSettingsEditorView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FeedbackSettingsEditorView extends View<FeedbackSettingsEditorViewPresenter> {
-  // #region Fields
-
-  private readonly _changeDetector = inject(ChangeDetectorRef);
-
-  // #endregion
-
-  // #region Ctor
-
-  /** Preserves the sheet's render scheduling after hydration. @public */
-  public constructor() {
-    super();
-    effect(() => {
-      if (this.presenter.isHydrating()) return;
-      window.requestAnimationFrame(() => this._changeDetector.detectChanges());
-    });
-  }
-
-  // #endregion
-}
+export class FeedbackSettingsEditorView extends View<FeedbackSettingsEditorViewPresenter> {}

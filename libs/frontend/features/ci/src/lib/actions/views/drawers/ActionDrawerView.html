@@ -142,7 +142,7 @@
           [graph]="graph"
           [jobs]="details.jobs"
           [pending]="presenter.isRunning() || presenter.currentCiRun()?.status === 'queued'"
-          (selected)="revealJob(logSurface, $event)"
+          (selected)="logSurface.reveal($event)"
         />
       </mosaik-card>
       } } @else if (loading && presenter.githubContext()) {
@@ -174,7 +174,8 @@
         </header>
 
         <div
-          #logSurface
+          #logSurface="symphonyActionLogReveal"
+          symphonyActionLogReveal
           test-id="action-detail-log-scroll"
           class="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain"
           role="region"

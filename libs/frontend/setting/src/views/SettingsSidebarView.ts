@@ -1,7 +1,8 @@
 // #region Imports
 
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -12,9 +13,8 @@ import {
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
 import { WorkspaceAvatarSourcePipe } from '@symphony/frontend-ui';
-import { mosaikEventText } from '../forms/mosaikEventText';
 import { SettingsSectionIconPipe } from '../pipes/SettingsSectionIconPipe';
-import { SettingsViewPresenter } from '../view-presenters/SettingsViewPresenter';
+import { SettingsSidebarViewPresenter } from '../view-presenters/SettingsSidebarViewPresenter';
 
 // #endregion
 
@@ -39,26 +39,9 @@ import { SettingsViewPresenter } from '../view-presenters/SettingsViewPresenter'
     TypographyDirective,
     WorkspaceAvatarSourcePipe,
   ],
+  providers: [provideViewPresenter(SettingsSidebarViewPresenter)],
   templateUrl: './SettingsSidebarView.html',
   styleUrl: './SettingsSidebarView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SettingsSidebarView {
-  // #region Fields
-
-  /**
-   * The Settings window's selection.
-   *
-   * @protected
-   * @readonly
-   */
-  protected readonly presenter = inject(SettingsViewPresenter);
-
-  /** Shows the workspace short code itself instead of initials derived from it. */
-  protected readonly shortCodeAccessor = (value: string): string => value.slice(0, 2).toUpperCase();
-
-  /** Reads the searchbox text from its native or Mosaik event. */
-  protected readonly eventText = (event: unknown): string => mosaikEventText(event) ?? '';
-
-  // #endregion
-}
+export class SettingsSidebarView extends View<SettingsSidebarViewPresenter> {}

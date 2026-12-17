@@ -3,7 +3,7 @@
   presenter.updates.state(); @let attention = presenter.notifications.items(); @let decisions =
   presenter.inbox?.decisionCount() ?? 0;
   <main
-    #panel
+    (symphonyContentHeight)="presenter.resizePanelCommand.execute($event)"
     part="menu-bar-panel"
     class="flex max-h-dvh w-full flex-col overflow-y-auto overscroll-contain p-0.5"
     test-id="menu-bar-panel"

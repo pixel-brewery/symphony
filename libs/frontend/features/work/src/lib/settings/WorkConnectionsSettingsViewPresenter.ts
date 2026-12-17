@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
-import { command, type Command } from '@pixel-brewery/presenter-angular';
+import { command, type Command, ViewPresenter } from '@pixel-brewery/presenter-angular';
 import { VIEW_SLOT_CONTEXT, type IViewSlotContext } from '@pixel-brewery/mosaik-elements-angular';
 import { ConfigurationStore } from '@symphony/frontend-core/configuration';
 import {
@@ -19,7 +19,7 @@ import { translateLabel } from '@symphony/frontend-intl/labels';
 type ProviderConnection = ApplicationSettingsDto['connections'][number];
 /** Owns Work source rows and delegates their actual editors through the native Settings registry. @public */
 @Injectable()
-export class WorkConnectionsSettingsViewPresenter {
+export class WorkConnectionsSettingsViewPresenter extends ViewPresenter {
   // #region Fields
   private readonly _configuration = inject(ConfigurationStore);
   private readonly _settingsEditors = inject(SettingsEditorService);

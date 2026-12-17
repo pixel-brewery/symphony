@@ -198,6 +198,15 @@ export class DeliverySettingsEditorViewPresenter extends Hydratable(ViewPresente
   private readonly _hasExistingRepository = this.createDraftProjection(() =>
     this.resolveHasExistingRepository(),
   );
+
+  /**
+   * Changes once hydration finishes, so the view checks itself again on the next frame.
+   *
+   * @public
+   * @readonly
+   */
+  public readonly refreshTrigger = computed(() => (this.isHydrating() ? false : {}));
+
   // #endregion
   // #region Properties
   /**

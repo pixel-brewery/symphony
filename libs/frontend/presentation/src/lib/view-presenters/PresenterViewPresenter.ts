@@ -1,7 +1,7 @@
 // #region Imports
 
 import { Location } from '@angular/common';
-import { command, type Command } from '@pixel-brewery/presenter-angular';
+import { command, type Command, ViewPresenter } from '@pixel-brewery/presenter-angular';
 import { computed, DestroyRef, effect, inject, Injectable, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
@@ -12,6 +12,7 @@ import {
   Clock,
   NavigationRegistry,
   WindowSidebar,
+  WindowToolbar,
   type INavigationItem,
 } from '@symphony/frontend-core';
 import type { ApplicationSettingsDto } from '@symphony/ipc-contracts-composition';
@@ -58,7 +59,7 @@ interface IAgentRow {
  * @public
  */
 @Injectable()
-export class PresenterViewPresenter {
+export class PresenterViewPresenter extends ViewPresenter {
   // #region Fields
 
   private readonly _router = inject(Router);
@@ -434,11 +435,71 @@ export class PresenterViewPresenter {
     computed(() => this.updates.state()?.kind === 'available' && !this.updates.busy()),
   );
 
+  private readonly _toolbar = inject(WindowToolbar);
+
+  /** Whether the window runs on macOS, which uses ⌘ shortcuts and traffic lights. @public @readonly */
+  public readonly isMacOS = /Mac/u.test(globalThis.navigator?.platform ?? '');
+
+  /** The routed screen's toolbar title, if it sets one. @public @readonly */
+  public readonly toolbarTitle = this._toolbar.title;
+
+  /** The routed screen's toolbar subtitle, if it sets one. @public @readonly */
+  public readonly toolbarSubtitle = this._toolbar.subtitle;
+
+  /** The routed screen's toolbar actions template, if it sets one. @public @readonly */
+  public readonly toolbarActions = this._toolbar.actions;
+
+  /** Whether the presentation context is still loading the window's data. @public @readonly */
+  public readonly contextLoading = this._store.loading;
+
+  /** Whether the command palette is open. @public @readonly */
+  public readonly paletteOpen = this._palette.isOpen;
+
+  /**
+   * Opens the command palette from the toolbar search field instead of typing into the field.
+   *
+   * @public
+   * @readonly
+   */
+  public readonly openPaletteFromFieldCommand: Command<Event> = command<Event>((event) => {
+    event.preventDefault();
+    (event.currentTarget as HTMLElement | null)?.blur();
+    this._palette.open();
+  });
+
+  /**
+   * Hands a printable key typed into the toolbar field to the palette as its first character.
+   *
+   * @public
+   * @readonly
+   */
+  public readonly openPaletteWithTextCommand: Command<KeyboardEvent> = command<KeyboardEvent>(
+    (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const text = event.key.length === 1 ? event.key : '';
+      if (!text && event.key !== 'Enter' && event.key !== 'ArrowDown') return;
+      event.preventDefault();
+      this._palette.open(text);
+    },
+  );
+
+  /**
+   * Window shortcuts: ⌘K (Ctrl+K off macOS) toggles the command palette, ⌘N (Ctrl+N) opens the
+   * new-work-item sheet, and Escape closes the open palette.
+   *
+   * @public
+   * @readonly
+   */
+  public readonly shortcutCommand: Command<KeyboardEvent> = command<KeyboardEvent>((event) =>
+    this.handleShortcut(event),
+  );
+
   // #endregion
 
   // #region Ctor
 
   public constructor() {
+    super();
     // The start navigation completes while the shell still hydrates, before this window chrome
     // exists, so the history starts at the entry that is already shown.
     const shown = this._router.navigated ? this._router.lastSuccessfulNavigation()?.id : undefined;
@@ -562,6 +623,27 @@ export class PresenterViewPresenter {
   // #endregion
 
   // #region Methods
+
+  private handleShortcut(event: KeyboardEvent): void {
+    // The palette is modal: Escape closes it wherever the focus is, also in the moment before its
+    // search field has taken the focus. The palette's own handler stops an Escape it closed on.
+    if (event.key === 'Escape' && this._palette.isOpen()) {
+      event.preventDefault();
+      this._palette.close();
+      return;
+    }
+    const modifier = this.isMacOS ? event.metaKey : event.ctrlKey;
+    if (!modifier || event.altKey || event.shiftKey) return;
+    const key = event.key.toLowerCase();
+    if (key === 'k') {
+      event.preventDefault();
+      this._palette.toggle();
+    } else if (key === 'n') {
+      event.preventDefault();
+      this._palette.close();
+      void this._router.navigate(['/main/board'], { queryParams: { create: 'true' } });
+    }
+  }
 
   private async synchronize(): Promise<void> {
     this._syncBusy.set(true);

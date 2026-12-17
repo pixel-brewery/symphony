@@ -1,7 +1,8 @@
 // #region Imports
 
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -46,24 +47,9 @@ import { WorkspaceDirectoryViewPresenter } from './WorkspaceDirectoryViewPresent
     TypographyDirective,
     WorkspaceAvatarSourcePipe,
   ],
-  providers: [WorkspaceDirectoryViewPresenter],
+  providers: [provideViewPresenter(WorkspaceDirectoryViewPresenter)],
   templateUrl: './WorkspaceDirectoryCardView.html',
   styleUrl: './WorkspaceDirectoryCardView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WorkspaceDirectoryCardView {
-  // #region Fields
-
-  /**
-   * Workspace list state and actions.
-   *
-   * @protected
-   * @readonly
-   */
-  protected readonly presenter = inject(WorkspaceDirectoryViewPresenter);
-
-  /** Shows the workspace short code itself instead of initials derived from it. */
-  protected readonly shortCodeAccessor = (value: string): string => value.slice(0, 2).toUpperCase();
-
-  // #endregion
-}
+export class WorkspaceDirectoryCardView extends View<WorkspaceDirectoryViewPresenter> {}

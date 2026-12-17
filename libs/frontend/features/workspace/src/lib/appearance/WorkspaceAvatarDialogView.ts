@@ -24,7 +24,6 @@ import {
   TextComponent,
   ToggleButtonComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { mosaikEventText } from '@symphony/frontend-setting';
 import { WorkspaceAvatarSourcePipe } from '@symphony/frontend-ui';
 import { WorkspaceAvatarDialogViewPresenter } from './WorkspaceAvatarDialogViewPresenter';
 import { WorkspaceAvatarIconsPipe } from './WorkspaceAvatarIconsPipe';
@@ -68,11 +67,4 @@ import { WorkspaceAvatarIconsPipe } from './WorkspaceAvatarIconsPipe';
     WorkspaceAvatarSourcePipe,
   ],
 })
-export class WorkspaceAvatarDialogView extends View<WorkspaceAvatarDialogViewPresenter> {
-  // #region Fields
-
-  /** Native textbox parsing belongs to the owning View. @protected @readonly */
-  protected readonly eventText = (event: unknown): string => mosaikEventText(event) ?? '';
-
-  // #endregion
-}
+export class WorkspaceAvatarDialogView extends View<WorkspaceAvatarDialogViewPresenter> {}

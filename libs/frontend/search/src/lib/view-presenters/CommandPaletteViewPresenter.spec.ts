@@ -135,6 +135,55 @@ describe('CommandPaletteViewPresenter', () => {
     expect(palette.isOpen()).toBe(false);
     expect(router.navigate).not.toHaveBeenCalledWith(['/main/settings'], expect.anything());
   });
+
+  it('moves, opens and closes from the keyboard and keeps other keys in the field', () => {
+    // arrange
+    const { presenter, palette, router } = setup({ initialQuery: 'restore' });
+    const key = (name: string) => new KeyboardEvent('keydown', { key: name, cancelable: true });
+    const down = key('ArrowDown');
+    const typing = key('r');
+    const tab = key('Tab');
+    const escape = key('Escape');
+    const stopPropagation = vi.spyOn(escape, 'stopPropagation');
+
+    // act
+    presenter.keyCommand.execute(down);
+    const moved = presenter.selectedResult()?.id;
+    presenter.keyCommand.execute(typing);
+    presenter.keyCommand.execute(tab);
+    const focusRequest = presenter.focusRequest();
+    presenter.keyCommand.execute(key('Enter'));
+    presenter.keyCommand.execute(escape);
+
+    // assert
+    expect(down.defaultPrevented).toBe(true);
+    expect(moved).toBe('work-item:594');
+    expect(typing.defaultPrevented).toBe(false);
+    expect(tab.defaultPrevented).toBe(true);
+    expect(focusRequest).toBe(1);
+    expect(escape.defaultPrevented).toBe(true);
+    expect(stopPropagation).toHaveBeenCalledOnce();
+    expect(palette.isOpen()).toBe(false);
+    expect(router.navigate).toHaveBeenCalledExactlyOnceWith(['/main/board'], {
+      queryParams: { item: '594' },
+    });
+  });
+
+  it('selects a row only when the pointer really moved over it', () => {
+    // arrange
+    const { presenter } = setup({ initialQuery: 'restore' });
+    const still = { movementX: 0, movementY: 0 } as PointerEvent;
+    const moved = { movementX: 0, movementY: 3 } as PointerEvent;
+
+    // act
+    presenter.pointerSelectCommand.execute([still, 2]);
+    const afterStill = presenter.selectedIndex();
+    presenter.pointerSelectCommand.execute([moved, 2]);
+
+    // assert
+    expect(afterStill).toBe(0);
+    expect(presenter.selectedIndex()).toBe(2);
+  });
 });
 
 function setup(options: { readonly initialQuery?: string; readonly url?: string } = {}) {

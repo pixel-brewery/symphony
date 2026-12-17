@@ -2,13 +2,7 @@
 
 import { NgTemplateOutlet } from '@angular/common';
 import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  effect,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -33,6 +27,7 @@ import { SettingsConditionalComponent, SettingsRowComponent } from '@symphony/fr
 import { SelectionAppearancePipe } from '@symphony/frontend-ui';
 import { AzureDevOpsValidationIssuesLabelPipe } from './AzureDevOpsValidationIssuesLabelPipe';
 import { WorkSourceSettingsEditorViewPresenter } from './WorkSourceSettingsEditorViewPresenter';
+import { NextFrameRefreshDirective } from '@symphony/frontend-core';
 
 // #endregion
 
@@ -41,6 +36,7 @@ import { WorkSourceSettingsEditorViewPresenter } from './WorkSourceSettingsEdito
   selector: 'symphony-work-source-settings-editor-view',
   host: { class: 'block' },
   imports: [
+    NextFrameRefreshDirective,
     TranslateDirective,
     AvatarComponent,
     AzureDevOpsValidationIssuesLabelPipe,
@@ -70,22 +66,4 @@ import { WorkSourceSettingsEditorViewPresenter } from './WorkSourceSettingsEdito
   styleUrl: './WorkSourceSettingsEditorView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WorkSourceSettingsEditorView extends View<WorkSourceSettingsEditorViewPresenter> {
-  // #region Fields
-
-  private readonly _changeDetector = inject(ChangeDetectorRef);
-
-  // #endregion
-
-  // #region Ctor
-
-  public constructor() {
-    super();
-    effect(() => {
-      if (this.presenter.isHydrating()) return;
-      window.requestAnimationFrame(() => this._changeDetector.detectChanges());
-    });
-  }
-
-  // #endregion
-}
+export class WorkSourceSettingsEditorView extends View<WorkSourceSettingsEditorViewPresenter> {}

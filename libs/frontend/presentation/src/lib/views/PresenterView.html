@@ -41,7 +41,7 @@
             part="window-toolbar window-drag-region"
             test-id="window-toolbar"
             class="flex h-[52px] flex-none items-center gap-0.5 pr-[calc(12px+var(--window-controls-overlay-right,0px))] pl-1.5"
-            [style.padding-left.px]="presenter.isSidebarCollapsed() && isMacOS ? 80 : null"
+            [style.padding-left.px]="presenter.isSidebarCollapsed() && presenter.isMacOS ? 80 : null"
           >
             @if (presenter.isSidebarCollapsed()) {
             <mosaik-button
@@ -81,19 +81,19 @@
                 test-id="window-title-text"
                 [mosaikTypography]="'subtitle2'"
                 [truncate]="true"
-                [text]="toolbar.title() || presenter.activeNavigationLabel()"
+                [text]="presenter.toolbarTitle() || presenter.activeNavigationLabel()"
               />
-              @if (toolbar.subtitle()) {
+              @if (presenter.toolbarSubtitle()) {
               <mosaik-text
                 test-id="window-subtitle"
                 [mosaikTypography]="'caption'"
                 [variant]="'neutral'"
                 [truncate]="true"
-                [text]="toolbar.subtitle()"
+                [text]="presenter.toolbarSubtitle()"
               />
               }
             </div>
-            @if (toolbar.actions(); as actions) {
+            @if (presenter.toolbarActions(); as actions) {
             <div
               part="window-no-drag"
               test-id="window-toolbar-actions"
@@ -105,14 +105,14 @@
             <mosaik-searchbox
               test-id="global-search-launcher"
               class="ml-1 w-[220px] flex-none"
-              [placeholder]="isMacOS ? tr('loc.symphony.search.k.a83fa7') : tr('loc.symphony.search.ctrl.k.cd1bb5')"
+              [placeholder]="presenter.isMacOS ? tr('loc.symphony.search.k.a83fa7') : tr('loc.symphony.search.ctrl.k.cd1bb5')"
               [value]="''"
               [mode]="'enter'"
               [attr.aria-label]="tr('loc.symphony.search.work.items.pull.requests.and.commands.f88afa')"
               [attr.aria-haspopup]="'dialog'"
-              (focusin)="openPalette($event)"
-              (pointerdown)="openPalette($event)"
-              (keydown)="openPaletteWithText($event)"
+              (focusin)="presenter.openPaletteFromFieldCommand.execute($event)"
+              (pointerdown)="presenter.openPaletteFromFieldCommand.execute($event)"
+              (keydown)="presenter.openPaletteWithTextCommand.execute($event)"
             />
           </header>
 
@@ -120,7 +120,7 @@
             test-id="presenter-route-scroll"
             part="route-scroll"
             class="relative flex min-h-0 flex-1 flex-col overflow-auto"
-            [attr.aria-busy]="store.loading()"
+            [attr.aria-busy]="presenter.contextLoading()"
           >
             <router-outlet />
           </main>
@@ -129,7 +129,7 @@
 
       <symphony-window-status-bar class="flex flex-none" />
 
-      @if (palette.isOpen()) {
+      @if (presenter.paletteOpen()) {
       <symphony-command-palette />
       }
     </div>

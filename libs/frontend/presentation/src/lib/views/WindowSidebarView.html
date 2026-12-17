@@ -23,7 +23,7 @@
       />
     </div>
 
-    @if (navigationOverride(); as navigation) {
+    @if (presenter.navigationOverride(); as navigation) {
     <!-- A screen with its own navigation, such as Settings, replaces the destinations while it is
        open; the toolbar's back navigation leads out of it again. -->
     <div class="flex min-h-0 flex-1 flex-col" test-id="window-sidebar-override">
@@ -43,7 +43,7 @@
           aria-hidden="true"
           [text]="workspace.shortCode"
           [src]="(workspace | workspaceAvatarSource | async) ?? undefined"
-          [textAccessor]="shortCodeAccessor"
+          [textAccessor]="presenter.shortCodeAccessor"
           [appearance]="'solid'"
           [variant]="'neutral'"
         />
@@ -97,7 +97,7 @@
                 [size]="'small'"
                 [src]="(entry | workspaceAvatarSource | async) ?? undefined"
                 [text]="entry.shortCode"
-                [textAccessor]="shortCodeAccessor"
+                [textAccessor]="presenter.shortCodeAccessor"
               />
             </mosaik-menu-item>
             }

@@ -8,7 +8,6 @@ import {
   SegmentItemComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
 import { AppearanceSettingsViewPresenter } from './AppearanceSettingsViewPresenter';
-import { translateLabel } from '@symphony/frontend-intl/labels';
 
 // #endregion
 
@@ -26,30 +25,4 @@ import { translateLabel } from '@symphony/frontend-intl/labels';
   styleUrl: './ThemeSegmentView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ThemeSegmentView extends View<AppearanceSettingsViewPresenter> {
-  // #region Fields
-
-  /**
-   * The themes in segment order.
-   *
-   * @protected
-   * @readonly
-   */
-  protected readonly themes = [
-    {
-      value: 'light',
-      get label() {
-        return translateLabel('loc.symphony.labels.light.dbcd5e7');
-      },
-    },
-    {
-      value: 'dark',
-      get label() {
-        return translateLabel('loc.symphony.labels.dark.60acc53');
-      },
-    },
-    { value: 'system', label: 'System' },
-  ] as const;
-
-  // #endregion
-}
+export class ThemeSegmentView extends View<AppearanceSettingsViewPresenter> {}

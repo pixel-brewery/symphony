@@ -186,7 +186,7 @@
             [iconSize]="'small'"
             [appearance]="'plain'"
             [attr.aria-label]="tr('loc.symphony.zoom.in.0e47f0')"
-            (click)="zoomBy(1.2)"
+            (click)="orbitCanvas.zoomBy(1.2)"
           />
           <mosaik-button
             test-id="landscape-zoom-reset"
@@ -194,13 +194,13 @@
             [appearance]="'plain'"
             [attr.aria-label]="
             tr('loc.symphony.zoom.reset.to.100.c8152c', [((orbitCanvas.frame()?.zoom ?? 1) * 100 | number: '1.0-0')])"
-            (click)="zoomTo(1)"
+            (click)="orbitCanvas.zoomTo(1)"
           />
           <mosaik-button
             test-id="landscape-fit"
             [label]="tr('loc.symphony.fit.9f872e')"
             [appearance]="'plain'"
-            (click)="fit()"
+            (click)="orbitCanvas.fit()"
           />
         </div>
       </mosaik-card>

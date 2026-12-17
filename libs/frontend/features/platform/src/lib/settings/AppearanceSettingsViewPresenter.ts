@@ -5,6 +5,8 @@ import { Hydratable, ViewPresenter, command } from '@pixel-brewery/presenter-ang
 import { ApplicationLocalization, type ApplicationLanguage } from '@symphony/frontend-intl';
 import { PLATFORM_SETTINGS_CONTEXT } from '../ports/PlatformSettingsContextToken';
 import { AppearanceSettingsStore } from '../state/AppearanceSettingsStore';
+import { translateLabel } from '@symphony/frontend-intl/labels';
+import { SettingsViewSlot } from '@symphony/frontend-setting';
 
 // #endregion
 
@@ -54,6 +56,26 @@ export class AppearanceSettingsViewPresenter extends Hydratable(ViewPresenter) {
    * @readonly
    */
   public readonly updateThemeCommand = this._store.updateThemeCommand;
+
+  /** The outlet slot for appearance settings contributed by features. @public @readonly */
+  public readonly appearanceSlot = SettingsViewSlot.Appearance;
+
+  /** The selectable color themes. @public @readonly */
+  public readonly themes = [
+    {
+      value: 'light',
+      get label() {
+        return translateLabel('loc.symphony.labels.light.dbcd5e7');
+      },
+    },
+    {
+      value: 'dark',
+      get label() {
+        return translateLabel('loc.symphony.labels.dark.60acc53');
+      },
+    },
+    { value: 'system', label: 'System' },
+  ] as const;
 
   // #endregion
 

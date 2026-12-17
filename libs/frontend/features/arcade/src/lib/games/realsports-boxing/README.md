@@ -37,8 +37,9 @@ bars above score boxes, centered timer and round number) was checked against the
 Only the six public Mosaik scheme tones are used; the complete ring expands across the available
 area without a letterbox. Browser pause, keyboard mappings, accessible menus and retained results
 are Symphony adaptations. The input/resize/focus lifecycle and theme palette use the shared Arcade
-browser controller and palette boundary. The standalone `RealsportsBoxingView` directly owns
-menu state, match commands, selections and browser lifecycle alongside its HTML and SCSS.
+browser controller and palette boundary. `RealsportsBoxingViewPresenter` owns menu state, match
+commands, selections and sound; `RealsportsBoxingView` is an empty View whose ring canvas is
+driven by the shared `ArcadeCanvasDirective`.
 Terminal match results also contribute to the consolidated, browser-profile leaderboard on the
 Arcade hub; no leaderboard is displayed within the game route.
 

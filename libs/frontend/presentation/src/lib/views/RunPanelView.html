@@ -94,7 +94,7 @@
           [label]="tr('loc.symphony.open.ai.team.527b85')"
           [appearance]="'plain'"
           [size]="'small'"
-          (click)="openAiTeam()"
+          (click)="presenter.openAiTeamCommand.execute()"
         />
       </div>
       } } @if (presenter.selectedRunView() === 'agents' && presenter.executionAvailable) { @for (run

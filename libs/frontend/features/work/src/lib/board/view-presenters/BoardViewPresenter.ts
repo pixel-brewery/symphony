@@ -1080,6 +1080,38 @@ export class BoardViewPresenter extends Hydratable(ViewPresenter) {
   private readonly _refreshCommand: Command<void> = command(
     () => void this.onExecuteRefreshCommand(),
   );
+
+  /** The board's localized labels and screen-reader announcements. @public @readonly */
+  public readonly boardIntl = computed(() => ({
+    boardLabel: translateLabel('loc.symphony.labels.board.4816cbf'),
+    expandColumnLabel: translateLabel('loc.symphony.labels.expand.column.86f73ad'),
+    collapseColumnLabel: translateLabel('loc.symphony.labels.collapse.column.0aadc07'),
+    selectItemLabel: translateLabel('loc.symphony.labels.select.work.item.7fd6d96'),
+    columnLabel: translateLabel(
+      'loc.symphony.labels.0.1.work.items.249f37e',
+      '{column}',
+      '{count}',
+    ),
+    columnLabelSingle: translateLabel('loc.symphony.labels.0.1.work.item.f8e8baf', '{column}'),
+    itemMovedAnnouncement: translateLabel(
+      'loc.symphony.labels.0.moved.to.1.position.2.of.3.f538a2b',
+      '{item}',
+      '{column}',
+      '{position}',
+      '{count}',
+    ),
+    itemsMovedAnnouncement: translateLabel(
+      'loc.symphony.labels.0.cards.moved.to.1.9acac80',
+      '{count}',
+      '{column}',
+    ),
+    dropBlockedLabel: translateLabel('loc.symphony.labels.this.destination.is.not.allowed.717a149'),
+    moveBlockedAnnouncement: translateLabel(
+      'loc.symphony.labels.0.cannot.be.moved.there.a1b8767',
+      '{item}',
+    ),
+  }));
+
   // #endregion
 
   // #region Ctor

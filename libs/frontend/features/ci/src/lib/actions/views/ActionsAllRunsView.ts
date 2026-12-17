@@ -1,13 +1,17 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
   BadgeComponent,
   ButtonComponent,
-  type ContextMenuComponent,
+  ContextMenuComponent,
+  ContextMenuContentDirective,
   ContextMenuTriggerDirective,
   IconNameDirective,
+  MenuComponent,
+  MenuItemComponent,
   ProgressRingComponent,
   TableBodyCellComponent,
   TableBodyComponent,
@@ -26,7 +30,7 @@ import { ActionRunDurationPipe } from '../../pipes/ActionRunDurationPipe';
 import { ActionRunRevisionPipe } from '../../pipes/ActionRunRevisionPipe';
 import { ActionRunnerLabelPipe } from '../../pipes/ActionRunnerLabelPipe';
 import { ActionRunStartedPipe } from '../../pipes/ActionRunStartedPipe';
-import { ActionsViewPresenter } from '../view-presenters/ActionsViewPresenter';
+import { ActionsAllRunsViewPresenter } from '../view-presenters/ActionsAllRunsViewPresenter';
 
 // #endregion
 
@@ -43,13 +47,17 @@ import { ActionsViewPresenter } from '../view-presenters/ActionsViewPresenter';
     TranslateDirective,
     ActionRunBadgePipe,
     ActionRunDurationPipe,
-    ActionRunnerLabelPipe,
     ActionRunRevisionPipe,
     ActionRunStartedPipe,
+    ActionRunnerLabelPipe,
     BadgeComponent,
     ButtonComponent,
+    ContextMenuComponent,
+    ContextMenuContentDirective,
     ContextMenuTriggerDirective,
     IconNameDirective,
+    MenuComponent,
+    MenuItemComponent,
     ProgressRingComponent,
     RelativeTimePipe,
     TableBodyCellComponent,
@@ -63,28 +71,9 @@ import { ActionsViewPresenter } from '../view-presenters/ActionsViewPresenter';
     TooltipDirective,
     TypographyDirective,
   ],
+  providers: [provideViewPresenter(ActionsAllRunsViewPresenter)],
   templateUrl: './ActionsAllRunsView.html',
   styleUrl: './ActionsAllRunsView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ActionsAllRunsView {
-  // #region Fields
-
-  /**
-   * The screen's presenter, provided by the `Actions` view.
-   *
-   * @protected
-   * @readonly
-   */
-  protected readonly presenter = inject(ActionsViewPresenter);
-
-  /**
-   * The shared context menu for rows in the Actions tables.
-   *
-   * @public
-   * @readonly
-   */
-  public readonly runMenu = input.required<ContextMenuComponent>();
-
-  // #endregion
-}
+export class ActionsAllRunsView extends View<ActionsAllRunsViewPresenter> {}

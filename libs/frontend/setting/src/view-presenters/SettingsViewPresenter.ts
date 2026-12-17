@@ -16,6 +16,7 @@ import type { GlobalSettingsSection } from '../models/GlobalSettingsSection';
 import type { WorkspaceSettingsSection } from '../models/WorkspaceSettingsSection';
 import type { ISettingsSearchResult } from '../search/ISettingsSearchResult';
 import { SettingsSearchIndex } from '../search/SettingsSearchIndex';
+import { SettingsViewSlot } from '../constants/SettingsViewSlot';
 
 // #endregion
 
@@ -219,6 +220,23 @@ export class SettingsViewPresenter extends Hydratable(ViewPresenter) {
       this.writeLocation({ section: result.section.id, ...parameters }, false);
     }
   });
+
+  /**
+   * Changes once hydration finishes, so the view checks itself again on the next frame.
+   *
+   * @public
+   * @readonly
+   */
+  public readonly refreshTrigger = computed(() => (this.isHydrating() ? false : {}));
+
+  /** The outlet slot for settings sections without a workspace. @public @readonly */
+  public readonly globalSlot = SettingsViewSlot.Global;
+
+  /** The outlet slot for actions in the settings header. @public @readonly */
+  public readonly headerActionsSlot = SettingsViewSlot.HeaderActions;
+
+  /** The outlet slot for workspace settings sections. @public @readonly */
+  public readonly workspaceSlot = SettingsViewSlot.Workspace;
 
   // #endregion
 

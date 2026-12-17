@@ -1,12 +1,6 @@
 // #region Imports
 
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  effect,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { VIEW_PRESENTER, View } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
@@ -15,12 +9,12 @@ import {
 import { WindowSidebarDirective, WindowToolbarDirective } from '@symphony/frontend-core';
 import { SettingsHostSession } from '../context/SettingsHostSession';
 import { SettingsSelectionDirective } from '../context/SettingsSelectionDirective';
-import { SettingsViewSlot } from '../constants/SettingsViewSlot';
 import { SettingsWorkspaceContextDirective } from '../context/SettingsWorkspaceContextDirective';
 import { SettingsSearchIndex } from '../search/SettingsSearchIndex';
 import { SettingsViewPresenter } from '../view-presenters/SettingsViewPresenter';
 import { SettingsSearchView } from './SettingsSearchView';
 import { SettingsSidebarView } from './SettingsSidebarView';
+import { NextFrameRefreshDirective } from '@symphony/frontend-core';
 
 // #endregion
 
@@ -35,6 +29,7 @@ import { SettingsSidebarView } from './SettingsSidebarView';
   selector: 'symphony-settings-view',
   host: { class: 'flex min-h-0 flex-1 flex-col' },
   imports: [
+    NextFrameRefreshDirective,
     TranslateDirective,
     SettingsSearchView,
     SettingsSelectionDirective,
@@ -54,46 +49,4 @@ import { SettingsSidebarView } from './SettingsSidebarView';
   styleUrl: './SettingsView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SettingsView extends View<SettingsViewPresenter> {
-  // #region Fields
-
-  private readonly _changeDetector = inject(ChangeDetectorRef);
-
-  /**
-   * Global feature-card extension point.
-   *
-   * @protected
-   * @readonly
-   */
-  protected readonly globalSlot = SettingsViewSlot.Global;
-
-  /** Header actions owned by their contributing features. @protected @readonly */
-  protected readonly headerActionsSlot = SettingsViewSlot.HeaderActions;
-
-  /**
-   * Workspace feature-card extension point.
-   *
-   * @protected
-   * @readonly
-   */
-  protected readonly workspaceSlot = SettingsViewSlot.Workspace;
-
-  // #endregion
-
-  // #region Ctor
-
-  /**
-   * Retains the route's existing render scheduling after hydration.
-   *
-   * @public
-   */
-  public constructor() {
-    super();
-    effect(() => {
-      if (!this.presenter.isHydrating())
-        window.requestAnimationFrame(() => this._changeDetector.detectChanges());
-    });
-  }
-
-  // #endregion
-}
+export class SettingsView extends View<SettingsViewPresenter> {}

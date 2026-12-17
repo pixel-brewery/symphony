@@ -1,6 +1,6 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { VIEW_PRESENTER, View } from '@pixel-brewery/presenter-angular';
 import {
   ApplicationDatePipe as DatePipe,
@@ -72,29 +72,4 @@ import { OrbitViewPresenter } from '../view-presenters/OrbitViewPresenter';
   styleUrl: './OrbitView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class OrbitView extends View<OrbitViewPresenter> {
-  // #region Fields
-
-  private readonly _orbitCanvas = viewChild(OrbitCanvasComponent);
-
-  // #endregion
-
-  // #region Methods
-
-  /** Fits the active scene to its actual viewport. @public */
-  public fit(): void {
-    this._orbitCanvas()?.fit();
-  }
-
-  /** Changes the camera distance without changing domain positions. @public */
-  public zoomBy(factor: number): void {
-    this._orbitCanvas()?.zoomBy(factor);
-  }
-
-  /** Returns to a scale of the fitted view (1 is 100 %) along the current direction. @public */
-  public zoomTo(scale: number): void {
-    this._orbitCanvas()?.zoomTo(scale);
-  }
-
-  // #endregion
-}
+export class OrbitView extends View<OrbitViewPresenter> {}

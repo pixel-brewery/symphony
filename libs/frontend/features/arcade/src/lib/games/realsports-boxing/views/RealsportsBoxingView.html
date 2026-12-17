@@ -2,7 +2,7 @@
   <mosaik-page
     class="flex h-full min-h-0 w-full min-w-0 flex-1 overflow-hidden"
     test-id="realsports-boxing-view"
-    [attr.data-screen]="screen()"
+    [attr.data-screen]="presenter.screen()"
   >
     <mosaik-page-header
       [text]="tr('loc.symphony.realsports.boxing.c13f2d')"
@@ -15,9 +15,9 @@
         [label]="tr('loc.symphony.all.games.cf2bf1')"
         [appearance]="'plain'"
         [variant]="'neutral'"
-        [presenterCommand]="{ click: backArcadeCommand }"
+        [presenterCommand]="{ click: presenter.backArcadeCommand }"
       />
-      @if (screen() === 'game') {
+      @if (presenter.screen() === 'game') {
       <div
         slot="subHeader"
         id="boxing-controls"
@@ -35,7 +35,7 @@
             >{{ tr('loc.symphony.direction.punch.guard.f19fb9') }}</span
           >
         </div>
-        @if (matchOptions().players === 2) {
+        @if (presenter.matchOptions().players === 2) {
         <div class="flex items-center gap-1">
           <span>{{ tr('loc.symphony.player.2.9f9d44') }}</span
           ><mosaik-kbd [value]="['W', 'A', 'S', 'D']" /><mosaik-kbd [value]="['F']" />
@@ -49,29 +49,28 @@
       <div slot="suffix" class="flex flex-wrap items-center gap-2">
         <mosaik-button
           test-id="boxing-sound"
-          [label]="soundMuted() ? tr('loc.symphony.sound.off.3f5d70') : tr('loc.symphony.sound.on.8c477e')"
-          [attr.aria-pressed]="!soundMuted()"
+          [label]="presenter.soundMuted() ? tr('loc.symphony.sound.off.3f5d70') : tr('loc.symphony.sound.on.8c477e')"
+          [attr.aria-pressed]="!presenter.soundMuted()"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{ click: toggleSoundCommand }"
-          (click)="enableAudio()"
+          [presenterCommand]="{ click: presenter.toggleSoundCommand }"
         />
-        @if (screen() === 'game') {
+        @if (presenter.screen() === 'game') {
         <mosaik-button
           test-id="boxing-menu"
           [label]="tr('loc.symphony.menu.99af66')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{ click: menuCommand }"
+          [presenterCommand]="{ click: presenter.menuCommand }"
         />
-        @if (result() === null) {
+        @if (presenter.result() === null) {
         <mosaik-button
           test-id="boxing-pause"
-          [label]="status() === 'paused' ? tr('loc.symphony.resume.d640c7') : tr('loc.symphony.pause.858e4b')"
+          [label]="presenter.status() === 'paused' ? tr('loc.symphony.resume.d640c7') : tr('loc.symphony.pause.858e4b')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [presenterCommand]="{ click: togglePauseCommand }"
-          (click)="focusScreen()"
+          [presenterCommand]="{ click: presenter.togglePauseCommand }"
+          (click)="playfield.focus()"
         />
         } }
       </div>
@@ -82,26 +81,28 @@
       test-id="boxing-playfield"
     >
       <canvas
-        #ringCanvas
+        #playfield="symphonyArcadeCanvas"
+        [symphonyArcadeCanvas]="presenter.canvas"
+        [symphonyArcadeCanvasInputsReleased]="presenter.inputsReleased()"
         test-id="boxing-screen"
         class="absolute inset-0 block h-full w-full"
-        [attr.tabindex]="screen() === 'game' ? 0 : -1"
+        [attr.tabindex]="presenter.screen() === 'game' ? 0 : -1"
         role="img"
         [attr.aria-label]="tr('loc.symphony.realsports.boxing.ring.player.one.uses.arrow.keys.an.34bfa3')"
-        [attr.aria-describedby]="screen() === 'game' ? 'boxing-controls' : null"
-        (click)="focusScreen()"
+        [attr.aria-describedby]="presenter.screen() === 'game' ? 'boxing-controls' : null"
+        (click)="playfield.focus()"
       ></canvas>
-      @if (!screenAvailable()) {
+      @if (!presenter.screenAvailable()) {
       <div class="absolute inset-x-4 top-4" role="alert">
         <mosaik-text
           [text]="tr('loc.symphony.the.ring.could.not.be.loaded.return.to.all.games.and.d7f59f')"
           [wrap]="true"
         />
       </div>
-      } @if (screen() !== 'game') {
+      } @if (presenter.screen() !== 'game') {
       <div class="absolute inset-0 flex items-start justify-center overflow-y-auto p-4 sm:p-8">
         <mosaik-card class="my-auto w-full max-w-2xl shrink-0">
-          @if (screen() === 'intro') {
+          @if (presenter.screen() === 'intro') {
           <mosaik-card-header
             [text]="tr('loc.symphony.realsports.boxing.c13f2d')"
             [subText]="tr('loc.symphony.choose.your.contender.and.step.into.the.ring.b15dbe')"
@@ -114,10 +115,10 @@
                 [mosaikTypography]="'body2'"
               />
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <mosaik-form-field [fieldState]="setup.players()">
+                <mosaik-form-field [fieldState]="presenter.setup.players()">
                   <mosaik-select
                     test-id="boxing-players"
-                    [formField]="setup.players"
+                    [formField]="presenter.setup.players"
                     [label]="tr('loc.symphony.players.84e12a')"
                     [variant]="'primary'"
                   >
@@ -133,11 +134,11 @@
                     />
                   </mosaik-select>
                 </mosaik-form-field>
-                @if (setup.players().value() === 1) {
-                <mosaik-form-field [fieldState]="setup.difficulty()">
+                @if (presenter.setup.players().value() === 1) {
+                <mosaik-form-field [fieldState]="presenter.setup.difficulty()">
                   <mosaik-select
                     test-id="boxing-difficulty"
-                    [formField]="setup.difficulty"
+                    [formField]="presenter.setup.difficulty"
                     [label]="tr('loc.symphony.computer.difficulty.d14aca')"
                     [variant]="'primary'"
                   >
@@ -154,42 +155,43 @@
                   </mosaik-select>
                 </mosaik-form-field>
                 }
-                <mosaik-form-field [fieldState]="setup.firstContender()">
+                <mosaik-form-field [fieldState]="presenter.setup.firstContender()">
                   <mosaik-select
                     test-id="boxing-contender-1"
-                    [formField]="setup.firstContender"
-                    [label]="setup.players().value() === 1 ? tr('loc.symphony.your.boxer.b3f0d3') : tr('loc.symphony.player.1.27a99f')"
+                    [formField]="presenter.setup.firstContender"
+                    [label]="presenter.setup.players().value() === 1 ? tr('loc.symphony.your.boxer.b3f0d3') : tr('loc.symphony.player.1.27a99f')"
                     [variant]="'primary'"
                   >
-                    @for (contender of contenders; track contender.id) {
+                    @for (contender of presenter.contenders; track contender.id) {
                     <mosaik-select-item
                       [attr.test-id]="'boxing-fighter-1-' + contender.id"
                       [value]="contender.id"
                       [label]="contender.name"
-                      [disabled]="setup.secondContender().value() === contender.id"
+                      [disabled]="presenter.setup.secondContender().value() === contender.id"
                     />
                     }
                   </mosaik-select>
                 </mosaik-form-field>
-                <mosaik-form-field [fieldState]="setup.secondContender()">
+                <mosaik-form-field [fieldState]="presenter.setup.secondContender()">
                   <mosaik-select
                     test-id="boxing-contender-2"
-                    [formField]="setup.secondContender"
-                    [label]="setup.players().value() === 1 ? tr('loc.symphony.opponent.c0886e') : tr('loc.symphony.player.2.4b6783')"
+                    [formField]="presenter.setup.secondContender"
+                    [label]="presenter.setup.players().value() === 1 ? tr('loc.symphony.opponent.c0886e') : tr('loc.symphony.player.2.4b6783')"
                     [variant]="'primary'"
                   >
-                    @for (contender of contenders; track contender.id) {
+                    @for (contender of presenter.contenders; track contender.id) {
                     <mosaik-select-item
                       [attr.test-id]="'boxing-fighter-2-' + contender.id"
                       [value]="contender.id"
                       [label]="contender.name"
-                      [disabled]="setup.firstContender().value() === contender.id"
+                      [disabled]="presenter.setup.firstContender().value() === contender.id"
                     />
                     }
                   </mosaik-select>
                 </mosaik-form-field>
               </div>
-              @if (setup.firstContender().value() === setup.secondContender().value()) {
+              @if (presenter.setup.firstContender().value() ===
+              presenter.setup.secondContender().value()) {
               <mosaik-text
                 [text]="tr('loc.symphony.choose.two.different.contenders.to.begin.e08f63')"
                 [wrap]="true"
@@ -199,31 +201,31 @@
           </mosaik-card-content>
           <mosaik-card-actions>
             <div class="flex flex-wrap gap-2">
-              @if (canContinue()) {
+              @if (presenter.canContinue()) {
               <mosaik-button
                 test-id="boxing-resume"
                 [label]="tr('loc.symphony.continue.31fbef')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [presenterCommand]="{ click: resumeCommand }"
-                (click)="focusScreen()"
+                [presenterCommand]="{ click: presenter.resumeCommand }"
+                (click)="playfield.focus()"
               />
               }
               <mosaik-button
                 test-id="boxing-start"
-                [label]="canContinue() ? tr('loc.symphony.new.match.bd1e5e') : tr('loc.symphony.play.436e61')"
+                [label]="presenter.canContinue() ? tr('loc.symphony.new.match.bd1e5e') : tr('loc.symphony.play.436e61')"
                 [iconName]="'play'"
-                [appearance]="canContinue() ? 'outline' : 'solid'"
+                [appearance]="presenter.canContinue() ? 'outline' : 'solid'"
                 [variant]="'primary'"
-                [presenterCommand]="{ click: startCommand }"
-                (click)="focusScreen()"
+                [presenterCommand]="{ click: presenter.startCommand }"
+                (click)="playfield.focus()"
               />
               <mosaik-button
                 test-id="boxing-instructions"
                 [label]="tr('loc.symphony.how.to.play.13a6b2')"
                 [appearance]="'plain'"
                 [variant]="'neutral'"
-                [presenterCommand]="{ click: instructionsCommand }"
+                [presenterCommand]="{ click: presenter.instructionsCommand }"
               />
             </div>
           </mosaik-card-actions>
@@ -263,7 +265,7 @@
                 [mosaikTypography]="'body2'"
               />
               <div class="flex flex-col gap-2" [mosaikTypography]="'body2'">
-                @for (contender of contenders; track contender.id) {
+                @for (contender of presenter.contenders; track contender.id) {
                 <span
                   >{{ contender.name }}: @if (contender.weakPunch === 'body') { {{
                   tr('loc.symphony.body.punch.80e090') }} } @else { {{
@@ -291,12 +293,12 @@
               [label]="tr('loc.symphony.back.76900f')"
               [appearance]="'outline'"
               [variant]="'neutral'"
-              [presenterCommand]="{ click: menuCommand }"
+              [presenterCommand]="{ click: presenter.menuCommand }"
           /></mosaik-card-actions>
           }
         </mosaik-card>
       </div>
-      } @else { @if (result(); as result) {
+      } @else { @if (presenter.result(); as result) {
       <div class="absolute inset-0 flex items-center justify-center overflow-y-auto p-4">
         <mosaik-card
           class="my-auto w-full max-w-lg shrink-0"
@@ -312,16 +314,16 @@
             <div class="flex flex-col gap-3">
               @if (result.winner !== null) {
               <span [mosaikTypography]="'body1'"
-                >{{ tr('loc.symphony.wins.291147', [matchOptions().contenders[result.winner] |
-                boxingContenderName]) }}</span
+                >{{ tr('loc.symphony.wins.291147',
+                [presenter.matchOptions().contenders[result.winner] | boxingContenderName]) }}</span
               >
               }
               <span
-                >{{ tr('loc.symphony.points.6e78be', [matchOptions().contenders[0] |
+                >{{ tr('loc.symphony.points.6e78be', [presenter.matchOptions().contenders[0] |
                 boxingContenderName, result.scores[0]]) }}</span
               >
               <span
-                >{{ tr('loc.symphony.points.6e78be', [matchOptions().contenders[1] |
+                >{{ tr('loc.symphony.points.6e78be', [presenter.matchOptions().contenders[1] |
                 boxingContenderName, result.scores[1]]) }}</span
               >
               @switch (result.reason) { @case ('knockout') {
@@ -338,15 +340,15 @@
                 [label]="tr('loc.symphony.rematch.a97261')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [presenterCommand]="{ click: rematchCommand }"
-                (click)="focusScreen()"
+                [presenterCommand]="{ click: presenter.rematchCommand }"
+                (click)="playfield.focus()"
               />
               <mosaik-button
                 test-id="boxing-result-menu"
                 [label]="tr('loc.symphony.choose.contenders.137054')"
                 [appearance]="'outline'"
                 [variant]="'neutral'"
-                [presenterCommand]="{ click: menuCommand }"
+                [presenterCommand]="{ click: presenter.menuCommand }"
               />
             </div>
           </mosaik-card-actions>
@@ -358,14 +360,14 @@
         test-id="boxing-message"
         [mosaikTypography]="'body2'"
       >
-        @switch (status()) { @case ('ready') {
+        @switch (presenter.status()) { @case ('ready') {
         <span>Get ready for the opening bell.</span> } @case ('paused') {
         <span>Paused. Press P to resume.</span> } @case ('rest') {
         <span>Between rounds. Recover before the next bell.</span> } @case ('knockdown') { @if
-        (matchOptions().players === 2) {
+        (presenter.matchOptions().players === 2) {
         <span
-          >Player {{ (downedPlayer() ?? 0) + 1 }}: press @if (downedPlayer() === 0) { ↑ } @else { W
-          } at the count of nine to get up.</span
+          >Player {{ (presenter.downedPlayer() ?? 0) + 1 }}: press @if (presenter.downedPlayer() ===
+          0) { ↑ } @else { W } at the count of nine to get up.</span
         >
         } } }
       </div>
@@ -375,19 +377,19 @@
         test-id="boxing-status"
         role="status"
         aria-live="polite"
-        [attr.data-status]="status()"
-        [attr.data-round]="round()"
-        [attr.data-time]="secondsRemaining()"
-        [attr.data-count]="count()"
-        [attr.data-players]="matchOptions().players"
-        [attr.data-difficulty]="matchOptions().difficulty"
-        [attr.data-contender-1]="matchOptions().contenders[0]"
-        [attr.data-contender-2]="matchOptions().contenders[1]"
+        [attr.data-status]="presenter.status()"
+        [attr.data-round]="presenter.round()"
+        [attr.data-time]="presenter.secondsRemaining()"
+        [attr.data-count]="presenter.count()"
+        [attr.data-players]="presenter.matchOptions().players"
+        [attr.data-difficulty]="presenter.matchOptions().difficulty"
+        [attr.data-contender-1]="presenter.matchOptions().contenders[0]"
+        [attr.data-contender-2]="presenter.matchOptions().contenders[1]"
       >
-        @if (screen() === 'game') { @switch (status()) { @case ('ready') { The match is starting. }
-        @case ('fighting') { Round {{ round() }}. } @case ('paused') { Match paused. } @case
-        ('rest') { Rest between rounds. } @case ('knockdown') { Knockdown. Count {{ count() }}. }
-        @case ('celebration') { Match finished. } } }
+        @if (presenter.screen() === 'game') { @switch (presenter.status()) { @case ('ready') { The
+        match is starting. } @case ('fighting') { Round {{ presenter.round() }}. } @case ('paused')
+        { Match paused. } @case ('rest') { Rest between rounds. } @case ('knockdown') { Knockdown.
+        Count {{ presenter.count() }}. } @case ('celebration') { Match finished. } } }
       </p>
     </mosaik-page-content>
   </mosaik-page>

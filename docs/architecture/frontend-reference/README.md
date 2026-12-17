@@ -6,6 +6,26 @@ The private reference checkout is supplied locally through `SYMPHONY_REFERENCE_R
 
 The current package integration is documented in [Mosaik integration](integration.md).
 
+## 2026-12-17 Presenter-backed Views without View logic
+
+**Adopt — every View is an empty `View<P>`.** Every renderer and mobile `*View` component that renders application state extends `View<P>` from `@pixel-brewery/presenter-angular`, provides its presenter with `provideViewPresenter(P)` (or `[P, { provide: VIEW_PRESENTER, useExisting: P }]` where child components inject the concrete presenter), and has an empty class body. State is Signals and actions are `command`/`asyncCommand` on the presenter; templates bind `presenter.*` and execute commands through event bindings or `[presenterCommand]`. This covers the eight active Arcade games and the archived California Games, `ShellView`, `PresenterView`, `MenuBarView`, the settings cards and editors, the Actions child views, the run panel, window sidebar and status bar, the update views, the command palette, the Board and Orbit screens and the remaining widgets.
+
+**Adopt — child Views own a child presenter.** A View disposes the presenter it holds, so a child View never reuses its parent screen's presenter. Child Views (`ActionsAllRunsView`, `ActionsWorkflowView`, `RunPanelView`, `WindowSidebarView`, `WindowStatusBarView`, `SettingsSearchView`, `SettingsSidebarView`, `UpdateActionsView`, `UpdateStatusView`, `WorkspaceLocalCiCardView`) provide their own `*ViewPresenter`, which injects the parent presenter and forwards the members the child renders as live getters, following the private upstream application's child-presenter pattern. View-local state that used to sit in a child View (the expanded failed-run diagnosis, the AI-team settings link, the sidebar navigation override) is owned by the child presenter. The run context menu of the Actions screen is declared in each child template; Mosaik menus open in the top layer, so it is not clipped by the child's host.
+
+**Adopt — DOM behavior in directives.** Logic that only touches the DOM moved out of Views into directives:
+
+- `NextFrameRefreshDirective` (`[symphonyNextFrameRefresh]`, `@symphony/frontend-core`) replaces the fourteen hand-written `requestAnimationFrame(() => detectChanges())` workarounds. Without a binding it checks the View once on the next frame; bound to a presenter `refreshTrigger` it checks again on every change, and `false` skips the check (for example while hydrating).
+- `FocusRequestDirective`, `ScrollIntoViewDirective` and `RestoreFocusDirective` (`@symphony/frontend-core`) carry the command palette's search-field focus, selected-option scrolling and focus return. The palette presenter's `keyCommand` maps the keyboard to its commands and requests focus with a counter Signal.
+- `ContentHeightDirective` (`@symphony/frontend-presentation`) reports the menu-bar panel's content height; `MenuBarViewPresenter.resizePanelCommand` clamps it and asks the desktop to resize the panel.
+- `ActionLogRevealDirective` (CI feature) scrolls a job into view inside the action drawer's log.
+- `ArcadeCanvasDirective` (Arcade feature) owns the shared `ArcadeCanvasController` for a game's canvas, from the presenter's `IArcadeCanvasBinding`, releases inputs while the presenter's `inputsReleased` Signal is true, returns focus to the playfield whenever the presenter's `focusRequest` Signal changes and exposes `focus()` to the template.
+
+Keyboard shortcuts of the window chrome and the menu bar are presenter commands bound in the View's `host` metadata. The Orbit zoom buttons call the canvas component through a template reference.
+
+**Differ — plain components that stay plain.** Six `*View` components render only inputs or static composition and have no presenter: `MobileTicketCardView`, `MobileDashboardFocusView` and `MobileWorkItemCreateGroupView` (mobile board inputs and static links), and `CiHomeWidgetView`, `DeliveryHomeWidgetView` and `WorkHomeWidgetView` (static widget-category wrappers).
+
+**Verification.** `yarn verify`, the Electron E2E suite and the suspended Arcade unit and E2E suites were run as recorded in the pull request for this change.
+
 ## 2026-12-16 Shared Presenter packages and overlay services
 
 **Adopt — shared presentation implementation.** Symphony's own presentation base classes (`View`, `ViewPresenter`, `VIEW_PRESENTER`, `Hydratable`, `HydrationOperation`, `LoadingRef`, `AbortRef`, `IViewPresenter`, `IHydratablePresenter`) and command stack (`Command`, `AsyncCommand`, `CommandDirective`, `CommandNameDirective`, `CommandProxy`) are removed from `libs/frontend/core`. Every renderer and mobile View, ViewPresenter and Command now comes from the published `@pixel-brewery/presenter-angular` `0.1.2` (with `@pixel-brewery/presenter-core` `0.1.2`), the implementation the private upstream application and the other Pixel Brewery applications share. The mapping is one-to-one: `{ provide: VIEW_PRESENTER, useClass: P }` becomes `provideViewPresenter(P)`; Views that also provide the concrete presenter for child components keep `[P, { provide: VIEW_PRESENTER, useExisting: P }]` with the package token; `new Command(fn, gate)` becomes `command(fn, gate)` and `new AsyncCommand(fn, gate, owner)` becomes `asyncCommand(fn, gate, owner)`; `IHydratablePresenter` becomes `IHydratable`. A zero-argument handler is declared as `command<void>(...)` because the factory, unlike the former class default, infers `unknown` for the parameter. Template bindings use the package directive selector `[presenterCommand]` with `presenterCommandParameter`, `presenterCommandParameterFromEvent`, `presenterCommandPreventDefault` and `presenterCommandStopPropagation`. The unused named-command pair (`CommandNameDirective`, `CommandProxy`) had no consumer and is not replaced. Presenter lifecycle, counted loading, abort-on-dispose, generation-safe hydration and the fire-and-forget rejection handling of asynchronous commands are unchanged. Three mobile presenters renamed their public `loading` projection to `storeLoading`, because the shared base reserves `loading()` as its protected loading-counter method.
@@ -2099,6 +2119,8 @@ Harry and rotates the four material-color roles every 256 frames. It retains the
 foreground tokens for contrast, using only Mosaik tones in place of Atari hue cycling. The original glyph
 shapes are retained, while the HUD positions and regular two-on/two-off ladder rungs adapt the
 raster-specific original to browser drawing. These visible differences are intentional.
+
+> **Superseded on 2026-12-17:** every game View is now an empty `View<P>`; the game state, Signals, Commands, Web Audio and menu lifecycle live in the game's `*ViewPresenter`, and `ArcadeCanvasDirective` binds the canvas to `ArcadeCanvasController`. The ownership described in the next paragraphs is historical; the simulations, renderers, audio modules and leaderboard store remain independently owned.
 
 **Differ — self-contained game Views.** At the user's explicit request, `PitfallView`,
 `BreakoutView` and `RealsportsBoxingView` each own their simulation instance, immutable snapshot,

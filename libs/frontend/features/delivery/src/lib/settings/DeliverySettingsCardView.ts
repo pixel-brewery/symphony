@@ -1,12 +1,6 @@
 // #region Imports
 
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  effect,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
@@ -24,6 +18,7 @@ import {
   SettingsRowComponent,
 } from '@symphony/frontend-setting';
 import { DeliverySettingsViewPresenter } from './DeliverySettingsViewPresenter';
+import { NextFrameRefreshDirective } from '@symphony/frontend-core';
 
 // #endregion
 
@@ -32,6 +27,7 @@ import { DeliverySettingsViewPresenter } from './DeliverySettingsViewPresenter';
   selector: 'symphony-delivery-settings-card-view',
   host: { class: 'block' },
   imports: [
+    NextFrameRefreshDirective,
     TranslateDirective,
     AvatarComponent,
     BadgeComponent,
@@ -49,20 +45,4 @@ import { DeliverySettingsViewPresenter } from './DeliverySettingsViewPresenter';
   styleUrl: './DeliverySettingsCardView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DeliverySettingsCardView extends View<DeliverySettingsViewPresenter> {
-  // #region Fields
-  private readonly _changeDetector = inject(ChangeDetectorRef);
-  // #endregion
-  // #region Ctor
-  /** Preserves the original native card render scheduling when its projection changes. @public */
-  public constructor() {
-    super();
-    effect(() => {
-      this.presenter.workspace();
-      this.presenter.workspaceRepositories();
-      this.presenter.deliveryTargets();
-      window.requestAnimationFrame(() => this._changeDetector.detectChanges());
-    });
-  }
-  // #endregion
-}
+export class DeliverySettingsCardView extends View<DeliverySettingsViewPresenter> {}

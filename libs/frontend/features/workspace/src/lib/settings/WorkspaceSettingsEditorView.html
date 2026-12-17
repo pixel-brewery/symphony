@@ -1,3 +1,4 @@
+<ng-container [symphonyNextFrameRefresh]="presenter.refreshTrigger()"></ng-container>
 <ng-container *mosaikTranslate="let tr">
   <ng-template mosaikDialogHeader>
     <mosaik-dialog-header
@@ -67,7 +68,7 @@
               class="w-full"
               [value]="presenter.workspace.displayName"
               [attr.aria-label]="tr('loc.symphony.name.dcd1d5')"
-              (input)="presenter.workspace.displayName = eventText($event)"
+              (input)="presenter.workspace.displayName = presenter.eventText($event)"
             />
           </div>
           <div class="flex min-w-0 flex-col gap-[6px]">
@@ -81,7 +82,7 @@
               class="w-full"
               [value]="presenter.workspace.shortCode"
               [attr.aria-label]="tr('loc.symphony.short.code.42979e')"
-              (input)="presenter.setShortCodeCommand.execute(eventText($event))"
+              (input)="presenter.setShortCodeCommand.execute(presenter.eventText($event))"
             />
           </div>
         </div>
@@ -93,7 +94,7 @@
             [size]="'large'"
             [src]="(presenter.workspace | workspaceAvatarSource | async) ?? undefined"
             [text]="presenter.workspace.shortCode"
-            [textAccessor]="shortCodeAccessor"
+            [textAccessor]="presenter.shortCodeAccessor"
           />
           <mosaik-button
             test-id="choose-workspace-icon"

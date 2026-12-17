@@ -1,3 +1,4 @@
+<ng-container [symphonyNextFrameRefresh]="presenter.refreshTrigger()"></ng-container>
 <ng-container *mosaikTranslate="let tr">
   <!-- Settings opens inside the main window. Its navigation replaces the sidebar's destinations
      while it is open, and the toolbar shows the section's name, description and actions; the
@@ -19,7 +20,7 @@
     <div test-id="settings-toolbar-actions" class="flex flex-none items-center gap-0.5">
       <mosaik-view-slot-outlet
         class="contents"
-        [slot]="headerActionsSlot"
+        [slot]="presenter.headerActionsSlot"
         [symphonySettingsSelection]="{ workspaceId: presenter.settingsWorkspaceId(), sectionId: presenter.settingsWorkspace() ? presenter.workspaceSettingsSection() : presenter.globalSettingsSection() }"
       />
     </div>
@@ -42,14 +43,14 @@
       } @else if (presenter.settingsWorkspace()) {
       <mosaik-view-slot-outlet
         class="contents"
-        [slot]="workspaceSlot"
+        [slot]="presenter.workspaceSlot"
         [symphonySettingsWorkspace]="presenter.settingsWorkspaceId()"
         [symphonySettingsSection]="presenter.workspaceSettingsSection()"
       />
       } @else {
       <mosaik-view-slot-outlet
         class="contents"
-        [slot]="globalSlot"
+        [slot]="presenter.globalSlot"
         [symphonySettingsSelection]="{ workspaceId: null, sectionId: presenter.globalSettingsSection() }"
       />
       }
