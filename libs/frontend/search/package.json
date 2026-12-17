@@ -21,7 +21,7 @@
   "dependencies": {
     "@angular/core": "22.3.3",
     "@angular/router": "22.3.3",
-    "@pixel-brewery/mosaik-elements-angular": "0.1.260",
+    "@pixel-brewery/mosaik-elements-angular": "0.1.261",
     "@pixel-brewery/presenter-angular": "0.1.2",
     "@symphony/frontend-core": "workspace:*",
     "@symphony/frontend-intl": "workspace:*"
