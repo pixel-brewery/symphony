@@ -1,13 +1,13 @@
 // #region Imports
 
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import type { ICiRunDetails } from '@symphony/domain-ci';
 import {
   DRAWER_REF,
   DRAWER_REF_DATA,
   type IDrawerRef,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
 import { NotificationService } from '@symphony/frontend-notification';
 import type { IActionDrawerData } from '../views/drawers/IActionDrawerData';
 import type { IActionDrawerSourceState } from '../views/drawers/IActionDrawerSourceState';
@@ -224,19 +224,19 @@ export class ActionDrawerViewPresenter extends Hydratable(ViewPresenter) {
     return status === undefined || !['queued', 'in-progress'].includes(status);
   });
 
-  private readonly _rerunRemoteCommand: Command<void> = new Command(
+  private readonly _rerunRemoteCommand: Command<void> = command<void>(
     () => void this.onExecuteRerunRemoteCommand(),
   );
-  private readonly _runLocallyCommand: Command<void> = new Command(
+  private readonly _runLocallyCommand: Command<void> = command<void>(
     () => void this.onExecuteRunLocallyCommand(),
   );
-  private readonly _stopLocalRunCommand: Command<void> = new Command(
+  private readonly _stopLocalRunCommand: Command<void> = command<void>(
     () => void this.onExecuteStopLocalRunCommand(),
   );
-  private readonly _closeCommand: Command<void> = new Command(
+  private readonly _closeCommand: Command<void> = command<void>(
     () => void this.onExecuteCloseCommand(),
   );
-  /** @public */ public readonly reviewApprovalCommand = new Command<
+  /** @public */ public readonly reviewApprovalCommand = command<
     readonly [number, 'approved' | 'rejected']
   >((args) => void this.reviewApproval(args[0], args[1]));
   // #endregion

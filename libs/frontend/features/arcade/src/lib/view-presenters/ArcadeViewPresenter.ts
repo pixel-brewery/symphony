@@ -1,10 +1,9 @@
 // #region Imports
 
 import { Injectable } from '@angular/core';
+import { ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { Router } from '@angular/router';
-import { DialogService } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, ViewPresenter } from '@symphony/frontend-core';
-import { ArcadeLeaderboardDialogView } from '../leaderboard/ArcadeLeaderboardDialogView';
+import { ArcadeLeaderboardDialog } from '../leaderboard/ArcadeLeaderboardDialog';
 import { ArcadeLeaderboardStore } from '../leaderboard/ArcadeLeaderboardStore';
 import type { IArcadeGame } from './IArcadeGame';
 
@@ -61,32 +60,32 @@ export class ArcadeViewPresenter extends ViewPresenter {
   public constructor(
     router: Router,
     leaderboard: ArcadeLeaderboardStore,
-    dialogService: DialogService,
+    leaderboardDialog: ArcadeLeaderboardDialog,
   ) {
     super();
     this.leaderboardEntries = leaderboard.entries;
-    this.playPitfallCommand = new Command(() => {
+    this.playPitfallCommand = command<void>(() => {
       void router.navigate(['/main/arcade/pitfall']);
     });
-    this.playPitfallIICommand = new Command(() => {
+    this.playPitfallIICommand = command<void>(() => {
       void router.navigate(['/main/arcade/pitfall-ii']);
     });
-    this.playBreakoutCommand = new Command(() => {
+    this.playBreakoutCommand = command<void>(() => {
       void router.navigate(['/main/arcade/breakout']);
     });
-    this.playRealSportsBoxingCommand = new Command(() => {
+    this.playRealSportsBoxingCommand = command<void>(() => {
       void router.navigate(['/main/arcade/realsports-boxing']);
     });
-    this.playJungleHuntCommand = new Command(() => {
+    this.playJungleHuntCommand = command<void>(() => {
       void router.navigate(['/main/arcade/jungle-hunt']);
     });
-    this.playPongCommand = new Command(() => {
+    this.playPongCommand = command<void>(() => {
       void router.navigate(['/main/arcade/pong']);
     });
-    this.playSeaquestCommand = new Command(() => {
+    this.playSeaquestCommand = command<void>(() => {
       void router.navigate(['/main/arcade/seaquest']);
     });
-    this.playRiverRaidCommand = new Command(() => {
+    this.playRiverRaidCommand = command<void>(() => {
       void router.navigate(['/main/arcade/river-raid']);
     });
     this.games = [
@@ -107,17 +106,8 @@ export class ArcadeViewPresenter extends ViewPresenter {
       ),
       // California Games remains archived in source, but is intentionally absent from the catalog.
     ];
-    this.showLeaderboardCommand = new Command(() => {
-      dialogService.show(ArcadeLeaderboardDialogView, {
-        data: { entries: leaderboard.entries() },
-        hasBackdrop: true,
-        backdropStrategy: 'own',
-        clickOutsideToClose: true,
-        pressEscapeToClose: true,
-        size: { width: '52rem', height: '90dvh' },
-        minSize: { width: '20rem' },
-        maxSize: { width: '100vw', height: '100dvh' },
-      });
+    this.showLeaderboardCommand = command<void>(() => {
+      leaderboardDialog.open(leaderboard.entries());
     });
   }
 

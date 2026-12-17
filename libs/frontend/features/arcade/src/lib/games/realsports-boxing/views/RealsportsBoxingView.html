@@ -15,7 +15,7 @@
         [label]="tr('loc.symphony.all.games.cf2bf1')"
         [appearance]="'plain'"
         [variant]="'neutral'"
-        [command]="{ click: backArcadeCommand }"
+        [presenterCommand]="{ click: backArcadeCommand }"
       />
       @if (screen() === 'game') {
       <div
@@ -53,7 +53,7 @@
           [attr.aria-pressed]="!soundMuted()"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: toggleSoundCommand }"
+          [presenterCommand]="{ click: toggleSoundCommand }"
           (click)="enableAudio()"
         />
         @if (screen() === 'game') {
@@ -62,7 +62,7 @@
           [label]="tr('loc.symphony.menu.99af66')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: menuCommand }"
+          [presenterCommand]="{ click: menuCommand }"
         />
         @if (result() === null) {
         <mosaik-button
@@ -70,7 +70,7 @@
           [label]="status() === 'paused' ? tr('loc.symphony.resume.d640c7') : tr('loc.symphony.pause.858e4b')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: togglePauseCommand }"
+          [presenterCommand]="{ click: togglePauseCommand }"
           (click)="focusScreen()"
         />
         } }
@@ -205,7 +205,7 @@
                 [label]="tr('loc.symphony.continue.31fbef')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [command]="{ click: resumeCommand }"
+                [presenterCommand]="{ click: resumeCommand }"
                 (click)="focusScreen()"
               />
               }
@@ -215,7 +215,7 @@
                 [iconName]="'play'"
                 [appearance]="canContinue() ? 'outline' : 'solid'"
                 [variant]="'primary'"
-                [command]="{ click: startCommand }"
+                [presenterCommand]="{ click: startCommand }"
                 (click)="focusScreen()"
               />
               <mosaik-button
@@ -223,7 +223,7 @@
                 [label]="tr('loc.symphony.how.to.play.13a6b2')"
                 [appearance]="'plain'"
                 [variant]="'neutral'"
-                [command]="{ click: instructionsCommand }"
+                [presenterCommand]="{ click: instructionsCommand }"
               />
             </div>
           </mosaik-card-actions>
@@ -291,7 +291,7 @@
               [label]="tr('loc.symphony.back.76900f')"
               [appearance]="'outline'"
               [variant]="'neutral'"
-              [command]="{ click: menuCommand }"
+              [presenterCommand]="{ click: menuCommand }"
           /></mosaik-card-actions>
           }
         </mosaik-card>
@@ -338,7 +338,7 @@
                 [label]="tr('loc.symphony.rematch.a97261')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [command]="{ click: rematchCommand }"
+                [presenterCommand]="{ click: rematchCommand }"
                 (click)="focusScreen()"
               />
               <mosaik-button
@@ -346,7 +346,7 @@
                 [label]="tr('loc.symphony.choose.contenders.137054')"
                 [appearance]="'outline'"
                 [variant]="'neutral'"
-                [command]="{ click: menuCommand }"
+                [presenterCommand]="{ click: menuCommand }"
               />
             </div>
           </mosaik-card-actions>

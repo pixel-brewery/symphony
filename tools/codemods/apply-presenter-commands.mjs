@@ -61,7 +61,7 @@ function actionField(metadata) {
     execute = `(parameters) => void this.${privateName}(...parameters)`;
   }
   return [
-    `  private readonly _${commandName}: Command<${type}> = new Command(${execute});`,
+    `  private readonly _${commandName}: Command<${type}> = command<${type}>(${execute});`,
     '',
   ].join('\n');
 }
@@ -180,6 +180,9 @@ function applyEdits(source, edits, file) {
   return output;
 }
 
+// The shared presenter package exports `Command` as a type; `command` is the factory.
+const TYPE_ONLY_IMPORTS = new Set(['Command']);
+
 function updatedNamedImport(sourceFile, declaration, names) {
   const importClause = declaration.importClause;
   const bindings = importClause?.namedBindings;
@@ -189,7 +192,11 @@ function updatedNamedImport(sourceFile, declaration, names) {
     .filter((name) => !existing.has(name))
     .sort()
     .map((name) =>
-      ts.factory.createImportSpecifier(false, undefined, ts.factory.createIdentifier(name)),
+      ts.factory.createImportSpecifier(
+        TYPE_ONLY_IMPORTS.has(name),
+        undefined,
+        ts.factory.createIdentifier(name),
+      ),
     );
   if (additions.length === 0) return undefined;
   const updated = ts.factory.updateImportDeclaration(
@@ -516,10 +523,7 @@ for (const [classDeclaration, entries] of metadataByClass) {
 
     const requiredImports = new Map();
     if (surfaced.some((entry) => entry.isAction)) {
-      const commandModule = classDeclaration.name.text.startsWith('Mobile')
-        ? '@symphony/frontend-core/mobile'
-        : '@symphony/frontend-core';
-      requiredImports.set(commandModule, new Set(['Command']));
+      requiredImports.set('@pixel-brewery/presenter-angular', new Set(['Command', 'command']));
     }
     if (surfaced.some((entry) => !entry.isAction))
       requiredImports.set('@angular/core', new Set(['computed']));
@@ -542,7 +546,10 @@ for (const [classDeclaration, entries] of metadataByClass) {
       } else {
         const region = source.indexOf('// #region Imports');
         const insertion = source.indexOf('\n', region) + 1;
-        const specifiers = [...names].sort().join(', ');
+        const specifiers = [...names]
+          .sort()
+          .map((name) => (TYPE_ONLY_IMPORTS.has(name) ? `type ${name}` : name))
+          .join(', ');
         addEdit(
           editsByFile,
           sourceFile.fileName,

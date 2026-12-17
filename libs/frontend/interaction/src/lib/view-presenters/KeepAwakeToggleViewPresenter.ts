@@ -1,7 +1,7 @@
 // #region Imports
 
 import { inject, Injectable } from '@angular/core';
-import { Command, ViewPresenter } from '@symphony/frontend-core';
+import { ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { createImmediateSetting } from '@symphony/frontend-setting';
 import { DesktopPowerStore } from '../state/DesktopPowerStore';
 
@@ -36,7 +36,7 @@ export class KeepAwakeToggleViewPresenter extends ViewPresenter {
    * @public
    * @readonly
    */
-  public readonly setKeepAwakeCommand = new Command<boolean>((enabled) => {
+  public readonly setKeepAwakeCommand = command<boolean>((enabled) => {
     void this.keepAwake.apply(enabled, async (next) => {
       await this.power.setKeepAwakeWhileBusy(next);
       return this.power.state()?.keepAwakeWhileBusy === next;

@@ -6,7 +6,6 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
-import { DrawerService } from '@pixel-brewery/mosaik-elements-angular';
 import type { ICiRun, ICiRunDetails, ICiWorkflow } from '@symphony/domain-ci';
 import {
   Clock,
@@ -21,19 +20,11 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { CI_ACTION_CONTEXT } from '../../ports/CiActionContextToken';
 import type { ICiAgentExecution } from '../../ports/ICiAgentExecution';
 import { CiStore } from '../../state/CiStore';
+import { ActionDrawer } from '../services/ActionDrawer';
 import { ActionsViewPresenter } from './ActionsViewPresenter';
 
-vi.mock('@pixel-brewery/mosaik-elements-angular', async () => {
-  const { InjectionToken } = await import('@angular/core');
-  return {
-    DRAWER_REF: new InjectionToken('DRAWER_REF'),
-    DRAWER_REF_DATA: new InjectionToken('DRAWER_REF_DATA'),
-    DrawerService: class DrawerServiceStub {},
-  };
-});
-
-vi.mock('../views/drawers/ActionDrawerView', () => ({
-  ActionDrawerView: class ActionDrawerViewStub {},
+vi.mock('../services/ActionDrawer', () => ({
+  ActionDrawer: class ActionDrawerStub {},
 }));
 
 vi.mock('@symphony/frontend-core/bootstrap', () => ({
@@ -42,29 +33,10 @@ vi.mock('@symphony/frontend-core/bootstrap', () => ({
 
 vi.mock('@symphony/frontend-core', async () => {
   const { InjectionToken } = await import('@angular/core');
-  class CommandStub<TParameter = void> {
-    private readonly _execute: (parameter: TParameter) => void;
-
-    public constructor(execute: (parameter: TParameter) => void) {
-      this._execute = execute;
-    }
-
-    public execute(parameter?: TParameter): void {
-      this._execute(parameter as TParameter);
-    }
-  }
-  class ViewPresenterStub {
-    public dispose(): void {
-      // The stub owns no resources.
-    }
-  }
   return {
     Clock: class ClockStub {},
-    Command: CommandStub,
     EXECUTION_OPERATIONS: new InjectionToken('EXECUTION_OPERATIONS'),
     ExternalLinkService: class ExternalLinkServiceStub {},
-    Hydratable: () => ViewPresenterStub,
-    ViewPresenter: ViewPresenterStub,
     WorkspaceScopePresenter: class WorkspaceScopePresenterStub {},
   };
 });
@@ -174,7 +146,7 @@ function createPresenter(queryParams: Record<string, string>) {
       },
       { provide: Router, useValue: router },
       { provide: Clock, useValue: { now: signal(Date.parse('2026-10-30T12:00:00.000Z')) } },
-      { provide: DrawerService, useValue: {} },
+      { provide: ActionDrawer, useValue: { open: vi.fn() } },
       { provide: EXECUTION_OPERATIONS, useValue: executions },
       { provide: ExternalLinkService, useValue: { open: vi.fn() } },
       { provide: NotificationService, useValue: { showSuccess: vi.fn(), showError: vi.fn() } },

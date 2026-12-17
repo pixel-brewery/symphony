@@ -16,7 +16,7 @@
         [label]="tr('loc.symphony.all.games.cf2bf1')"
         [appearance]="'plain'"
         [variant]="'neutral'"
-        [command]="{ click: backArcadeCommand }"
+        [presenterCommand]="{ click: backArcadeCommand }"
       />
       <div
         slot="subHeader"
@@ -46,14 +46,14 @@
           [label]="players() === 1 ? tr('loc.symphony.1.player.fef3e5') : tr('loc.symphony.2.players.205592')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: togglePlayersCommand }"
+          [presenterCommand]="{ click: togglePlayersCommand }"
         />
         <mosaik-button
           test-id="california-games-instructions"
           [label]="tr('loc.symphony.how.to.play.13a6b2')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: instructionsCommand }"
+          [presenterCommand]="{ click: instructionsCommand }"
         />
         <mosaik-button
           test-id="california-games-sound"
@@ -61,7 +61,7 @@
           [attr.aria-pressed]="!soundMuted()"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: toggleSoundCommand }"
+          [presenterCommand]="{ click: toggleSoundCommand }"
           (click)="enableAudio()"
         />
         <mosaik-button
@@ -69,7 +69,7 @@
           [label]="tr('loc.symphony.new.game.946ed7')"
           [appearance]="'outline'"
           [variant]="'primary'"
-          [command]="{ click: newGameCommand }"
+          [presenterCommand]="{ click: newGameCommand }"
           (click)="focusScreen()"
         />
       </div>
@@ -144,7 +144,7 @@
               [label]="tr('loc.symphony.resume.d640c7')"
               [appearance]="'solid'"
               [variant]="'primary'"
-              [command]="{ click: closeInstructionsCommand }"
+              [presenterCommand]="{ click: closeInstructionsCommand }"
             />
           </mosaik-card-actions>
         </mosaik-card>

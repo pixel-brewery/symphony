@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
-import { Command } from '@symphony/frontend-core';
+import { command } from '@pixel-brewery/presenter-angular';
 import {
   createImmediateSetting,
   mosaikEventValue,
@@ -123,7 +123,7 @@ export class WorkspaceSettingsViewPresenter {
    * @public
    * @readonly
    */
-  public readonly openWorkspaceCommand = new Command<string | undefined>((workspaceId) => {
+  public readonly openWorkspaceCommand = command<string | undefined>((workspaceId) => {
     void this._editors.open({ kind: 'workspace', workspaceId });
   });
   /**
@@ -132,7 +132,7 @@ export class WorkspaceSettingsViewPresenter {
    * @public
    * @readonly
    */
-  public readonly chooseWorkspaceExportCommand = new Command<Workspace>((workspace) => {
+  public readonly chooseWorkspaceExportCommand = command<Workspace>((workspace) => {
     void this.exportWorkspace(workspace);
   });
   /**
@@ -141,7 +141,7 @@ export class WorkspaceSettingsViewPresenter {
    * @public
    * @readonly
    */
-  public readonly confirmDeleteWorkspaceCommand = new Command<Workspace>(
+  public readonly confirmDeleteWorkspaceCommand = command<Workspace>(
     (workspace) => void this.confirmDelete(workspace),
   );
   /**
@@ -150,7 +150,7 @@ export class WorkspaceSettingsViewPresenter {
    * @public
    * @readonly
    */
-  public readonly focusWorkspaceCommand = new Command<string>((id) => {
+  public readonly focusWorkspaceCommand = command<string>((id) => {
     void this._scope.selectWorkspaceScope(id);
   });
   /**
@@ -160,7 +160,7 @@ export class WorkspaceSettingsViewPresenter {
    * @public
    * @readonly
    */
-  public readonly commitWorkspaceStorageLimitCommand = new Command<unknown>(
+  public readonly commitWorkspaceStorageLimitCommand = command<unknown>(
     (event) => void this.commitStorageLimit(event),
   );
   /**
@@ -169,7 +169,7 @@ export class WorkspaceSettingsViewPresenter {
    * @public
    * @readonly
    */
-  public readonly setAutomaticDeliveryGroupingCommand = new Command<
+  public readonly setAutomaticDeliveryGroupingCommand = command<
     readonly [workspaceId: string, enabled: boolean]
   >(([workspaceId, enabled]) => void this.setAutomaticDeliveryGrouping(workspaceId, enabled));
 

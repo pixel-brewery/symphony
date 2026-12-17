@@ -1,8 +1,9 @@
 // #region Imports
 
 import { computed, inject, Injectable, linkedSignal, signal, type Signal } from '@angular/core';
+import { ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { Router } from '@angular/router';
-import { Command, NavigationRegistry, ViewPresenter } from '@symphony/frontend-core';
+import { NavigationRegistry } from '@symphony/frontend-core';
 import type { IPaletteResult } from '../models/IPaletteResult';
 import type { IPaletteSection } from '../models/IPaletteSection';
 import type { ISearchProvider } from '../models/ISearchProvider';
@@ -60,19 +61,19 @@ export class CommandPaletteViewPresenter extends ViewPresenter {
     computation: () => 0,
   });
 
-  private readonly _updateQueryCommand: Command<unknown> = new Command((input) =>
+  private readonly _updateQueryCommand: Command<unknown> = command((input) =>
     this.onExecuteUpdateQueryCommand(input),
   );
-  private readonly _moveSelectionCommand: Command<'next' | 'previous'> = new Command((direction) =>
+  private readonly _moveSelectionCommand: Command<'next' | 'previous'> = command((direction) =>
     this.onExecuteMoveSelectionCommand(direction),
   );
-  private readonly _selectCommand: Command<number> = new Command((index) =>
+  private readonly _selectCommand: Command<number> = command((index) =>
     this._selectedIndex.set(index),
   );
-  private readonly _openCommand: Command<IPaletteResult | undefined> = new Command((result) =>
+  private readonly _openCommand: Command<IPaletteResult | undefined> = command((result) =>
     this.onExecuteOpenCommand(result ?? this.selectedResult()),
   );
-  private readonly _closeCommand: Command<void> = new Command(() => this._palette.close());
+  private readonly _closeCommand: Command<void> = command<void>(() => this._palette.close());
 
   // #endregion
 

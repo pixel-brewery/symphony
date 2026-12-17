@@ -1,11 +1,12 @@
 // #region Imports
 
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
+import { ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MessageBoxService } from '@pixel-brewery/mosaik-elements-angular';
 import { repositoryBindingsFor } from '@symphony/configuration-composition';
 import type { IWorkItem } from '@symphony/domain-work';
-import { Clock, Command, ViewPresenter } from '@symphony/frontend-core';
+import { Clock } from '@symphony/frontend-core';
 import { NotificationService } from '@symphony/frontend-notification';
 import { firstValueFrom } from 'rxjs';
 import type { IInboxEntry } from '../inbox/IInboxEntry';
@@ -191,51 +192,49 @@ export class InboxViewPresenter extends ViewPresenter {
   });
 
   /** Switches the filter segment. @public @readonly */
-  public readonly selectFilterCommand = new Command<InboxFilter>((filter) =>
-    this.filter.set(filter),
-  );
+  public readonly selectFilterCommand = command<InboxFilter>((filter) => this.filter.set(filter));
 
   /** Selects an entry. @public @readonly */
-  public readonly selectEntryCommand = new Command<string>((entryId) =>
+  public readonly selectEntryCommand = command<string>((entryId) =>
     this._selectedEntryId.set(entryId),
   );
 
   /** Selects a continuation of the selected entry. @public @readonly */
-  public readonly selectOptionCommand = new Command<string>((optionId) => {
+  public readonly selectOptionCommand = command<string>((optionId) => {
     const entry = this.selectedEntry();
     if (entry) this._optionChoice.set({ entryId: entry.id, optionId });
   });
 
   /** Keeps the note for the selected entry. @public @readonly */
-  public readonly updateNoteCommand = new Command<string>((text) => {
+  public readonly updateNoteCommand = command<string>((text) => {
     const entry = this.selectedEntry();
     if (entry) this._noteDraft.set({ entryId: entry.id, text });
   });
 
   /** Runs the selected continuation. @public @readonly */
-  public readonly continueCommand = new Command<void>(
+  public readonly continueCommand = command<void>(
     () => void this.continueSelected(),
     this.canContinue,
   );
 
   /** Accepts delivered work straight from the list. @public @readonly */
-  public readonly acceptCommand = new Command<IInboxEntry>((entry) => void this.accept(entry));
+  public readonly acceptCommand = command<IInboxEntry>((entry) => void this.accept(entry));
 
   /** Selects delivered work and the first way to send it back. @public @readonly */
-  public readonly requestChangesCommand = new Command<IInboxEntry>((entry) => {
+  public readonly requestChangesCommand = command<IInboxEntry>((entry) => {
     this._selectedEntryId.set(entry.id);
     const option = entry.options.find((candidate) => !isAcceptanceOption(candidate));
     if (option) this._optionChoice.set({ entryId: entry.id, optionId: option.id });
   });
 
   /** Hides the selected entry until tomorrow, for this session. @public @readonly */
-  public readonly snoozeCommand = new Command<void>(() => {
+  public readonly snoozeCommand = command<void>(() => {
     const entry = this.selectedEntry();
     if (entry) this._inbox.snoozeUntilTomorrow(entry.id);
   });
 
   /** Opens the selected entry's work item, where its analysis and history live. @public @readonly */
-  public readonly openWorkItemCommand = new Command<void>(() => {
+  public readonly openWorkItemCommand = command<void>(() => {
     const item = this.selectedEntry()?.workItem;
     if (item) void this._router.navigate(['/main/board'], { queryParams: { item: item.id } });
   });

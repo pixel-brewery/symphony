@@ -11,6 +11,7 @@ import {
   type Signal,
   type WritableSignal,
 } from '@angular/core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { inspectWorkItem, isCompletedAnalysis } from '@symphony/domain-execution';
@@ -23,12 +24,9 @@ import {
 import { findStage, stageExecutesRole } from '@symphony/domain-workflow';
 import {
   Clock,
-  Command,
   ExternalLinkService,
-  Hydratable,
   resolveImplementationBranchUrl,
   resolvePullRequestRun,
-  ViewPresenter,
   workItemIdsNeedingAttention,
 } from '@symphony/frontend-core';
 import { DesktopSpeechRecognitionService } from '@symphony/frontend-interaction';
@@ -803,97 +801,91 @@ export class WorkItemViewPresenter extends Hydratable(ViewPresenter) {
     const target = this._voiceTarget();
     return (candidate: AiPromptTarget) => (target === candidate ? 'recording' : 'idle');
   });
-  private readonly _backToBoardCommand = new Command<void>(
+  private readonly _backToBoardCommand = command<void>(
     () => void this._router.navigate(['/main/board']),
   );
-  private readonly _openWorkItemCommand = new Command<void>(() =>
+  private readonly _openWorkItemCommand = command<void>(() =>
     this._externalLinks.open(this.workItemUrl()),
   );
-  private readonly _viewCheckLogCommand = new Command<IWorkItemCheck>((check) =>
+  private readonly _viewCheckLogCommand = command<IWorkItemCheck>((check) =>
     this._externalLinks.open(check.externalUrl),
   );
-  private readonly _executeCheckActionCommand = new Command<IBoardPullRequestAction>(
+  private readonly _executeCheckActionCommand = command<IBoardPullRequestAction>(
     (action) => void this.onExecuteCheckAction(action),
     computed(() => !this._checkActionBusy()),
   );
-  private readonly _updateCommentDraftCommand = new Command<unknown>((event) =>
+  private readonly _updateCommentDraftCommand = command<unknown>((event) =>
     this.writeText(this.commentDraft, event),
   );
-  private readonly _publishCommentCommand = new Command<unknown>(
+  private readonly _publishCommentCommand = command<unknown>(
     (event) => void this.onExecutePublishComment(event),
     computed(() => !this.isCommenting() && Boolean(this.workItem())),
   );
-  private readonly _toggleContentEditingCommand = new Command<void>(() => {
+  private readonly _toggleContentEditingCommand = command<void>(() => {
     this._contentEditSession.set(true);
     this._contentEditing.update((editing) => !editing);
   });
-  private readonly _cancelContentEditingCommand = new Command<unknown>(() =>
+  private readonly _cancelContentEditingCommand = command<unknown>(() =>
     this.cancelContentEditing(),
   );
-  private readonly _saveCommand = new Command<void>(() => void this.onExecuteSave());
-  private readonly _applyRepairsCommand = new Command<void>(
-    () => void this.onExecuteApplyRepairs(),
-  );
-  private readonly _decideCommand = new Command<string>(
+  private readonly _saveCommand = command<void>(() => void this.onExecuteSave());
+  private readonly _applyRepairsCommand = command<void>(() => void this.onExecuteApplyRepairs());
+  private readonly _decideCommand = command<string>(
     (optionId) => void this.onExecuteDecide(optionId),
   );
-  private readonly _updateAnalysisPromptCommand = new Command<unknown>((event) =>
+  private readonly _updateAnalysisPromptCommand = command<unknown>((event) =>
     this.writeText(this.analysisPrompt, event),
   );
-  private readonly _updateSolutionPromptCommand = new Command<unknown>((event) =>
+  private readonly _updateSolutionPromptCommand = command<unknown>((event) =>
     this.writeText(this.solutionPrompt, event),
   );
-  private readonly _updateManualAnalysisCommand = new Command<unknown>((event) =>
+  private readonly _updateManualAnalysisCommand = command<unknown>((event) =>
     this.writeText(this.manualAnalysis, event),
   );
-  private readonly _updateManualSolutionCommand = new Command<unknown>((event) =>
+  private readonly _updateManualSolutionCommand = command<unknown>((event) =>
     this.writeText(this.manualSolution, event),
   );
-  private readonly _selectAnalysisInputModeCommand = new Command<WorkflowInputMode>((mode) =>
+  private readonly _selectAnalysisInputModeCommand = command<WorkflowInputMode>((mode) =>
     this.analysisInputMode.set(mode),
   );
-  private readonly _selectSolutionInputModeCommand = new Command<WorkflowInputMode>((mode) =>
+  private readonly _selectSolutionInputModeCommand = command<WorkflowInputMode>((mode) =>
     this.solutionInputMode.set(mode),
   );
-  private readonly _updateDelegatedTeamCommand = new Command<unknown>((event) =>
+  private readonly _updateDelegatedTeamCommand = command<unknown>((event) =>
     this.onExecuteUpdateDelegatedTeam(event),
   );
-  private readonly _updateResponsibleAgentCommand = new Command<unknown>((event) => {
+  private readonly _updateResponsibleAgentCommand = command<unknown>((event) => {
     const value = String(readEventValue(event) ?? '');
     if (this.workspaceAgents().some((agent) => agent.id === value)) {
       this.responsibleAgentId.set(value);
     }
   });
-  private readonly _delegateGoalCommand = new Command<void>(
-    () => void this.onExecuteDelegateGoal(),
-  );
-  private readonly _reviewGoalCommand = new Command<'approved' | 'revision-required' | 'blocked'>(
+  private readonly _delegateGoalCommand = command<void>(() => void this.onExecuteDelegateGoal());
+  private readonly _reviewGoalCommand = command<'approved' | 'revision-required' | 'blocked'>(
     (decision) => void this.onExecuteReviewGoal(decision),
   );
-  private readonly _startTaskCommand = new Command<void>(() => void this.onExecuteStartTask());
-  private readonly _startSolutionCommand = new Command<void>(
-    () => void this.onExecuteStartSolution(),
-  );
-  private readonly _removeQueueEntryCommand = new Command<void>(
+  private readonly _startTaskCommand = command<void>(() => void this.onExecuteStartTask());
+  private readonly _startSolutionCommand = command<void>(() => void this.onExecuteStartSolution());
+  private readonly _removeQueueEntryCommand = command<void>(
     () => void this.onExecuteRemoveQueueEntry(),
   );
-  private readonly _cancelActiveExecutionCommand = new Command<void>(
+  private readonly _cancelActiveExecutionCommand = command<void>(
     () => void this.onExecuteCancelActiveExecution(),
   );
-  private readonly _publishPullRequestCommand = new Command<void>(
+  private readonly _publishPullRequestCommand = command<void>(
     () => void this.onExecutePublishPullRequest(),
   );
-  private readonly _openSkillsCommand = new Command<void>(
+  private readonly _openSkillsCommand = command<void>(
     () => void this._router.navigate(['/main/settings'], { queryParams: { section: 'skills' } }),
     computed(() => this.skillsAvailable),
   );
-  private readonly _startVoiceInputCommand = new Command<AiPromptTarget>((target) =>
+  private readonly _startVoiceInputCommand = command<AiPromptTarget>((target) =>
     this.onExecuteStartVoiceInput(target),
   );
-  private readonly _stopVoiceInputCommand = new Command<void>(
+  private readonly _stopVoiceInputCommand = command<void>(
     () => void this._speechRecognition.stop(),
   );
-  private readonly _cancelVoiceInputCommand = new Command<void>(() => {
+  private readonly _cancelVoiceInputCommand = command<void>(() => {
     this._voiceTarget.set(undefined);
     void this._speechRecognition.cancel();
   });

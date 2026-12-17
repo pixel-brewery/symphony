@@ -501,7 +501,7 @@
             [label]="tr('loc.symphony.reset.all.filters.58cefb')"
             [appearance]="'solid'"
             [variant]="'primary'"
-            [command]="{ click: presenter.resetFiltersCommand }"
+            [presenterCommand]="{ click: presenter.resetFiltersCommand }"
           />
         </mosaik-empty-state>
         } @else if (presenter.segment() === 'needs-action' && counts.open) {

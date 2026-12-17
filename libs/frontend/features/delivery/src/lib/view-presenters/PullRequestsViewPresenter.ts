@@ -1,22 +1,16 @@
 // #region Imports
 
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import {
-  DialogService,
-  DropDownButtonComponent,
-  type IDialogRef,
-} from '@pixel-brewery/mosaik-elements-angular';
+import { DropDownButtonComponent } from '@pixel-brewery/mosaik-elements-angular';
 import type { ICiRun } from '@symphony/domain-ci';
 import type { IPullRequestSummary } from '@symphony/domain-delivery';
 import {
   Clock,
-  Command,
   ExternalLinkService,
-  Hydratable,
   resolvePullRequestRun,
-  ViewPresenter,
   WorkspaceScopePresenter,
   watchCreateIntent,
 } from '@symphony/frontend-core';
@@ -27,7 +21,7 @@ import {
 } from '@symphony/frontend-core/delivery';
 import { EXECUTION_OPERATIONS } from '@symphony/frontend-core/execution';
 import type { ICollectionListMenuSelection } from '@symphony/frontend-ui';
-import { PullRequestCreateDrawerView } from '../views/drawers/PullRequestCreateDrawerView';
+import { PullRequestCreateSheet } from '../services/PullRequestCreateSheet';
 import {
   BASE_FILTER_LABELS,
   type PullRequestBaseFilter,
@@ -54,8 +48,6 @@ import { DELIVERY_ROUTE_HYDRATION } from '../ports/DeliveryRouteHydrationToken';
 import { PullRequestStore } from '../state/PullRequestStore';
 
 // #endregion
-
-const SHEET_MAX_HEIGHT = '86dvh';
 
 /**
  * State and commands of the `Pull requests` screen: the segmented, filterable table of open pull
@@ -87,13 +79,12 @@ export class PullRequestsViewPresenter extends Hydratable(ViewPresenter) {
   private readonly _routeHydration = inject(DELIVERY_ROUTE_HYDRATION);
   /** The single Delivery-owned branch-update exclusion signal. @public @readonly */
   public readonly pullRequestBranchUpdatingId = this._pullRequests.pullRequestBranchUpdatingId;
-  private readonly _dialogService = inject(DialogService);
+  private readonly _createSheet = inject(PullRequestCreateSheet);
   private readonly _route = inject(ActivatedRoute);
   private readonly _router = inject(Router);
   private readonly _queryParamMap = toSignal(this._route.queryParamMap, {
     initialValue: this._route.snapshot.queryParamMap,
   });
-  private _activeSheet?: IDialogRef<undefined>;
 
   /**
    * Current time for the relative `Updated` column, ticking with the shared clock.
@@ -435,7 +426,7 @@ export class PullRequestsViewPresenter extends Hydratable(ViewPresenter) {
    * @public
    * @readonly
    */
-  public readonly resetFiltersCommand: Command<void> = new Command(() => {
+  public readonly resetFiltersCommand: Command<void> = command<void>(() => {
     void this.resetFilters();
   });
 
@@ -443,52 +434,53 @@ export class PullRequestsViewPresenter extends Hydratable(ViewPresenter) {
     () => (run: { readonly workspaceId: string }) => this.resolveLocalCiEnabled(run),
   );
 
-  private readonly _refreshCommand: Command<void> = new Command(
+  private readonly _refreshCommand: Command<void> = command<void>(
     () => void this.onExecuteRefreshCommand(),
   );
-  private readonly _activateListMenuOptionCommand: Command<ICollectionListMenuSelection> =
-    new Command((selection) => void this.onExecuteActivateListMenuOptionCommand(selection));
+  private readonly _activateListMenuOptionCommand: Command<ICollectionListMenuSelection> = command(
+    (selection) => void this.onExecuteActivateListMenuOptionCommand(selection),
+  );
   private readonly _run = computed(
     () => (pullRequest: IPullRequestSummary) => this.resolveRun(pullRequest),
   );
-  private readonly _selectSegmentCommand: Command<PullRequestSegment> = new Command(
+  private readonly _selectSegmentCommand: Command<PullRequestSegment> = command(
     (segment) => void this.onExecuteSelectSegmentCommand(segment),
   );
-  private readonly _selectPullRequestCommand: Command<string> = new Command((id) =>
+  private readonly _selectPullRequestCommand: Command<string> = command((id) =>
     this.selectedPullRequestId.set(id),
   );
-  private readonly _openWorkItemCommand: Command<string> = new Command(
+  private readonly _openWorkItemCommand: Command<string> = command(
     (workItemId) => void this.onExecuteOpenWorkItemCommand(workItemId),
   );
-  private readonly _repairWithAiCommand: Command<IPullRequestRow> = new Command(
+  private readonly _repairWithAiCommand: Command<IPullRequestRow> = command(
     (row) => void this.onExecuteRepairWithAiCommand(row),
   );
 
-  private readonly _openInGitHubCommand: Command<IPullRequestSummary> = new Command(
+  private readonly _openInGitHubCommand: Command<IPullRequestSummary> = command(
     (pullRequest) => void this.onExecuteOpenInGitHubCommand(pullRequest),
   );
   private readonly _isRunningLocally = computed(
     () => (run: ICiRun) => this.resolveIsRunningLocally(run),
   );
 
-  private readonly _runRemotelyCommand: Command<ICiRun> = new Command(
+  private readonly _runRemotelyCommand: Command<ICiRun> = command(
     (run) => void this.onExecuteRunRemotelyCommand(run),
   );
-  private readonly _runLocallyCommand: Command<ICiRun> = new Command(
+  private readonly _runLocallyCommand: Command<ICiRun> = command(
     (run) => void this.onExecuteRunLocallyCommand(run),
   );
-  private readonly _stopLocalRunCommand: Command<ICiRun> = new Command(
+  private readonly _stopLocalRunCommand: Command<ICiRun> = command(
     (run) => void this.onExecuteStopLocalRunCommand(run),
   );
-  private readonly _cancelRemoteRunCommand: Command<ICiRun> = new Command(
+  private readonly _cancelRemoteRunCommand: Command<ICiRun> = command(
     (run) => void this.onExecuteCancelRemoteRunCommand(run),
   );
-  private readonly _createPullRequestCommand: Command<void> = new Command(
+  private readonly _createPullRequestCommand: Command<void> = command<void>(
     () => void this.onExecuteCreatePullRequestCommand(),
   );
   private readonly _openContextActionsCommand: Command<
     readonly [event: MouseEvent, menu: DropDownButtonComponent]
-  > = new Command((parameters) => void this.onExecuteOpenContextActionsCommand(...parameters));
+  > = command((parameters) => void this.onExecuteOpenContextActionsCommand(...parameters));
   // #endregion
 
   // #region Ctor
@@ -915,26 +907,7 @@ export class PullRequestsViewPresenter extends Hydratable(ViewPresenter) {
    */
   private onExecuteCreatePullRequestCommand(): void {
     if (!this.canCreatePullRequest()) return;
-    if (this._activeSheet && this._dialogService.isShown(this._activeSheet)) {
-      void this._activeSheet.requestAttention();
-      return;
-    }
-    const sheet = this._dialogService.show<undefined>(PullRequestCreateDrawerView, {
-      hasBackdrop: true,
-      backdropStrategy: 'own',
-      clickOutsideToClose: false,
-      pressEscapeToClose: true,
-      size: { width: '640px' },
-      maxSize: { width: '100vw', height: SHEET_MAX_HEIGHT },
-    });
-    // `maxSize` caps only the overlay pane; the dialog surface follows its own public
-    // `--dialog-max-height`. Without it the sheet outgrows a short window, and its header, the
-    // Draft switch and the create button leave the screen; capped, its content scrolls.
-    sheet.element.style.setProperty('--dialog-max-height', SHEET_MAX_HEIGHT);
-    this._activeSheet = sheet;
-    sheet.closed.subscribe(() => {
-      if (this._activeSheet === sheet) this._activeSheet = undefined;
-    });
+    this._createSheet.open();
   }
 
   /**

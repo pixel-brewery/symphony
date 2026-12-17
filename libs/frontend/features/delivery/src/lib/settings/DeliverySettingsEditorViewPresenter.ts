@@ -8,6 +8,7 @@ import {
   Injectable,
   signal,
 } from '@angular/core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import {
   DIALOG_REF,
   DIALOG_REF_DATA,
@@ -16,7 +17,6 @@ import {
 import type { ICiWorkflow } from '@symphony/domain-ci';
 import { deliveryTargetSchema, orbitCelestialBodySchema } from '@symphony/configuration-delivery';
 import type { ApplicationSettingsDto } from '@symphony/ipc-contracts-composition';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
 import {
   createTrackedSettingsDraft,
   upsertSettingsItem,
@@ -145,11 +145,11 @@ export class DeliverySettingsEditorViewPresenter extends Hydratable(ViewPresente
     );
   });
   /** Reads the existing repository-inspection contract; never dispatches a workflow. @public */
-  public readonly refreshDeliveryWorkflowsCommand = new Command<void>(
+  public readonly refreshDeliveryWorkflowsCommand = command<void>(
     () => void this.refreshDeliveryWorkflows(),
   );
   /** @public */
-  public readonly selectDeliveryWorkflowCommand = new Command<unknown>((event) => {
+  public readonly selectDeliveryWorkflowCommand = command<unknown>((event) => {
     const id = this.resolveEventText(event);
     if (
       id === this.deliveryTarget.workflowId ||
@@ -162,23 +162,23 @@ export class DeliverySettingsEditorViewPresenter extends Hydratable(ViewPresente
     this.deliveryTarget.operationInput = '';
   });
   /** @public */
-  public readonly selectDeliveryTargetKindCommand = new Command<unknown>((event) => {
+  public readonly selectDeliveryTargetKindCommand = command<unknown>((event) => {
     const kind = this.resolveEventText(event);
     if (kind === 'environment' || kind === 'release-channel' || kind === 'installation')
       this.deliveryTarget.kind = kind;
   });
   /** Updates only the editor draft; Save persists the selected body. @public */
-  public readonly selectDeliveryCelestialBodyCommand = new Command<unknown>((event) => {
+  public readonly selectDeliveryCelestialBodyCommand = command<unknown>((event) => {
     const result = orbitCelestialBodySchema.safeParse(this.resolveEventText(event));
     if (result.success) this.deliveryTarget.celestialBody = result.data;
   });
-  private readonly _chooseRepositoryDirectoryCommand: Command<void> = new Command(
+  private readonly _chooseRepositoryDirectoryCommand: Command<void> = command<void>(
     () => void this.onExecuteChooseRepositoryDirectoryCommand(),
   );
-  private readonly _saveCommand: Command<void> = new Command(
+  private readonly _saveCommand: Command<void> = command<void>(
     () => void this.onExecuteSaveCommand(),
   );
-  private readonly _closeCommand: Command<void> = new Command(
+  private readonly _closeCommand: Command<void> = command<void>(
     () => void this.onExecuteCloseCommand(),
   );
   private readonly _canSave = this.createDraftProjection(() => this.resolveCanSave());
@@ -186,10 +186,10 @@ export class DeliverySettingsEditorViewPresenter extends Hydratable(ViewPresente
     this.resolveRepositoryValidationIssues(),
   );
   private readonly _eventText = computed(() => (event: unknown) => this.resolveEventText(event));
-  private readonly _updateRepositoryGitProtocolCommand: Command<unknown> = new Command(
+  private readonly _updateRepositoryGitProtocolCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateRepositoryGitProtocolCommand(event),
   );
-  private readonly _refreshGitHubActionsUsageCommand: Command<void> = new Command(
+  private readonly _refreshGitHubActionsUsageCommand: Command<void> = command<void>(
     () => void this.onExecuteRefreshGitHubActionsUsageCommand(),
   );
   private readonly _githubActionsUsage = this.createDraftProjection(() =>

@@ -5,11 +5,11 @@
 import { TestBed } from '@angular/core/testing';
 import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
 import { Router } from '@angular/router';
-import { DialogService } from '@pixel-brewery/mosaik-elements-angular';
 import { NotificationService } from '@symphony/frontend-notification';
 import { NEVER } from 'rxjs';
 import { ArcadeLeaderboardStore } from '../../../leaderboard/ArcadeLeaderboardStore';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { BreakoutMenuDialog } from '../services/BreakoutMenuDialog';
 import { BreakoutView } from './BreakoutView';
 
 vi.mock('@symphony/frontend-core', () => {
@@ -58,7 +58,6 @@ vi.mock('@pixel-brewery/mosaik-elements-angular', async () => {
     DIALOG_REF_DATA: new InjectionToken('DIALOG_REF_DATA'),
     FormFieldComponent: ControlStub,
     FormFieldStateDirective: ControlStub,
-    DialogService: class DialogService {},
     IconNameDirective: ControlStub,
     KbdComponent: ControlStub,
     PageComponent: ControlStub,
@@ -89,14 +88,8 @@ describe('BreakoutView', () => {
       providers: [
         { provide: Router, useValue: { navigate: vi.fn() } },
         {
-          provide: DialogService,
-          useValue: {
-            show: vi.fn(() => ({
-              close: vi.fn(),
-              closed: NEVER,
-              overlayRef: { detachments: () => NEVER },
-            })),
-          },
+          provide: BreakoutMenuDialog,
+          useValue: { open: vi.fn(() => ({ close: vi.fn(), closed: NEVER })) },
         },
         { provide: NotificationService, useValue: { showSuccess: vi.fn() } },
         { provide: ArcadeLeaderboardStore, useValue: { add: vi.fn(), entries: () => [] } },
@@ -133,14 +126,8 @@ describe('BreakoutView', () => {
       providers: [
         { provide: Router, useValue: { navigate: vi.fn() } },
         {
-          provide: DialogService,
-          useValue: {
-            show: vi.fn(() => ({
-              close: vi.fn(),
-              closed: NEVER,
-              overlayRef: { detachments: () => NEVER },
-            })),
-          },
+          provide: BreakoutMenuDialog,
+          useValue: { open: vi.fn(() => ({ close: vi.fn(), closed: NEVER })) },
         },
         { provide: NotificationService, useValue: { showSuccess: vi.fn() } },
         { provide: ArcadeLeaderboardStore, useValue: { add: vi.fn(), entries: () => [] } },

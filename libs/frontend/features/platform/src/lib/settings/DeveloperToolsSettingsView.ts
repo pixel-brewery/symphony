@@ -1,7 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -44,7 +44,7 @@ import { DeveloperToolsSettingsViewPresenter } from './DeveloperToolsSettingsVie
     SettingsRowComponent,
     SkeletonComponent,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: DeveloperToolsSettingsViewPresenter }],
+  providers: [provideViewPresenter(DeveloperToolsSettingsViewPresenter)],
   templateUrl: './DeveloperToolsSettingsView.html',
   styleUrl: './DeveloperToolsSettingsView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

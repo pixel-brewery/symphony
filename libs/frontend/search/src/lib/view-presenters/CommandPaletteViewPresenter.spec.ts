@@ -84,7 +84,7 @@ describe('CommandPaletteViewPresenter', () => {
     presenter.moveSelectionCommand.execute('next');
 
     // act
-    presenter.openCommand.execute();
+    presenter.openCommand.execute(undefined);
 
     // assert
     expect(palette.isOpen()).toBe(false);

@@ -1,7 +1,7 @@
 // #region Imports
 
 import { inject, Injectable } from '@angular/core';
-import { ViewPresenter } from '@symphony/frontend-core';
+import { ViewPresenter } from '@pixel-brewery/presenter-angular';
 import { DesktopPowerStore } from '../state/DesktopPowerStore';
 
 // #endregion

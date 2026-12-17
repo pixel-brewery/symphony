@@ -4956,6 +4956,38 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@pixel-brewery/presenter-angular@npm:0.1.2":
+  version: 0.1.2
+  resolution: "@pixel-brewery/presenter-angular@npm:0.1.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fpresenter-angular%2F0.1.2%2F4a0e9449a0c37e2ab79494047eca63cf8f0cd1c2"
+  dependencies:
+    "@pixel-brewery/presenter-browser": "npm:0.1.2"
+    "@pixel-brewery/presenter-core": "npm:0.1.2"
+  peerDependencies:
+    "@angular/common": ^22.0.0
+    "@angular/core": ^22.0.0
+    rxjs: ^7.8.0
+  checksum: 10c0/54779c1421795391ca601d76a15e09405212a7b8b3cba4badcecf4cc76cd774573331412d1f013134367c903e428ecd6b822666d6bc0cca63f221b4fa9e52d74
+  languageName: node
+  linkType: hard
+
+"@pixel-brewery/presenter-browser@npm:0.1.2":
+  version: 0.1.2
+  resolution: "@pixel-brewery/presenter-browser@npm:0.1.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fpresenter-browser%2F0.1.2%2F1cf2950a3e37b5467d755cf07fda2c760c500093"
+  dependencies:
+    "@pixel-brewery/presenter-core": "npm:0.1.2"
+  checksum: 10c0/e5df93cb47da627b7d69806b796b75bbd749650da312c7b73f2f535d0b2d5041e73287e279710e36f0fb8f4de7c4e970366580b1741df1b96a52af1c8ab44ee3
+  languageName: node
+  linkType: hard
+
+"@pixel-brewery/presenter-core@npm:0.1.2":
+  version: 0.1.2
+  resolution: "@pixel-brewery/presenter-core@npm:0.1.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fpresenter-core%2F0.1.2%2F6eecb2b87826ccc68585636b45f368f3b298cc74"
+  peerDependencies:
+    rxjs: ^7.8.0
+  checksum: 10c0/982c556532290f55aeacca19a15326577ce10b6ea7e68e7265b07bfeaa7bbb1a8bb8a89adaded40bfec4faf10b944d8e7e437e05bc93fc01c94435cd8edcb303
+  languageName: node
+  linkType: hard
+
 "@pixel-brewery/remote-browser@npm:0.2.0":
   version: 0.2.0
   resolution: "@pixel-brewery/remote-browser@npm:0.2.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fremote-browser%2F0.2.0%2F0bf776a67552d88426b8041273cd5a0054f252ce"
@@ -6161,6 +6193,7 @@ __metadata:
     "@angular/core": "npm:22.3.3"
     "@angular/platform-browser": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/frontend-core": "workspace:*"
     "@symphony/frontend-intl": "workspace:*"
@@ -6184,6 +6217,7 @@ __metadata:
     "@angular/platform-browser": "npm:22.3.3"
     "@angular/router": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/frontend-core": "workspace:*"
     "@symphony/frontend-intl": "workspace:*"
@@ -6205,6 +6239,7 @@ __metadata:
     "@angular/core": "npm:22.3.3"
     "@angular/platform-browser": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/domain-automation": "workspace:*"
     "@symphony/frontend-core": "workspace:*"
@@ -6245,6 +6280,7 @@ __metadata:
     "@pixel-brewery/mosaik-elements-foundation": "npm:0.1.260"
     "@pixel-brewery/ngpel-core": "npm:0.0.49"
     "@pixel-brewery/ngpel-ui": "npm:0.0.49"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/domain-ci": "workspace:*"
     "@symphony/domain-core": "workspace:*"
@@ -6277,6 +6313,7 @@ __metadata:
     "@angular/router": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
     "@pixel-brewery/mosaik-elements-foundation": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/configuration-delivery": "workspace:*"
     "@symphony/domain-ci": "workspace:*"
@@ -6311,6 +6348,7 @@ __metadata:
     "@angular/core": "npm:22.3.3"
     "@angular/platform-browser": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/domain-ci": "workspace:*"
     "@symphony/domain-execution": "workspace:*"
@@ -6333,6 +6371,7 @@ __metadata:
     "@angular/core": "npm:22.3.3"
     "@angular/platform-browser": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/frontend-core": "workspace:*"
     "@symphony/frontend-intl": "workspace:*"
@@ -6355,6 +6394,7 @@ __metadata:
     "@angular/platform-browser": "npm:22.3.3"
     "@angular/router": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/domain-ci": "workspace:*"
     "@symphony/domain-delivery": "workspace:*"
@@ -6386,6 +6426,7 @@ __metadata:
     "@angular/platform-browser": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
     "@pixel-brewery/mosaik-themes": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@pixel-brewery/remote-browser": "npm:0.2.0"
     "@pixel-brewery/remote-client": "npm:0.2.0"
     "@pixel-brewery/remote-protocol": "npm:0.2.0"
@@ -6409,6 +6450,7 @@ __metadata:
     "@angular/core": "npm:22.3.3"
     "@angular/platform-browser": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/domain-platform": "workspace:*"
     "@symphony/domain-workflow": "workspace:*"
@@ -6432,6 +6474,7 @@ __metadata:
     "@angular/platform-browser": "npm:22.3.3"
     "@angular/router": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/domain-skills": "workspace:*"
     "@symphony/domain-team": "workspace:*"
@@ -6456,6 +6499,7 @@ __metadata:
     "@angular/core": "npm:22.3.3"
     "@angular/platform-browser": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/domain-skills": "workspace:*"
     "@symphony/domain-team": "workspace:*"
@@ -6481,6 +6525,7 @@ __metadata:
     "@angular/platform-browser": "npm:22.3.3"
     "@angular/router": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/domain-ci": "workspace:*"
     "@symphony/domain-core": "workspace:*"
@@ -6519,6 +6564,7 @@ __metadata:
     "@angular/core": "npm:22.3.3"
     "@angular/platform-browser": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/domain-work": "workspace:*"
     "@symphony/domain-workflow": "workspace:*"
     "@symphony/frontend-core": "workspace:*"
@@ -6542,6 +6588,7 @@ __metadata:
     "@angular/router": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
     "@pixel-brewery/mosaik-elements-foundation": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/domain-skills": "workspace:*"
     "@symphony/domain-workspace": "workspace:*"
@@ -6565,6 +6612,7 @@ __metadata:
     "@angular/compiler": "npm:22.3.3"
     "@angular/core": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/frontend-core": "workspace:*"
     "@symphony/frontend-intl": "workspace:*"
     "@symphony/frontend-notification": "workspace:*"
@@ -6618,6 +6666,7 @@ __metadata:
     "@angular/router": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
     "@pixel-brewery/mosaik-elements-foundation": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/domain-core": "workspace:*"
     "@symphony/domain-execution": "workspace:*"
@@ -6660,6 +6709,7 @@ __metadata:
     "@angular/platform-browser": "npm:22.3.3"
     "@angular/router": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/frontend-core": "workspace:*"
     "@symphony/frontend-intl": "workspace:*"
     vitest: "npm:5.1.2"
@@ -6676,6 +6726,7 @@ __metadata:
     "@angular/platform-browser": "npm:22.3.3"
     "@angular/router": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/frontend-core": "workspace:*"
     "@symphony/frontend-ui": "workspace:*"
@@ -6718,6 +6769,7 @@ __metadata:
     "@angular/core": "npm:22.3.3"
     "@angular/platform-browser": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/frontend-core": "workspace:*"
     "@symphony/frontend-intl": "workspace:*"
     "@symphony/frontend-notification": "workspace:*"
@@ -6736,6 +6788,7 @@ __metadata:
     "@angular/platform-browser": "npm:22.3.3"
     "@angular/router": "npm:22.3.3"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.260"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/frontend-core": "workspace:*"
     "@symphony/frontend-quick-create": "workspace:*"
     "@symphony/frontend-ui": "workspace:*"
@@ -15769,6 +15822,8 @@ __metadata:
     "@pixel-brewery/mosaik-themes": "npm:0.1.260"
     "@pixel-brewery/ngpel-core": "npm:0.0.49"
     "@pixel-brewery/ngpel-ui": "npm:0.0.49"
+    "@pixel-brewery/presenter-angular": "npm:0.1.2"
+    "@pixel-brewery/presenter-core": "npm:0.1.2"
     "@pixel-brewery/remote-browser": "npm:0.2.0"
     "@pixel-brewery/remote-client": "npm:0.2.0"
     "@pixel-brewery/remote-core": "npm:0.2.0"

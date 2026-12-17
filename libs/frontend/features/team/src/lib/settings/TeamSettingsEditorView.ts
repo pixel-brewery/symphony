@@ -7,7 +7,7 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { TeamSettingsEditorViewPresenter } from './TeamSettingsEditorViewPresenter';
 import {
   AgentFigureComponent,
@@ -92,7 +92,7 @@ import { SettingNamePipe } from '../pipes/SettingNamePipe';
     ToggleSwitchComponent,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: TeamSettingsEditorViewPresenter }],
+  providers: [provideViewPresenter(TeamSettingsEditorViewPresenter)],
   templateUrl: './TeamSettingsEditorView.html',
   styleUrl: './TeamSettingsEditorView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

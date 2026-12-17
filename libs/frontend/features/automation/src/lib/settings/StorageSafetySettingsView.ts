@@ -1,7 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -43,7 +43,7 @@ import { StorageSafetySettingsViewPresenter } from './StorageSafetySettingsViewP
     StorageShareSummaryPipe,
     StorageSizePipe,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: StorageSafetySettingsViewPresenter }],
+  providers: [provideViewPresenter(StorageSafetySettingsViewPresenter)],
   templateUrl: './StorageSafetySettingsView.html',
   styleUrl: './StorageSafetySettingsView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

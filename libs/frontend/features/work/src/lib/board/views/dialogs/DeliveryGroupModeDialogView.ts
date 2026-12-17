@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   ButtonComponent,
@@ -12,7 +13,6 @@ import {
   RadioGroupComponent,
   TextComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { DeliveryGroupModeDialogViewPresenter } from '../../view-presenters/DeliveryGroupModeDialogViewPresenter';
 
 // #endregion
@@ -30,7 +30,7 @@ import { DeliveryGroupModeDialogViewPresenter } from '../../view-presenters/Deli
     RadioGroupComponent,
     TextComponent,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: DeliveryGroupModeDialogViewPresenter }],
+  providers: [provideViewPresenter(DeliveryGroupModeDialogViewPresenter)],
   templateUrl: './DeliveryGroupModeDialogView.html',
   styleUrl: './DeliveryGroupModeDialogView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

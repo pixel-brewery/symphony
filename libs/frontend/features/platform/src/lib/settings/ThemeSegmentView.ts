@@ -1,12 +1,12 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   SegmentComponent,
   SegmentItemComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { AppearanceSettingsViewPresenter } from './AppearanceSettingsViewPresenter';
 import { translateLabel } from '@symphony/frontend-intl/labels';
 
@@ -21,7 +21,7 @@ import { translateLabel } from '@symphony/frontend-intl/labels';
   selector: 'symphony-theme-segment',
   host: { class: 'flex flex-none items-center' },
   imports: [TranslateDirective, SegmentComponent, SegmentItemComponent],
-  providers: [{ provide: VIEW_PRESENTER, useClass: AppearanceSettingsViewPresenter }],
+  providers: [provideViewPresenter(AppearanceSettingsViewPresenter)],
   templateUrl: './ThemeSegmentView.html',
   styleUrl: './ThemeSegmentView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

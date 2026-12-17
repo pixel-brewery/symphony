@@ -254,7 +254,7 @@
                 test-id="task-edit-cancel"
                 [label]="tr('loc.symphony.cancel.editing.d07a5a')"
                 [appearance]="'plain'"
-                [command]="{ click: presenter.cancelContentEditingCommand }"
+                [presenterCommand]="{ click: presenter.cancelContentEditingCommand }"
               />
               <mosaik-button
                 test-id="issue-save"
@@ -1087,7 +1087,7 @@
                 [variant]="'primary'"
                 [isBusy]="presenter.isCommenting()"
                 [disabled]="presenter.isHydrating() || !presenter.commentDraft().trim() || presenter.isCommenting()"
-                [command]="{ click: presenter.publishCommentCommand }"
+                [presenterCommand]="{ click: presenter.publishCommentCommand }"
               />
             </mosaik-textbox>
           </section>

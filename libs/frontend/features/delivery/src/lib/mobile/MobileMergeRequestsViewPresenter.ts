@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { ViewPresenter, Command } from '@symphony/frontend-core/mobile';
+import { ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { MobileCompanionStore } from '@symphony/frontend-feature-mobile/browser';
 
 // #endregion
@@ -50,10 +50,10 @@ export class MobileMergeRequestsViewPresenter extends ViewPresenter {
     );
   });
 
-  private readonly _updateQueryCommand: Command<unknown> = new Command(
+  private readonly _updateQueryCommand: Command<unknown> = command(
     (detail) => void this.onExecuteUpdateQueryCommand(detail),
   );
-  private readonly _clearQueryCommand: Command<void> = new Command(
+  private readonly _clearQueryCommand: Command<void> = command(
     () => void this.onExecuteClearQueryCommand(),
   );
   // #endregion

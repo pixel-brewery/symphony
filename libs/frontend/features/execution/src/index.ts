@@ -16,6 +16,7 @@ export { EXECUTION_SYNCHRONIZATION } from './lib/ports/ExecutionSynchronizationT
 export type { IExecutionClient } from './lib/ports/IExecutionClient';
 export { EXECUTION_CLIENT } from './lib/ports/ExecutionClientToken';
 export type { ExecutionRequestMethod } from './lib/ports/ExecutionRequestMethod';
+export { ExecutionDrawer } from './lib/services/ExecutionDrawer';
 export { ExecutionDrawerView } from './lib/views/drawers/ExecutionDrawerView';
 export type { IExecutionDrawerData } from './lib/views/drawers/IExecutionDrawerData';
 export { ExecutionDrawerViewPresenter } from './lib/view-presenters/ExecutionDrawerViewPresenter';

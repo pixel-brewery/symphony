@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   AnchorComponent,
@@ -35,7 +36,6 @@ import {
   InitialsPipe,
   MarkdownComponent,
 } from '@symphony/frontend-ui';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { ExecutionDrawerViewPresenter } from '../../view-presenters/ExecutionDrawerViewPresenter';
 
 // #endregion
@@ -75,7 +75,7 @@ import { ExecutionDrawerViewPresenter } from '../../view-presenters/ExecutionDra
     TimelineMarkerComponent,
     TextComponent,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: ExecutionDrawerViewPresenter }],
+  providers: [provideViewPresenter(ExecutionDrawerViewPresenter)],
   templateUrl: './ExecutionDrawerView.html',
   styleUrl: './ExecutionDrawerView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

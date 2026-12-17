@@ -1,8 +1,8 @@
 // #region Imports
 
 import { inject, Injectable, signal } from '@angular/core';
+import { Hydratable, ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { DIALOG_REF, DIALOG_REF_DATA } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
 import type { ApplicationSettingsDto } from '@symphony/ipc-contracts-composition';
 import { WorkspaceAvatarPicker } from '../appearance/WorkspaceAvatarPicker';
 import { WORKSPACE_CONFIGURATION } from '../ports/WorkspaceConfigurationToken';
@@ -69,13 +69,13 @@ export class WorkspaceSettingsEditorViewPresenter extends Hydratable(ViewPresent
    * @public
    * @readonly
    */
-  public readonly closeCommand = new Command<void>(() => this._sheet.close());
+  public readonly closeCommand = command<void>(() => this._sheet.close());
   /** Edits the draft icon and color without writing settings. @public @readonly */
-  public readonly chooseAvatarCommand = new Command<void>(() => {
+  public readonly chooseAvatarCommand = command<void>(() => {
     void this.chooseAvatar();
   });
   /** Refreshes the legacy monogram preview while editing its short code. @public @readonly */
-  public readonly setShortCodeCommand = new Command<string>((shortCode) => {
+  public readonly setShortCodeCommand = command<string>((shortCode) => {
     this.workspace = { ...this.workspace, shortCode };
   });
   /**
@@ -84,7 +84,7 @@ export class WorkspaceSettingsEditorViewPresenter extends Hydratable(ViewPresent
    * @public
    * @readonly
    */
-  public readonly saveCommand = new Command<void>(() => {
+  public readonly saveCommand = command<void>(() => {
     void this.save();
   });
 

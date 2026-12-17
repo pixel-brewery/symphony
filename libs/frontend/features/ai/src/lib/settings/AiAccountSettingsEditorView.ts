@@ -1,6 +1,7 @@
 // #region Imports
 
 import { NgTemplateOutlet } from '@angular/common';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -27,7 +28,6 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { SettingsConditionalComponent, SettingsRowComponent } from '@symphony/frontend-setting';
 import {
   AiAccountStatusPipe,
@@ -69,7 +69,7 @@ import { AiAccountSettingsEditorViewPresenter } from './AiAccountSettingsEditorV
     TextComponent,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: AiAccountSettingsEditorViewPresenter }],
+  providers: [provideViewPresenter(AiAccountSettingsEditorViewPresenter)],
   templateUrl: './AiAccountSettingsEditorView.html',
   styleUrl: './AiAccountSettingsEditorView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

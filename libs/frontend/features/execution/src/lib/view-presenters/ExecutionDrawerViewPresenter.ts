@@ -1,17 +1,13 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import {
   DRAWER_REF,
   DRAWER_REF_DATA,
   type IDrawerRef,
 } from '@pixel-brewery/mosaik-elements-angular';
-import {
-  Hydratable,
-  resolveImplementationBranchUrl,
-  ViewPresenter,
-  Command,
-} from '@symphony/frontend-core';
+import { resolveImplementationBranchUrl } from '@symphony/frontend-core';
 import { projectAgentActivity } from '@symphony/domain-execution';
 import type { IExecutionDrawerData } from '../views/drawers/IExecutionDrawerData';
 import { ExecutionStore } from '../state/ExecutionStore';
@@ -94,7 +90,7 @@ export class ExecutionDrawerViewPresenter extends Hydratable(ViewPresenter) {
     return state === 'queued' || state === 'running' || state === 'waiting';
   });
 
-  private readonly _closeCommand: Command<void> = new Command(
+  private readonly _closeCommand: Command<void> = command<void>(
     () => void this.onExecuteCloseCommand(),
   );
   // #endregion

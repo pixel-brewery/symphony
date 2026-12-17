@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
+import { VIEW_PRESENTER, View } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -14,7 +15,6 @@ import {
   ToggleSwitchComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import {
   SettingsConditionalComponent,
   SettingsGroupComponent,

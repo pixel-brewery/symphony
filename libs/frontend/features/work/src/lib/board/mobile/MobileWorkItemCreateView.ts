@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { VIEW_PRESENTER, View } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -25,7 +26,6 @@ import {
   SegmentItemComponent,
   TextBoxComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core/mobile';
 import { AiDirective } from '@symphony/frontend-ui/mobile';
 import { MobileWorkItemCreateViewPresenter } from './MobileWorkItemCreateViewPresenter';
 

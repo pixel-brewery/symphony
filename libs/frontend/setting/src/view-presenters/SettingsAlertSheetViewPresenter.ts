@@ -1,13 +1,13 @@
 // #region Imports
 
 import { inject, Injectable } from '@angular/core';
+import { ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import {
   Cancel,
   DIALOG_REF,
   DIALOG_REF_DATA,
   type IDialogRef,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, ViewPresenter } from '@symphony/frontend-core';
 import type { ISettingsAlert } from '../alerts/ISettingsAlert';
 
 // #endregion
@@ -37,9 +37,7 @@ export class SettingsAlertSheetViewPresenter extends ViewPresenter {
    * @public
    * @readonly
    */
-  public readonly confirmCommand = new Command<void>(() =>
-    this._sheet.close(Cancel.positive(true)),
-  );
+  public readonly confirmCommand = command<void>(() => this._sheet.close(Cancel.positive(true)));
 
   /**
    * Answers with the secondary button.
@@ -47,7 +45,7 @@ export class SettingsAlertSheetViewPresenter extends ViewPresenter {
    * @public
    * @readonly
    */
-  public readonly cancelCommand = new Command<void>(() => this._sheet.close(Cancel.negative()));
+  public readonly cancelCommand = command<void>(() => this._sheet.close(Cancel.negative()));
 
   // #endregion
 }

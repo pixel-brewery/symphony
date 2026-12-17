@@ -116,8 +116,8 @@ a green `yarn typecheck`.
    renamed to match their export.
 4. **File conventions** - done. Import regions, class regions, TSDoc, `any` and arrow-method
    removal.
-5. **Renderer** - done. `Command`, `AsyncCommand`, and `CommandDirective` live in
-   `libs/frontend/core/src/commands/`, and `MenuBarViewPresenter` remains the reference
+5. **Renderer** - done. `command`, `asyncCommand`, and `CommandDirective` come from the shared
+   `@pixel-brewery/presenter-angular` package, and `MenuBarViewPresenter` remains the reference
    implementation verified by `apps/renderer-e2e/src/menu-bar.spec.ts`. The final 404 public
    presenter methods across 22 files were migrated with the AST-driven presenter codemod.
 6. **Tests** - done. AAA markers across all spec files, with fused `expect(fn(x))` assertions

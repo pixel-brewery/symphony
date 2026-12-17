@@ -2,7 +2,10 @@
 
 import { DOCUMENT } from '@angular/common';
 import { ApplicationRef, Inject, inject, Injectable } from '@angular/core';
-import { DialogService, type IDialogRef } from '@pixel-brewery/mosaik-elements-angular';
+import {
+  DialogService,
+  type IDialogRef,
+} from '@pixel-brewery/mosaik-elements-angular/cdk/overlays';
 import type { WorkspaceSettingsSection } from '../models/WorkspaceSettingsSection';
 import { SETTINGS_SHEET_WIDTH } from '../sheets/SettingsSheetWidth';
 import { showSettingsSheet } from '../sheets/showSettingsSheet';

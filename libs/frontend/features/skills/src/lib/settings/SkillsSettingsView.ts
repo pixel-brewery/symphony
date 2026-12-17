@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   AvatarComponent,
@@ -12,7 +13,6 @@ import {
   TooltipDirective,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { BooleanVariantPipe, PseudoLinkDirective } from '@symphony/frontend-ui';
 import { AddedLineCountPipe } from '../pipes/AddedLineCountPipe';
 import { SkillFlowOptionLabelsPipe } from '../pipes/SkillFlowOptionLabelsPipe';
@@ -46,7 +46,7 @@ import { SkillsSettingsViewPresenter } from './SkillsSettingsViewPresenter';
     TooltipDirective,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: SkillsSettingsViewPresenter }],
+  providers: [provideViewPresenter(SkillsSettingsViewPresenter)],
   templateUrl: './SkillsSettingsView.html',
   styleUrl: './SkillsSettingsView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

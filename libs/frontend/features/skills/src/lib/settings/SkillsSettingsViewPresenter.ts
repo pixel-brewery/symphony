@@ -1,8 +1,8 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import type { SkillFlowRole } from '@symphony/domain-skills';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
 import { SettingsEditorService } from '@symphony/frontend-setting';
 import type { BuiltinSkillDto } from '@symphony/ipc-contracts-skills';
 import { SkillStore } from '../catalog/SkillStore';
@@ -74,23 +74,22 @@ export class SkillsSettingsViewPresenter extends Hydratable(ViewPresenter) {
    */
   public readonly configurationBusy = this._store.configurationBusy;
 
-  private readonly _editInstructionsCommand: Command<BuiltinSkillDto['role']> = new Command(
-    (role) =>
-      this.openEditor<ISkillRoleInstructionsEditorRequest>({
-        kind: 'skill-role-instructions',
-        role,
-      }),
+  private readonly _editInstructionsCommand: Command<BuiltinSkillDto['role']> = command((role) =>
+    this.openEditor<ISkillRoleInstructionsEditorRequest>({
+      kind: 'skill-role-instructions',
+      role,
+    }),
   );
 
-  private readonly _openSkillCommand: Command<string> = new Command((skillId) =>
+  private readonly _openSkillCommand: Command<string> = command((skillId) =>
     this.openEditor<ISkillEditorRequest>({ kind: 'skill-editor', mode: 'edit', skillId }),
   );
 
-  private readonly _addSkillCommand: Command<SkillFlowRole> = new Command((role) =>
+  private readonly _addSkillCommand: Command<SkillFlowRole> = command((role) =>
     this.openEditor<ISkillCatalogEditorRequest>({ kind: 'skill-catalog', role }),
   );
 
-  private readonly _deactivateSkillCommand: Command<string> = new Command(
+  private readonly _deactivateSkillCommand: Command<string> = command(
     (skillId) => void this._store.deactivateSkill(skillId),
   );
 

@@ -1,8 +1,8 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { TranslateDirective, ToggleSwitchComponent } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { ArcadeEnabledToggleViewPresenter } from './ArcadeEnabledToggleViewPresenter';
 
 // #endregion
@@ -16,7 +16,7 @@ import { ArcadeEnabledToggleViewPresenter } from './ArcadeEnabledToggleViewPrese
   selector: 'symphony-arcade-enabled-toggle',
   host: { class: 'flex flex-none items-center' },
   imports: [TranslateDirective, ToggleSwitchComponent],
-  providers: [{ provide: VIEW_PRESENTER, useClass: ArcadeEnabledToggleViewPresenter }],
+  providers: [provideViewPresenter(ArcadeEnabledToggleViewPresenter)],
   templateUrl: './ArcadeEnabledToggleView.html',
   styleUrl: './ArcadeEnabledToggleView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

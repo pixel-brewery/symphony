@@ -9,7 +9,7 @@ import {
   Injectable,
   untracked,
 } from '@angular/core';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import {
   mosaikEventText,
   mosaikEventValue,
@@ -112,17 +112,15 @@ export class CiSettingsViewPresenter extends Hydratable(ViewPresenter) {
 
   private readonly _localCiStorage = computed(() => this.resolveLocalCiStorage());
 
-  private readonly _updateLocalCiResourcePresetCommand: Command<unknown> = new Command(
+  private readonly _updateLocalCiResourcePresetCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateLocalCiResourcePresetCommand(event),
   );
 
   private readonly _updateLocalCiCustomResourceCommand: Command<
     readonly [resource: LocalCiResourceKey, event: unknown]
-  > = new Command(
-    (parameters) => void this.onExecuteUpdateLocalCiCustomResourceCommand(...parameters),
-  );
+  > = command((parameters) => void this.onExecuteUpdateLocalCiCustomResourceCommand(...parameters));
 
-  private readonly _updateLocalCiStorageLimitCommand: Command<unknown> = new Command(
+  private readonly _updateLocalCiStorageLimitCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateLocalCiStorageLimitCommand(event),
   );
 
@@ -142,11 +140,11 @@ export class CiSettingsViewPresenter extends Hydratable(ViewPresenter) {
     () => (preset: LocalCiResourcePresetName) => this.resolveLocalCiPreset(preset),
   );
 
-  private readonly _saveLocalCiCommand: Command<void> = new Command(
+  private readonly _saveLocalCiCommand: Command<void> = command(
     () => void this.onExecuteSaveLocalCiCommand(),
   );
 
-  private readonly _commitSetupScriptCommand: Command<string> = new Command(
+  private readonly _commitSetupScriptCommand: Command<string> = command(
     (repositoryBindingId) => void this.onExecuteCommitSetupScriptCommand(repositoryBindingId),
   );
 
@@ -156,7 +154,7 @@ export class CiSettingsViewPresenter extends Hydratable(ViewPresenter) {
 
   private readonly _updateWorkspaceLocalCiCommand: Command<
     readonly [workspaceId: string, enabled: boolean]
-  > = new Command((parameters) => void this.onExecuteUpdateWorkspaceLocalCiCommand(...parameters));
+  > = command((parameters) => void this.onExecuteUpdateWorkspaceLocalCiCommand(...parameters));
 
   private readonly _runnerImageSelection = computed(
     () => (workspaceId: string) => this.resolveRunnerImageSelection(workspaceId),
@@ -172,9 +170,9 @@ export class CiSettingsViewPresenter extends Hydratable(ViewPresenter) {
 
   private readonly _selectRunnerImageCommand: Command<
     readonly [workspaceId: string, releaseTag: unknown]
-  > = new Command((parameters) => void this.onExecuteSelectRunnerImageCommand(...parameters));
+  > = command((parameters) => void this.onExecuteSelectRunnerImageCommand(...parameters));
 
-  private readonly _refreshRunnerImagesCommand: Command<void> = new Command(
+  private readonly _refreshRunnerImagesCommand: Command<void> = command(
     () => void this.onExecuteRefreshRunnerImagesCommand(),
   );
 
@@ -184,27 +182,27 @@ export class CiSettingsViewPresenter extends Hydratable(ViewPresenter) {
     this.resolveAbandonedLocalCiInstances(),
   );
 
-  private readonly _refreshLocalCiInstancesCommand: Command<void> = new Command(
+  private readonly _refreshLocalCiInstancesCommand: Command<void> = command(
     () => void this.onExecuteRefreshLocalCiInstancesCommand(),
   );
 
-  private readonly _confirmRemoveLocalCiInstanceCommand: Command<string> = new Command(
+  private readonly _confirmRemoveLocalCiInstanceCommand: Command<string> = command(
     (name) => void this.onExecuteConfirmRemoveLocalCiInstanceCommand(name),
   );
 
-  private readonly _updateLocalCiReuseCommand: Command<boolean> = new Command(
+  private readonly _updateLocalCiReuseCommand: Command<boolean> = command(
     (enabled) => void this.onExecuteUpdateLocalCiReuseCommand(enabled),
   );
 
   private readonly _updateSetupScriptCommand: Command<
     readonly [repositoryBindingId: string, event: unknown]
-  > = new Command((parameters) => void this.onExecuteUpdateSetupScriptCommand(...parameters));
+  > = command((parameters) => void this.onExecuteUpdateSetupScriptCommand(...parameters));
 
   private readonly _setupScript = computed(
     () => (repositoryBindingId: string) => this.resolveSetupScript(repositoryBindingId),
   );
 
-  private readonly _confirmClearLocalCiDataCommand: Command<void> = new Command(
+  private readonly _confirmClearLocalCiDataCommand: Command<void> = command(
     () => void this.onExecuteConfirmClearLocalCiDataCommand(),
   );
   // #endregion

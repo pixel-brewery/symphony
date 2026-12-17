@@ -1,6 +1,7 @@
 // #region Imports
 
 import { DOCUMENT } from '@angular/common';
+import { CommandDirective, command, type Command } from '@pixel-brewery/presenter-angular';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -28,7 +29,6 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, CommandDirective } from '@symphony/frontend-core';
 import { ArcadeGodModeStore } from '../../../god-mode/ArcadeGodModeStore';
 import { ArcadeLeaderboardStore } from '../../../leaderboard/ArcadeLeaderboardStore';
 import { ArcadeCanvasController } from '../../shared/browser/ArcadeCanvasController';
@@ -162,7 +162,7 @@ export class CaliforniaGamesView {
   /** Returns to the Arcade catalog. @public */
   public readonly backArcadeCommand: Command<void>;
   /** Restarts the original opening sequence for the configured number of players. @public */
-  public readonly newGameCommand = new Command(() => {
+  public readonly newGameCommand = command<void>(() => {
     this._audio.reset();
     this._game.startNewGame({ players: this.players() });
     this._recordedResultId = this._game.snapshot.resultId;
@@ -172,19 +172,19 @@ export class CaliforniaGamesView {
     this.focusScreen();
   });
   /** Switches between the documented one- and two-player Lynx configurations. @public */
-  public readonly togglePlayersCommand = new Command(() => {
+  public readonly togglePlayersCommand = command<void>(() => {
     this.players.update((players) => (players === 1 ? 2 : 1));
     this.newGameCommand.execute();
   });
   /** Opens the controls without advancing the cartridge. @public */
-  public readonly instructionsCommand = new Command(() => {
+  public readonly instructionsCommand = command<void>(() => {
     this._resumeAfterInstructions = this.state().status === 'running';
     if (this._resumeAfterInstructions) this._game.togglePause();
     this.instructionsVisible.set(true);
     this.projectSnapshot();
   });
   /** Closes the controls and returns to the preserved cartridge phase. @public */
-  public readonly closeInstructionsCommand = new Command(() => {
+  public readonly closeInstructionsCommand = command<void>(() => {
     this.instructionsVisible.set(false);
     if (this._resumeAfterInstructions && this.state().status === 'paused') this._game.togglePause();
     this._resumeAfterInstructions = false;
@@ -192,18 +192,18 @@ export class CaliforniaGamesView {
     this.focusScreen();
   });
   /** Toggles the original Pause key behavior. @public */
-  public readonly pauseCommand = new Command(() => {
+  public readonly pauseCommand = command<void>(() => {
     this._game.pressPause();
     this.projectSnapshot();
   });
   /** Advances only while the original playfield is visible. @public */
-  public readonly advanceFrameCommand = new Command<number>((elapsed) => {
+  public readonly advanceFrameCommand = command<number>((elapsed) => {
     if (this.instructionsVisible()) return;
     this._game.update(elapsed);
     this.projectSnapshot();
   });
   /** Routes one local player's Lynx control into the deterministic simulation. @public */
-  public readonly inputCommand = new Command<{
+  public readonly inputCommand = command<{
     control: CaliforniaGamesControl;
     active: boolean;
   }>((value) => {
@@ -211,19 +211,21 @@ export class CaliforniaGamesView {
     this._game.setInput(player === '1' ? 1 : 2, input, value.active);
   });
   /** Releases all held Lynx switches after focus loss or navigation. @public */
-  public readonly releaseInputsCommand = new Command(() => {
+  public readonly releaseInputsCommand = command<void>(() => {
     this._reroutedKeys.clear();
     this._game.releaseInputs();
   });
   /** Pauses without applying an option-button chord when application focus is lost. @public */
-  public readonly focusLostCommand = new Command(() => {
+  public readonly focusLostCommand = command<void>(() => {
     if (this.state().status === 'running') this._game.togglePause();
     this.projectSnapshot();
   });
   /** Toggles sound without changing any game timing. @public */
-  public readonly toggleSoundCommand = new Command(() => this.soundMuted.update((muted) => !muted));
+  public readonly toggleSoundCommand = command<void>(() =>
+    this.soundMuted.update((muted) => !muted),
+  );
   /** Records that the browser could not construct the playfield. @public */
-  public readonly screenUnavailableCommand = new Command(() => this.screenAvailable.set(false));
+  public readonly screenUnavailableCommand = command<void>(() => this.screenAvailable.set(false));
 
   // #endregion
 
@@ -241,7 +243,7 @@ export class CaliforniaGamesView {
     this._leaderboard = leaderboard;
     this._document.addEventListener('keydown', this._keyDownListener, true);
     this._document.addEventListener('keyup', this._keyUpListener, true);
-    this.backArcadeCommand = new Command(() => {
+    this.backArcadeCommand = command<void>(() => {
       if (this._game.snapshot.status === 'running') this._game.togglePause();
       void router.navigate(['/main/arcade']);
     });

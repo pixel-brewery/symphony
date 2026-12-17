@@ -1,8 +1,8 @@
 // #region Imports
 
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { DIALOG_REF, DIALOG_REF_DATA } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, ViewPresenter } from '@symphony/frontend-core';
 import { mosaikEventText } from '@symphony/frontend-setting';
 import { deliveryFlowStepOf } from '@symphony/frontend-ui';
 import { SkillStore } from '../catalog/SkillStore';
@@ -73,19 +73,19 @@ export class SkillRoleInstructionsEditorViewPresenter extends ViewPresenter {
    */
   public readonly busy = signal(false);
 
-  private readonly _updateAdditionsCommand: Command<unknown> = new Command((event) =>
+  private readonly _updateAdditionsCommand: Command<unknown> = command((event) =>
     this.additions.set(mosaikEventText(event) ?? ''),
   );
 
-  private readonly _saveCommand: Command<void> = new Command(
+  private readonly _saveCommand: Command<void> = command<void>(
     () => void this.onExecuteSaveCommand(this.additions()),
   );
 
-  private readonly _resetCommand: Command<void> = new Command(
+  private readonly _resetCommand: Command<void> = command<void>(
     () => void this.onExecuteSaveCommand(''),
   );
 
-  private readonly _closeCommand: Command<void> = new Command(() => this._dialogRef.close());
+  private readonly _closeCommand: Command<void> = command<void>(() => this._dialogRef.close());
 
   // #endregion
 

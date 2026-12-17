@@ -1,7 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { SettingsAlertService } from '@symphony/frontend-setting';
 import type { RuntimeHealthDto } from '@symphony/ipc-contracts-platform';
 import type { IRuntimeDependencyView } from '../models/IRuntimeDependencyView';
@@ -47,13 +47,13 @@ export class DeveloperToolsSettingsViewPresenter extends Hydratable(ViewPresente
     ];
   });
 
-  private readonly _refreshRuntimeHealthCommand: Command<void> = new Command(
+  private readonly _refreshRuntimeHealthCommand: Command<void> = command(
     () => void this.onExecuteRefreshRuntimeHealthCommand(),
   );
 
   private readonly _confirmInstallRuntimeDependencyCommand: Command<
     readonly [item: IRuntimeDependencyView, label: string]
-  > = new Command(
+  > = command(
     (parameters) => void this.onExecuteConfirmInstallRuntimeDependencyCommand(...parameters),
   );
 

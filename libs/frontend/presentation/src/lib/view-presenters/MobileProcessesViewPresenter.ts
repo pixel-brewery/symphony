@@ -1,8 +1,8 @@
 // #region Imports
 
 import { computed, inject, Injectable } from '@angular/core';
+import { ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { ActivatedRoute } from '@angular/router';
-import { ViewPresenter, Command } from '@symphony/frontend-core/mobile';
 import { MobileCompanionStore } from '@symphony/frontend-feature-mobile/browser';
 import type { MobileExecution, MobileQueueEntry } from '@symphony/mobile-contracts';
 
@@ -16,12 +16,12 @@ export class MobileProcessesViewPresenter extends ViewPresenter {
   private readonly _route = inject(ActivatedRoute);
 
   /**
-   * The loading.
+   * Whether the mobile companion store is loading.
    *
    * @public
    * @readonly
    */
-  public readonly loading = this._store.loading;
+  public readonly storeLoading = this._store.loading;
 
   /**
    * The highlighted execution ID.
@@ -61,10 +61,10 @@ export class MobileProcessesViewPresenter extends ViewPresenter {
     () => this._store.snapshot()?.executionQueue ?? [],
   );
 
-  private readonly _removeFromQueueCommand: Command<MobileQueueEntry> = new Command(
+  private readonly _removeFromQueueCommand: Command<MobileQueueEntry> = command(
     (entry) => void this.onExecuteRemoveFromQueueCommand(entry),
   );
-  private readonly _cancelCommand: Command<MobileExecution> = new Command(
+  private readonly _cancelCommand: Command<MobileExecution> = command(
     (execution) => void this.onExecuteCancelCommand(execution),
   );
   // #endregion

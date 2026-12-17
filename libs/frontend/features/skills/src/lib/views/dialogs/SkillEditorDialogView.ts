@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   BadgeComponent,
@@ -19,7 +20,6 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { SkillEditorDialogViewPresenter } from '../../view-presenters/SkillEditorDialogViewPresenter';
 
 // #endregion
@@ -50,7 +50,7 @@ import { SkillEditorDialogViewPresenter } from '../../view-presenters/SkillEdito
     TextComponent,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: SkillEditorDialogViewPresenter }],
+  providers: [provideViewPresenter(SkillEditorDialogViewPresenter)],
   templateUrl: './SkillEditorDialogView.html',
   styleUrl: './SkillEditorDialogView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

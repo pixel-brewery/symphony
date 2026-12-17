@@ -1,7 +1,7 @@
 // #region Imports
 
 import { DestroyRef, Inject, inject, Injectable, type Signal } from '@angular/core';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { createImmediateSetting, SettingsAlertService } from '@symphony/frontend-setting';
 import type { MobileAccessStatus, MobilePairingChallenge } from '@symphony/mobile-contracts';
 import { MobileAccessStore } from '../state/MobileAccessStore';
@@ -19,19 +19,19 @@ export class MobileSettingsCardViewPresenter extends Hydratable(ViewPresenter) {
   // #region Fields
 
   private readonly _alerts: SettingsAlertService;
-  private readonly _toggleMobileAccessCommand: Command<boolean> = new Command(
+  private readonly _toggleMobileAccessCommand: Command<boolean> = command(
     (enabled) => void this.onExecuteToggleMobileAccessCommand(enabled),
   );
-  private readonly _createMobilePairingCommand: Command<void> = new Command(
+  private readonly _createMobilePairingCommand: Command<void> = command(
     () => void this.onExecuteCreateMobilePairingCommand(),
   );
   private readonly _decideMobilePairingCommand: Command<
     readonly [pairingId: string, approved: boolean]
-  > = new Command((parameters) => void this.onExecuteDecideMobilePairingCommand(...parameters));
-  private readonly _revokeMobileDeviceCommand: Command<string> = new Command(
+  > = command((parameters) => void this.onExecuteDecideMobilePairingCommand(...parameters));
+  private readonly _revokeMobileDeviceCommand: Command<string> = command(
     (deviceId) => void this.onExecuteRevokeMobileDeviceCommand(deviceId),
   );
-  private readonly _revokeAllMobileDevicesCommand: Command<void> = new Command(
+  private readonly _revokeAllMobileDevicesCommand: Command<void> = command(
     () => void this.onExecuteRevokeAllMobileDevicesCommand(),
   );
 

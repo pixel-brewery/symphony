@@ -1,9 +1,9 @@
 // #region Imports
 
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { DIALOG_REF, DIALOG_REF_DATA } from '@pixel-brewery/mosaik-elements-angular';
 import type { SkillFlowRole } from '@symphony/domain-skills';
-import { Hydratable, ViewPresenter, Command } from '@symphony/frontend-core';
 import { skillFlowOptions, skillFlowRoleFromEvent } from './skillFlowPresentation';
 import { SkillStore } from '../catalog/SkillStore';
 import type { ISkillCatalogEditorRequest } from '../settings/ISkillCatalogEditorRequest';
@@ -61,7 +61,7 @@ export class SkillCatalogDialogViewPresenter extends Hydratable(ViewPresenter) {
     });
   });
 
-  private readonly _searchCommand: Command<unknown> = new Command(
+  private readonly _searchCommand: Command<unknown> = command(
     (event) => void this.onExecuteSearchCommand(event),
   );
   private readonly _selectedRole = computed(
@@ -69,15 +69,15 @@ export class SkillCatalogDialogViewPresenter extends Hydratable(ViewPresenter) {
   );
 
   private readonly _selectRoleCommand: Command<readonly [skillId: string, event: unknown]> =
-    new Command((parameters) => void this.onExecuteSelectRoleCommand(...parameters));
+    command((parameters) => void this.onExecuteSelectRoleCommand(...parameters));
   private readonly _replacementName = computed(
     () => (skillId: string) => this.resolveReplacementName(skillId),
   );
 
-  private readonly _activateCommand: Command<string> = new Command(
+  private readonly _activateCommand: Command<string> = command(
     (skillId) => void this.onExecuteActivateCommand(skillId),
   );
-  private readonly _closeCommand: Command<void> = new Command(
+  private readonly _closeCommand: Command<void> = command<void>(
     () => void this.onExecuteCloseCommand(),
   );
   // #endregion

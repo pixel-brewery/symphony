@@ -1,6 +1,7 @@
 // #region Imports
 
 import { LowerCasePipe } from '@angular/common';
+import { CommandDirective } from '@pixel-brewery/presenter-angular';
 import { ApplicationDecimalPipe as DecimalPipe } from '@symphony/frontend-intl';
 import {
   afterNextRender,
@@ -29,7 +30,6 @@ import {
   TooltipDirective,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { CommandDirective } from '@symphony/frontend-core';
 import { NotificationIconPipe } from '@symphony/frontend-notification';
 import { AgentAvatarSourcePipe, RelativeTimePipe } from '@symphony/frontend-ui';
 import { UpdateActionLabelPipe } from '@symphony/frontend-update';

@@ -4,6 +4,7 @@ import {
   ApplicationDatePipe as DatePipe,
   ApplicationDecimalPipe as DecimalPipe,
 } from '@symphony/frontend-intl';
+import { VIEW_PRESENTER, View } from '@pixel-brewery/presenter-angular';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
@@ -25,7 +26,7 @@ import {
   TooltipDirective,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER, WindowToolbarDirective } from '@symphony/frontend-core';
+import { WindowToolbarDirective } from '@symphony/frontend-core';
 import { RelativeTimePipe } from '@symphony/frontend-ui';
 import { ChangeVariantPipe } from '../pipes/ChangeVariantPipe';
 import { ExternalServiceIncidentImpactPipe } from '../pipes/ExternalServiceIncidentImpactPipe';

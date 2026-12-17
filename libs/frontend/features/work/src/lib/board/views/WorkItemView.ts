@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ApplicationDatePipe as DatePipe } from '@symphony/frontend-intl';
+import { CommandDirective, View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormField } from '@angular/forms/signals';
 import {
@@ -49,13 +50,7 @@ import {
   TooltipDirective,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import {
-  CommandDirective,
-  PaneSizeDirective,
-  View,
-  VIEW_PRESENTER,
-  WindowToolbarDirective,
-} from '@symphony/frontend-core';
+import { PaneSizeDirective, WindowToolbarDirective } from '@symphony/frontend-core';
 import {
   AiDirective,
   BooleanIconPipe,
@@ -151,7 +146,7 @@ import { WorkItemViewPresenter } from '../view-presenters/WorkItemViewPresenter'
     WorkItemCheckStatusLabelPipe,
     WorkItemFieldsComponent,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: WorkItemViewPresenter }],
+  providers: [provideViewPresenter(WorkItemViewPresenter)],
   templateUrl: './WorkItemView.html',
   styleUrl: './WorkItemView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

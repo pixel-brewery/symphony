@@ -196,7 +196,7 @@
               [appearance]="'plain'"
               [isBusy]="presenter.store.availableAiModelsBusy()"
               [disabled]="presenter.store.availableAiModelsBusy() || presenter.store.configurationBusy()"
-              (click)="presenter.refreshAiConfigurationCommand.execute()"
+              (click)="presenter.refreshAiConfigurationCommand.execute(undefined)"
             />
           </div>
           } @if (presenter.aiEffortChoices().length) {

@@ -8,8 +8,8 @@ import {
   Injectable,
   signal,
 } from '@angular/core';
+import { Hydratable, ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { DIALOG_REF, DIALOG_REF_DATA } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
 import {
   createTrackedSettingsDraft,
   mosaikEventText,
@@ -71,27 +71,27 @@ export class FeedbackSettingsEditorViewPresenter extends Hydratable(ViewPresente
     (event: unknown): string =>
       mosaikEventText(event) ?? '';
   /** Selects only a GitHub Project offered by this workspace. @public @readonly */
-  public readonly updateTeamsTargetSourceCommand = new Command<unknown>((event) =>
+  public readonly updateTeamsTargetSourceCommand = command<unknown>((event) =>
     this.onExecuteUpdateTeamsTargetSourceCommand(event),
   );
   /** Selects only a GitHub repository offered by this workspace. @public @readonly */
-  public readonly updateTeamsTargetRepositoryCommand = new Command<unknown>((event) =>
+  public readonly updateTeamsTargetRepositoryCommand = command<unknown>((event) =>
     this.onExecuteUpdateTeamsTargetRepositoryCommand(event),
   );
   /** Runs the existing read-only channel test. @public @readonly */
-  public readonly testTeamsFeedbackCommand = new Command<void>(() => {
+  public readonly testTeamsFeedbackCommand = command<void>(() => {
     void this.onExecuteTestTeamsFeedbackCommand();
   });
   /** Removes only this intake from the latest settings after a destructive confirmation. @public @readonly */
-  public readonly removeTeamsFeedbackCommand = new Command<void>(() => {
+  public readonly removeTeamsFeedbackCommand = command<void>(() => {
     void this.onExecuteRemoveTeamsFeedbackCommand();
   });
   /** Saves through the single aggregate writer. @public @readonly */
-  public readonly saveCommand = new Command<void>(() => {
+  public readonly saveCommand = command<void>(() => {
     void this.onExecuteSaveCommand();
   });
   /** Closes the draft without persisting it. @public @readonly */
-  public readonly closeCommand = new Command<void>(() => this._dialogRef.close());
+  public readonly closeCommand = command<void>(() => this._dialogRef.close());
 
   // #endregion
 

@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ApplicationDatePipe as DatePipe } from '@symphony/frontend-intl';
+import { CommandDirective, VIEW_PRESENTER, View } from '@pixel-brewery/presenter-angular';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
@@ -33,10 +34,7 @@ import {
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
 import {
-  CommandDirective,
   PaneSizeDirective,
-  View,
-  VIEW_PRESENTER,
   WindowToolbarDirective,
   WorkspaceScopePresenter,
 } from '@symphony/frontend-core';

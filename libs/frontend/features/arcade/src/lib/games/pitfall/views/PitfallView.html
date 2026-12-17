@@ -41,7 +41,7 @@
         [label]="tr('loc.symphony.all.games.cf2bf1')"
         [appearance]="'plain'"
         [variant]="'neutral'"
-        [command]="{ click: backArcadeCommand }"
+        [presenterCommand]="{ click: backArcadeCommand }"
       />
       <div slot="suffix" class="flex flex-wrap items-center gap-2">
         <mosaik-button
@@ -50,7 +50,7 @@
           [attr.aria-pressed]="!soundMuted()"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: toggleSoundCommand }"
+          [presenterCommand]="{ click: toggleSoundCommand }"
           (click)="enableAudio()"
         />
         @if (screen() === 'game') {
@@ -59,14 +59,14 @@
           [label]="tr('loc.symphony.menu.99af66')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: menuCommand }"
+          [presenterCommand]="{ click: menuCommand }"
         />
         <mosaik-button
           test-id="arcade-pause"
           [label]="status() === 'paused' ? tr('loc.symphony.resume.d640c7') : tr('loc.symphony.pause.858e4b')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: togglePauseCommand }"
+          [presenterCommand]="{ click: togglePauseCommand }"
           (click)="focusScreen()"
         />
         <mosaik-button
@@ -75,7 +75,7 @@
           [iconName]="'play'"
           [appearance]="'outline'"
           [variant]="'primary'"
-          [command]="{ click: newGameCommand }"
+          [presenterCommand]="{ click: newGameCommand }"
           (click)="focusScreen()"
         />
         }
@@ -133,7 +133,7 @@
                 [label]="'Continue'"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [command]="{ click: resumeCommand }"
+                [presenterCommand]="{ click: resumeCommand }"
                 (click)="focusScreen()"
               />
               }
@@ -143,7 +143,7 @@
                 [iconName]="'play'"
                 [appearance]="canContinue() ? 'outline' : 'solid'"
                 [variant]="'primary'"
-                [command]="{ click: newGameCommand }"
+                [presenterCommand]="{ click: newGameCommand }"
                 (click)="focusScreen()"
               />
               <mosaik-button
@@ -151,7 +151,7 @@
                 [label]="'How to play'"
                 [appearance]="'plain'"
                 [variant]="'neutral'"
-                [command]="{ click: instructionsCommand }"
+                [presenterCommand]="{ click: instructionsCommand }"
               />
             </div>
           </mosaik-card-actions>
@@ -214,7 +214,7 @@
               [label]="'Back'"
               [appearance]="'outline'"
               [variant]="'neutral'"
-              [command]="{ click: menuCommand }"
+              [presenterCommand]="{ click: menuCommand }"
           /></mosaik-card-actions>
           } }
         </mosaik-card>
@@ -248,7 +248,7 @@
                 [label]="tr('loc.symphony.play.again.5ef30d')"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [command]="{ click: newGameCommand }"
+                [presenterCommand]="{ click: newGameCommand }"
                 (click)="focusScreen()"
               />
               <mosaik-button
@@ -256,7 +256,7 @@
                 [label]="tr('loc.symphony.all.games.cf2bf1')"
                 [appearance]="'outline'"
                 [variant]="'neutral'"
-                [command]="{ click: backArcadeCommand }"
+                [presenterCommand]="{ click: backArcadeCommand }"
               />
             </div>
           </mosaik-card-actions>

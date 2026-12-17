@@ -1,6 +1,7 @@
 // #region Imports
 
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { form } from '@angular/forms/signals';
 import {
   Cancel,
@@ -8,7 +9,6 @@ import {
   DIALOG_REF_DATA,
   type IDialogRef,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { Command, ViewPresenter } from '@symphony/frontend-core';
 import { BreakoutVariations } from '../model/BreakoutVariations';
 import type { BreakoutMenuDialogResult } from './BreakoutMenuDialogResult';
 import type { IBreakoutMenuDialogData } from './IBreakoutMenuDialogData';
@@ -45,27 +45,27 @@ export class BreakoutMenuDialogViewPresenter extends ViewPresenter {
   /** Whether the paused match can be restored. @public @readonly */
   public readonly canContinue = this._data.canContinue;
   /** Shows the original cartridge controls and rules. @public @readonly */
-  public readonly showInstructionsCommand = new Command(() => {
+  public readonly showInstructionsCommand = command<void>(() => {
     this.screen.set('instructions');
   });
 
   /** Returns from the rules to the pending setup. @public @readonly */
-  public readonly showSetupCommand = new Command(() => {
+  public readonly showSetupCommand = command<void>(() => {
     this.screen.set('setup');
   });
 
   /** Starts a match with the pending selection. @public @readonly */
-  public readonly playCommand = new Command(() => {
+  public readonly playCommand = command<void>(() => {
     this._dialogRef.close(Cancel.positive({ action: 'play', setup: this._setup() }));
   });
 
   /** Restores the paused match without applying pending setup changes. @public @readonly */
-  public readonly continueCommand = new Command(() => {
+  public readonly continueCommand = command<void>(() => {
     this._dialogRef.close(Cancel.positive({ action: 'continue' }));
   });
 
   /** Returns to the Arcade catalog. @public @readonly */
-  public readonly allGamesCommand = new Command(() => {
+  public readonly allGamesCommand = command<void>(() => {
     this._dialogRef.close(Cancel.positive({ action: 'allGames' }));
   });
 

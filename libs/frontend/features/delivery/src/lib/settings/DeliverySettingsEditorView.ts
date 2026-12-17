@@ -1,6 +1,7 @@
 // #region Imports
 
 import { NgTemplateOutlet } from '@angular/common';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   ApplicationDatePipe as DatePipe,
   ApplicationDecimalPipe as DecimalPipe,
@@ -34,7 +35,6 @@ import {
   ToggleSwitchComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { GithubActionsAccountLabelPipe } from '@symphony/frontend-feature-ci/presentation';
 import { SettingsConditionalComponent, SettingsRowComponent } from '@symphony/frontend-setting';
 import { BooleanVariantPipe } from '@symphony/frontend-ui';
@@ -77,7 +77,7 @@ import { DeliverySettingsEditorViewPresenter } from './DeliverySettingsEditorVie
     ToggleSwitchComponent,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: DeliverySettingsEditorViewPresenter }],
+  providers: [provideViewPresenter(DeliverySettingsEditorViewPresenter)],
   templateUrl: './DeliverySettingsEditorView.html',
   styleUrl: './DeliverySettingsEditorView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

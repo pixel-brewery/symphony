@@ -1,7 +1,7 @@
 // #region Imports
 
 import { inject, Injectable } from '@angular/core';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
+import { Hydratable, ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { ApplicationLocalization, type ApplicationLanguage } from '@symphony/frontend-intl';
 import { PLATFORM_SETTINGS_CONTEXT } from '../ports/PlatformSettingsContextToken';
 import { AppearanceSettingsStore } from '../state/AppearanceSettingsStore';
@@ -35,7 +35,7 @@ export class AppearanceSettingsViewPresenter extends Hydratable(ViewPresenter) {
    * @public
    * @readonly
    */
-  public readonly updateLanguageCommand = new Command<ApplicationLanguage>((language) =>
+  public readonly updateLanguageCommand = command<ApplicationLanguage>((language) =>
     this._localization.setLanguage(language),
   );
 

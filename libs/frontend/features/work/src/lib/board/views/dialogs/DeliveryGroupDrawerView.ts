@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   BannerComponent,
@@ -16,7 +17,6 @@ import {
   DrawerHeaderDirective,
   TextComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { DeliveryGroupDrawerViewPresenter } from '../../view-presenters/DeliveryGroupDrawerViewPresenter';
 
 // #endregion
@@ -39,7 +39,7 @@ import { DeliveryGroupDrawerViewPresenter } from '../../view-presenters/Delivery
     DrawerHeaderDirective,
     TextComponent,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: DeliveryGroupDrawerViewPresenter }],
+  providers: [provideViewPresenter(DeliveryGroupDrawerViewPresenter)],
   templateUrl: './DeliveryGroupDrawerView.html',
   styleUrl: './DeliveryGroupDrawerView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

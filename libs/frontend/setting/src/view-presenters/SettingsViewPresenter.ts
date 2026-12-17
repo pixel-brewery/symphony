@@ -1,9 +1,9 @@
 // #region Imports
 
 import { ApplicationRef, computed, effect, inject, Injectable, untracked } from '@angular/core';
+import { Hydratable, ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, type Params } from '@angular/router';
-import { Command, Hydratable, ViewPresenter } from '@symphony/frontend-core';
 import { ConfigurationStore } from '@symphony/frontend-core/configuration';
 import { SettingsCatalog } from '../catalog/SettingsCatalog';
 import { SettingsEditorService } from '../editor/SettingsEditorService';
@@ -154,7 +154,7 @@ export class SettingsViewPresenter extends Hydratable(ViewPresenter) {
    * @public
    * @readonly
    */
-  public readonly openSettingsWorkspaceCommand = new Command<string>((workspaceId) =>
+  public readonly openSettingsWorkspaceCommand = command<string>((workspaceId) =>
     this.openWorkspaceSection(workspaceId, 'team'),
   );
 
@@ -164,7 +164,7 @@ export class SettingsViewPresenter extends Hydratable(ViewPresenter) {
    * @public
    * @readonly
    */
-  public readonly openWorkspaceSectionCommand = new Command<
+  public readonly openWorkspaceSectionCommand = command<
     readonly [workspaceId: string, section: WorkspaceSettingsSection]
   >(([workspaceId, section]) => this.openWorkspaceSection(workspaceId, section));
 
@@ -174,8 +174,8 @@ export class SettingsViewPresenter extends Hydratable(ViewPresenter) {
    * @public
    * @readonly
    */
-  public readonly selectGlobalSettingsSectionCommand = new Command<GlobalSettingsSection>(
-    (section) => this._settingsHost.selectGlobal(section),
+  public readonly selectGlobalSettingsSectionCommand = command<GlobalSettingsSection>((section) =>
+    this._settingsHost.selectGlobal(section),
   );
 
   /**
@@ -184,7 +184,7 @@ export class SettingsViewPresenter extends Hydratable(ViewPresenter) {
    * @public
    * @readonly
    */
-  public readonly selectWorkspaceSettingsSectionCommand = new Command<WorkspaceSettingsSection>(
+  public readonly selectWorkspaceSettingsSectionCommand = command<WorkspaceSettingsSection>(
     (section) => {
       const workspaceId = this.settingsWorkspaceId();
       if (workspaceId) this.openWorkspaceSection(workspaceId, section);
@@ -198,7 +198,7 @@ export class SettingsViewPresenter extends Hydratable(ViewPresenter) {
    * @public
    * @readonly
    */
-  public readonly searchCommand = new Command<string>((query) => this._settingsHost.search(query));
+  public readonly searchCommand = command<string>((query) => this._settingsHost.search(query));
 
   /**
    * Opens the section a search result lives in, with the result's own route keys.
@@ -206,7 +206,7 @@ export class SettingsViewPresenter extends Hydratable(ViewPresenter) {
    * @public
    * @readonly
    */
-  public readonly openSearchResultCommand = new Command<ISettingsSearchResult>((result) => {
+  public readonly openSearchResultCommand = command<ISettingsSearchResult>((result) => {
     const parameters = result.entry.parameters ?? {};
     if (result.section.scope === 'workspace' && result.workspaceId) {
       this._settingsHost.openWorkspace(result.workspaceId, result.section.id);

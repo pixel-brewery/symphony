@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { VIEW_PRESENTER, View } from '@pixel-brewery/presenter-angular';
 import { FormsModule } from '@angular/forms';
 import {
   TranslateDirective,
@@ -19,7 +20,6 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { SettingsConditionalComponent } from '@symphony/frontend-setting';
 import { AgentFigureComponent } from '@symphony/frontend-ui';
 import { SetupViewPresenter } from '../view-presenters/SetupViewPresenter';

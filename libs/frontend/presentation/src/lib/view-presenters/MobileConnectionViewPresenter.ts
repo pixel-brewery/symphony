@@ -1,7 +1,8 @@
 // #region Imports
 
 import { inject, Injectable } from '@angular/core';
-import { type ThemePreference, ViewPresenter, Command } from '@symphony/frontend-core/mobile';
+import { ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
+import { type ThemePreference } from '@symphony/frontend-core/mobile';
 import { MobileCompanionStore, MobileThemeStore } from '@symphony/frontend-feature-mobile/browser';
 import { ApplicationLocalization, type ApplicationLanguage } from '@symphony/frontend-intl';
 
@@ -29,7 +30,7 @@ export class MobileConnectionViewPresenter extends ViewPresenter {
    * @public
    * @readonly
    */
-  public readonly updateLanguageCommand = new Command<ApplicationLanguage>((language) =>
+  public readonly updateLanguageCommand = command<ApplicationLanguage>((language) =>
     this._localization.setLanguage(language),
   );
 
@@ -65,10 +66,10 @@ export class MobileConnectionViewPresenter extends ViewPresenter {
    */
   public readonly theme = this._themes.preference;
 
-  private readonly _retryCommand: Command<void> = new Command(
+  private readonly _retryCommand: Command<void> = command<void>(
     () => void this.onExecuteRetryCommand(),
   );
-  private readonly _updateThemeCommand: Command<unknown> = new Command(
+  private readonly _updateThemeCommand: Command<unknown> = command(
     (event) => void this.onExecuteUpdateThemeCommand(event),
   );
   // #endregion

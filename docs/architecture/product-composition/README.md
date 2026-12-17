@@ -469,18 +469,18 @@ Reservation-before-await, release-in-finally, operator-resume priority, bulk que
 
 Capabilities supply reusable composition infrastructure; product features supply business implementations and contributions.
 
-| Capability   | Owned infrastructure and public pattern                                                                                                                                                                                           |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Core         | Validated clients, Commands/ViewPresenter/Hydratable, feature validation/composition, navigation registry, Bootstrap and bounded snapshot/configuration/synchronization APIs; consumer tokens rather than feature implementations |
-| UI           | Mosaik-based components, directives, pure formatting/icon pipes, theme overrides and generic process graph; no feature runtime policy                                                                                             |
-| Presentation | Shell/presenter/menu-bar, rail and route framing; consumed context and optional command capabilities; selected feature pages supplied by the application                                                                          |
-| Search       | `SearchManager`, provider contracts and `withSearchProviders`; contextual results and explicit owned shortcuts                                                                                                                    |
-| Setting      | `SettingsCatalog`, selection/session/context, native Mosaik slots, editor registry/service, lazy contributions and the generic route host                                                                                         |
-| Notification | Notification service/interception/error formatting and providers                                                                                                                                                                  |
-| Quick Create | Action registration, contextual selection and dispatch                                                                                                                                                                            |
-| Widget       | Registry, category geometry/projections and native slots; Work/Delivery/CI data sources stay feature-owned                                                                                                                        |
-| Update       | Desktop update state, native controls and System settings contribution                                                                                                                                                            |
-| Interaction  | Speech/interaction helpers and native power settings contribution                                                                                                                                                                 |
+| Capability   | Owned infrastructure and public pattern                                                                                                                                                        |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Core         | Validated clients, feature validation/composition, navigation registry, Bootstrap and bounded snapshot/configuration/synchronization APIs; consumer tokens rather than feature implementations |
+| UI           | Mosaik-based components, directives, pure formatting/icon pipes, theme overrides and generic process graph; no feature runtime policy                                                          |
+| Presentation | Shell/presenter/menu-bar, rail and route framing; consumed context and optional command capabilities; selected feature pages supplied by the application                                       |
+| Search       | `SearchManager`, provider contracts and `withSearchProviders`; contextual results and explicit owned shortcuts                                                                                 |
+| Setting      | `SettingsCatalog`, selection/session/context, native Mosaik slots, editor registry/service, lazy contributions and the generic route host                                                      |
+| Notification | Notification service/interception/error formatting and providers                                                                                                                               |
+| Quick Create | Action registration, contextual selection and dispatch                                                                                                                                         |
+| Widget       | Registry, category geometry/projections and native slots; Work/Delivery/CI data sources stay feature-owned                                                                                     |
+| Update       | Desktop update state, native controls and System settings contribution                                                                                                                         |
+| Interaction  | Speech/interaction helpers and native power settings contribution                                                                                                                              |
 
 The Core kernel's `IFeature<TKind>` is the existing `{ id, kind, options, provide(): readonly Provider[] }` contract. `composeProviders(base, features, rules)` validates duplicates, multiplicity and incompatibilities before materializing providers. Angular initializers and native slot `EnvironmentProviders` remain beside that plain-provider composition inside `makeEnvironmentProviders`; the kernel is not widened into another plugin runtime.
 

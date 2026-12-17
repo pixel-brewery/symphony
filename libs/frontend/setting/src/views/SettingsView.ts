@@ -7,16 +7,12 @@ import {
   effect,
   inject,
 } from '@angular/core';
+import { VIEW_PRESENTER, View } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   ViewSlotOutletComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
-import {
-  View,
-  VIEW_PRESENTER,
-  WindowSidebarDirective,
-  WindowToolbarDirective,
-} from '@symphony/frontend-core';
+import { WindowSidebarDirective, WindowToolbarDirective } from '@symphony/frontend-core';
 import { SettingsHostSession } from '../context/SettingsHostSession';
 import { SettingsSelectionDirective } from '../context/SettingsSelectionDirective';
 import { SettingsViewSlot } from '../constants/SettingsViewSlot';

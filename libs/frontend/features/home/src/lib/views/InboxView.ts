@@ -1,6 +1,7 @@
 // #region Imports
 
 import { NgTemplateOutlet } from '@angular/common';
+import { VIEW_PRESENTER, View } from '@pixel-brewery/presenter-angular';
 import { ApplicationDatePipe as DatePipe } from '@symphony/frontend-intl';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -21,12 +22,7 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import {
-  PaneSizeDirective,
-  View,
-  VIEW_PRESENTER,
-  WindowToolbarDirective,
-} from '@symphony/frontend-core';
+import { PaneSizeDirective, WindowToolbarDirective } from '@symphony/frontend-core';
 import { RelativeTimePipe } from '@symphony/frontend-ui';
 import { InboxAcceptOptionPipe } from '../pipes/InboxAcceptOptionPipe';
 import { InboxEntryIconPipe } from '../pipes/InboxEntryIconPipe';

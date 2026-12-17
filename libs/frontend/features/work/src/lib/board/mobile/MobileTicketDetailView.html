@@ -125,7 +125,7 @@
           class="w-full"
           [variant]="'primary'"
           [label]="tr('loc.symphony.open.process.c56de8')"
-          [disabled]="presenter.loading()"
+          [disabled]="presenter.storeLoading()"
           (click)="presenter.openProcessCommand.execute(ticket)"
           test-id="mobile-ticket-open-process"
         />
@@ -181,7 +181,7 @@
               [maxlength]="50000"
               [required]="!!action.requiresFeedback"
               [showSubmitButton]="false"
-              [disabled]="presenter.loading()"
+              [disabled]="presenter.storeLoading()"
               (input)="presenter.updatePromptCommand.execute([action, $event])"
               [attr.test-id]="'mobile-ticket-prompt-' + action.id"
             />
@@ -217,7 +217,7 @@
               test-id="mobile-ticket-move-backward"
               [label]="presenter.backwardLabel()"
               [appearance]="'outline'"
-              [disabled]="!presenter.previousColumn() || presenter.loading()"
+              [disabled]="!presenter.previousColumn() || presenter.storeLoading()"
               (click)="presenter.moveByOffsetCommand.execute(-1)"
             />
             <mosaik-button
@@ -225,14 +225,14 @@
               test-id="mobile-ticket-move-forward"
               [label]="presenter.forwardLabel()"
               [appearance]="'outline'"
-              [disabled]="!presenter.nextColumn() || presenter.loading()"
+              [disabled]="!presenter.nextColumn() || presenter.storeLoading()"
               (click)="presenter.moveByOffsetCommand.execute(1)"
             />
             <mosaik-select
               test-id="mobile-ticket-move-to"
               [label]="tr('loc.symphony.move.to.beb819')"
               [value]="presenter.currentColumnId()"
-              [disabled]="presenter.loading()"
+              [disabled]="presenter.storeLoading()"
               (selectionChanged)="presenter.moveToSelectionCommand.execute($event)"
             >
               @for (target of presenter.moveTargets(); track target.id) {

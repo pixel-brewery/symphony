@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { VIEW_PRESENTER, View } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   ButtonComponent,
@@ -9,7 +10,7 @@ import {
   TextComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER, WindowToolbarDirective } from '@symphony/frontend-core';
+import { WindowToolbarDirective } from '@symphony/frontend-core';
 import { ArcadeViewPresenter } from '../view-presenters/ArcadeViewPresenter';
 
 // #endregion

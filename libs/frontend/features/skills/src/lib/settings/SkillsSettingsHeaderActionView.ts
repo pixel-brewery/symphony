@@ -1,13 +1,13 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   ButtonComponent,
   IconNameDirective,
   TooltipDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { SkillsSettingsHeaderActionViewPresenter } from './SkillsSettingsHeaderActionViewPresenter';
 
 // #endregion
@@ -21,7 +21,7 @@ import { SkillsSettingsHeaderActionViewPresenter } from './SkillsSettingsHeaderA
   selector: 'symphony-skills-settings-header-action',
   host: { class: 'contents' },
   imports: [TranslateDirective, ButtonComponent, IconNameDirective, TooltipDirective],
-  providers: [{ provide: VIEW_PRESENTER, useClass: SkillsSettingsHeaderActionViewPresenter }],
+  providers: [provideViewPresenter(SkillsSettingsHeaderActionViewPresenter)],
   templateUrl: './SkillsSettingsHeaderActionView.html',
   styleUrl: './SkillsSettingsHeaderActionView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

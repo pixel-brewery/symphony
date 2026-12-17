@@ -191,7 +191,7 @@
         [label]="tr('loc.symphony.all.games.cf2bf1')"
         [appearance]="'plain'"
         [variant]="'neutral'"
-        [command]="{ click: presenter.allGamesCommand }"
+        [presenterCommand]="{ click: presenter.allGamesCommand }"
       />
       <div class="flex flex-wrap items-center justify-end gap-2">
         @if (presenter.screen() === 'instructions') {
@@ -200,7 +200,7 @@
           [label]="tr('loc.symphony.back.76900f')"
           [appearance]="'outline'"
           [variant]="'neutral'"
-          [command]="{ click: presenter.showSetupCommand }"
+          [presenterCommand]="{ click: presenter.showSetupCommand }"
         />
         } @else {
         <mosaik-button
@@ -208,7 +208,7 @@
           [label]="tr('loc.symphony.how.to.play.13a6b2')"
           [appearance]="'plain'"
           [variant]="'neutral'"
-          [command]="{ click: presenter.showInstructionsCommand }"
+          [presenterCommand]="{ click: presenter.showInstructionsCommand }"
         />
         @if (presenter.canContinue) {
         <mosaik-button
@@ -216,7 +216,7 @@
           [label]="tr('loc.symphony.continue.31fbef')"
           [appearance]="'solid'"
           [variant]="'primary'"
-          [command]="{ click: presenter.continueCommand }"
+          [presenterCommand]="{ click: presenter.continueCommand }"
         />
         }
         <mosaik-button
@@ -225,7 +225,7 @@
           [iconName]="'play'"
           [appearance]="presenter.canContinue ? 'outline' : 'solid'"
           [variant]="'primary'"
-          [command]="{ click: presenter.playCommand }"
+          [presenterCommand]="{ click: presenter.playCommand }"
         />
         }
       </div>

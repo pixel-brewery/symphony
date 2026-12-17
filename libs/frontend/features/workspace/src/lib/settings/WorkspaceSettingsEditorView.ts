@@ -1,6 +1,7 @@
 // #region Imports
 
 import { AsyncPipe } from '@angular/common';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -24,7 +25,6 @@ import {
   ToggleSwitchComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { mosaikEventText, SettingsRowComponent } from '@symphony/frontend-setting';
 import { WorkspaceAvatarSourcePipe } from '@symphony/frontend-ui';
 import { WorkspaceSettingsEditorViewPresenter } from './WorkspaceSettingsEditorViewPresenter';
@@ -58,7 +58,7 @@ import { WorkspaceSettingsEditorViewPresenter } from './WorkspaceSettingsEditorV
     TypographyDirective,
     WorkspaceAvatarSourcePipe,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: WorkspaceSettingsEditorViewPresenter }],
+  providers: [provideViewPresenter(WorkspaceSettingsEditorViewPresenter)],
   templateUrl: './WorkspaceSettingsEditorView.html',
   styleUrl: './WorkspaceSettingsEditorView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,13 +1,9 @@
 // #region Imports
 
 import { DestroyRef, inject, Injectable, signal, computed } from '@angular/core';
+import { ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { NavigationEnd, Router } from '@angular/router';
-import {
-  NavigationRegistry,
-  ViewPresenter,
-  type INavigationItem,
-  Command,
-} from '@symphony/frontend-core/mobile';
+import { NavigationRegistry, type INavigationItem } from '@symphony/frontend-core/mobile';
 import { MobileCompanionStore } from '@symphony/frontend-feature-mobile/browser';
 import { filter } from 'rxjs';
 
@@ -71,21 +67,21 @@ export class MobilePresenterViewPresenter extends ViewPresenter {
   public readonly error = this._store.error;
 
   /**
-   * The loading.
+   * Whether the mobile companion store is loading.
    *
    * @public
    * @readonly
    */
-  public readonly loading = this._store.loading;
+  public readonly storeLoading = this._store.loading;
 
   private readonly _isSelected = computed(
     () => (item: INavigationItem) => this.resolveIsSelected(item),
   );
 
-  private readonly _selectCommand: Command<INavigationItem> = new Command(
+  private readonly _selectCommand: Command<INavigationItem> = command(
     (item) => void this.onExecuteSelectCommand(item),
   );
-  private readonly _retryCommand: Command<void> = new Command(
+  private readonly _retryCommand: Command<void> = command<void>(
     () => void this.onExecuteRetryCommand(),
   );
   // #endregion

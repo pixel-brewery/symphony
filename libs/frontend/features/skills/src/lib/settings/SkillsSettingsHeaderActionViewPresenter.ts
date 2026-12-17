@@ -1,7 +1,7 @@
 // #region Imports
 
 import { inject, Injectable } from '@angular/core';
-import { Command, ViewPresenter } from '@symphony/frontend-core';
+import { ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { SettingsEditorService } from '@symphony/frontend-setting';
 import { SkillStore } from '../catalog/SkillStore';
 import type { ISkillCatalogEditorRequest } from './ISkillCatalogEditorRequest';
@@ -37,7 +37,7 @@ export class SkillsSettingsHeaderActionViewPresenter extends ViewPresenter {
    * @public
    * @readonly
    */
-  public readonly refreshSkillsCommand = new Command<void>(() => {
+  public readonly refreshSkillsCommand = command<void>(() => {
     void this._store.refreshSkills();
   });
 
@@ -47,7 +47,7 @@ export class SkillsSettingsHeaderActionViewPresenter extends ViewPresenter {
    * @public
    * @readonly
    */
-  public readonly openSkillImportCommand = new Command<void>(() => {
+  public readonly openSkillImportCommand = command<void>(() => {
     const request: ISkillImportEditorRequest = { kind: 'skill-import' };
     void this._editors.open(request);
   });
@@ -58,7 +58,7 @@ export class SkillsSettingsHeaderActionViewPresenter extends ViewPresenter {
    * @public
    * @readonly
    */
-  public readonly openSkillCatalogCommand = new Command<void>(() => {
+  public readonly openSkillCatalogCommand = command<void>(() => {
     const request: ISkillCatalogEditorRequest = { kind: 'skill-catalog' };
     void this._editors.open(request);
   });
@@ -69,7 +69,7 @@ export class SkillsSettingsHeaderActionViewPresenter extends ViewPresenter {
    * @public
    * @readonly
    */
-  public readonly newSkillCommand = new Command<void>(() => {
+  public readonly newSkillCommand = command<void>(() => {
     const request: ISkillEditorRequest = { kind: 'skill-editor', mode: 'create' };
     void this._editors.open(request);
   });

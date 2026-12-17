@@ -7,7 +7,9 @@ import { signal, type Signal, type WritableSignal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
-import { DrawerService, THEME } from '@pixel-brewery/mosaik-elements-angular';
+import { THEME } from '@pixel-brewery/mosaik-elements-angular';
+import { ActionDrawer } from '@symphony/frontend-feature-ci/presentation';
+import { ExecutionDrawer } from '@symphony/frontend-feature-execution';
 import { Clock, type INavigationItem, WindowSidebar } from '@symphony/frontend-core';
 import { provideNavigation, withNavigationItems } from '@symphony/frontend-core/navigation';
 import { DESKTOP_CLIENT } from '@symphony/frontend-core/desktop';
@@ -26,7 +28,6 @@ import { PresenterViewPresenter } from './PresenterViewPresenter';
 vi.mock('@pixel-brewery/mosaik-elements-angular', async () => {
   const { InjectionToken } = await import('@angular/core');
   return {
-    DrawerService: class DrawerService {},
     THEME: new InjectionToken('THEME'),
   };
 });
@@ -87,11 +88,11 @@ vi.mock('@symphony/frontend-search', () => ({
 }));
 
 vi.mock('@symphony/frontend-feature-ci/presentation', () => ({
-  ActionDrawerView: class ActionDrawerView {},
+  ActionDrawer: class ActionDrawer {},
 }));
 
 vi.mock('@symphony/frontend-feature-execution', () => ({
-  ExecutionDrawerView: class ExecutionDrawerView {},
+  ExecutionDrawer: class ExecutionDrawer {},
 }));
 
 // #endregion
@@ -104,7 +105,7 @@ interface IFixture {
   readonly router: { navigateByUrl: ReturnType<typeof vi.fn> };
   readonly sidebar: { isReplaced: WritableSignal<boolean> };
   readonly lastScreen: { remember: ReturnType<typeof vi.fn>; read: ReturnType<typeof vi.fn> };
-  readonly show: ReturnType<typeof vi.fn>;
+  readonly openActionDrawer: ReturnType<typeof vi.fn>;
   readonly install: ReturnType<typeof vi.fn>;
 }
 
@@ -121,7 +122,7 @@ function configure(options: {
   const events = new Subject<NavigationStart | NavigationEnd>();
   const location = { back: vi.fn(), forward: vi.fn() };
   const desktop = { request: vi.fn(async () => ({ completed: true })) };
-  const show = vi.fn(() => ({ closed: new Subject<void>(), requestAttention: vi.fn() }));
+  const openActionDrawer = vi.fn();
   const install = vi.fn();
   const sidebar = { isReplaced: signal(false) };
   const lastScreen = { remember: vi.fn(), read: vi.fn(() => options.lastScreen) };
@@ -146,7 +147,8 @@ function configure(options: {
       { provide: Location, useValue: location },
       { provide: WindowSidebar, useValue: sidebar },
       { provide: LastScreenMemory, useValue: lastScreen },
-      { provide: DrawerService, useValue: { show, isShown: vi.fn(() => false) } },
+      { provide: ActionDrawer, useValue: { open: openActionDrawer } },
+      { provide: ExecutionDrawer, useValue: { open: vi.fn() } },
       { provide: THEME, useValue: signal(undefined) },
       { provide: Clock, useValue: { now: signal(Date.parse('2026-10-30T12:00:00Z')) } },
       { provide: DESKTOP_CLIENT, useValue: desktop },
@@ -189,7 +191,7 @@ function configure(options: {
     router,
     sidebar,
     lastScreen,
-    show,
+    openActionDrawer,
     install,
   };
 }
@@ -602,13 +604,13 @@ describe('PresenterViewPresenter', () => {
         },
       ],
     } as unknown as IOrchestrationSnapshot);
-    const { show } = configure({ url: '/main/actions?run=ci%3Adeploy', snapshot });
+    const { openActionDrawer } = configure({ url: '/main/actions?run=ci%3Adeploy', snapshot });
 
     // act
     TestBed.flushEffects();
     TestBed.flushEffects();
 
     // assert
-    expect(show).toHaveBeenCalledOnce();
+    expect(openActionDrawer).toHaveBeenCalledOnce();
   });
 });

@@ -2,7 +2,7 @@
 
 import { DOCUMENT } from '@angular/common';
 import { ApplicationRef, Inject, inject, Injectable } from '@angular/core';
-import { DialogService } from '@pixel-brewery/mosaik-elements-angular';
+import { DialogService } from '@pixel-brewery/mosaik-elements-angular/cdk/overlays';
 import type { ApplicationSettingsDto } from '@symphony/ipc-contracts-composition';
 import { firstValueFrom } from 'rxjs';
 import type { IWorkspaceAvatarSelection } from './IWorkspaceAvatarSelection';

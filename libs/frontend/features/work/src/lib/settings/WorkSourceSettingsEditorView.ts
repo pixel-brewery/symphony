@@ -1,6 +1,7 @@
 // #region Imports
 
 import { NgTemplateOutlet } from '@angular/common';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -28,7 +29,6 @@ import {
   ToggleSwitchComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { SettingsConditionalComponent, SettingsRowComponent } from '@symphony/frontend-setting';
 import { SelectionAppearancePipe } from '@symphony/frontend-ui';
 import { AzureDevOpsValidationIssuesLabelPipe } from './AzureDevOpsValidationIssuesLabelPipe';
@@ -65,7 +65,7 @@ import { WorkSourceSettingsEditorViewPresenter } from './WorkSourceSettingsEdito
     ToggleSwitchComponent,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: WorkSourceSettingsEditorViewPresenter }],
+  providers: [provideViewPresenter(WorkSourceSettingsEditorViewPresenter)],
   templateUrl: './WorkSourceSettingsEditorView.html',
   styleUrl: './WorkSourceSettingsEditorView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

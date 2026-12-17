@@ -1,10 +1,10 @@
 // #region Imports
 
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { Router } from '@angular/router';
 import { DIALOG_REF, DIALOG_REF_DATA } from '@pixel-brewery/mosaik-elements-angular';
 import { DESKTOP_CLIENT } from '@symphony/frontend-core/desktop';
-import { Command, ViewPresenter } from '@symphony/frontend-core';
 import { NotificationService } from '@symphony/frontend-notification';
 import type { IApplicationSettings, ProviderConnection } from '@symphony/configuration-composition';
 import type { ICiWorkflow } from '@symphony/domain-ci';
@@ -415,13 +415,13 @@ export class SetupViewPresenter extends ViewPresenter {
    *
    * @public
    */
-  public readonly loadCommand = new Command<void>(() => void this.load());
+  public readonly loadCommand = command<void>(() => void this.load());
   /**
    * The change workspace command projection or command.
    *
    * @public
    */
-  public readonly changeWorkspaceCommand = new Command<string>(
+  public readonly changeWorkspaceCommand = command<string>(
     (args) => void this.changeWorkspace(args),
   );
   /**
@@ -429,13 +429,13 @@ export class SetupViewPresenter extends ViewPresenter {
    *
    * @public
    */
-  public readonly inspectCommand = new Command<void>(() => void this.inspect());
+  public readonly inspectCommand = command<void>(() => void this.inspect());
   /**
    * The apply command projection or command.
    *
    * @public
    */
-  public readonly applyCommand = new Command<void>(() => void this.apply());
+  public readonly applyCommand = command<void>(() => void this.apply());
   /**
    * Analysis is available only when both owning capabilities are included.
    *
@@ -450,13 +450,13 @@ export class SetupViewPresenter extends ViewPresenter {
    *
    * @public
    */
-  public readonly analyseCommand = new Command<void>(() => void this.analyse(), this.canAnalyse);
+  public readonly analyseCommand = command<void>(() => void this.analyse(), this.canAnalyse);
   /**
    * The install command projection or command.
    *
    * @public
    */
-  public readonly installCommand = new Command<'codex' | 'claude' | 'opencode'>(
+  public readonly installCommand = command<'codex' | 'claude' | 'opencode'>(
     (args) => void this.install(args),
   );
   /**
@@ -464,14 +464,14 @@ export class SetupViewPresenter extends ViewPresenter {
    *
    * @public
    */
-  public readonly changedCommand = new Command<void>(() => void this.changed());
+  public readonly changedCommand = command<void>(() => void this.changed());
   /**
    * Leaves the draft unapplied and closes the sheet.
    *
    * @public
    * @readonly
    */
-  public readonly leaveDraftCommand = new Command<void>(() => this._sheet?.close());
+  public readonly leaveDraftCommand = command<void>(() => this._sheet?.close());
   /**
    * Closes the sheet and opens the workspace's expert settings in the Settings window: its
    * connected services, where accounts, repositories and work sources are configured.
@@ -479,7 +479,7 @@ export class SetupViewPresenter extends ViewPresenter {
    * @public
    * @readonly
    */
-  public readonly openExpertSettingsCommand = new Command<void>(() => {
+  public readonly openExpertSettingsCommand = command<void>(() => {
     this._sheet?.close();
     const workspace = this.workspaceId();
     void this._router.navigate(['/main/settings'], {

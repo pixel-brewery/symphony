@@ -23,6 +23,7 @@
     "@angular/core": "22.3.3",
     "@pixel-brewery/mosaik-elements-angular": "0.1.260",
     "@pixel-brewery/mosaik-themes": "0.1.260",
+    "@pixel-brewery/presenter-angular": "0.1.2",
     "@pixel-brewery/remote-browser": "0.2.0",
     "@pixel-brewery/remote-client": "0.2.0",
     "@pixel-brewery/remote-protocol": "0.2.0",

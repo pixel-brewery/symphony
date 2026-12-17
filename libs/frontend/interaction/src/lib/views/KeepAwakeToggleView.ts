@@ -1,12 +1,12 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import {
   TranslateDirective,
   SkeletonComponent,
   ToggleSwitchComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { KeepAwakeToggleViewPresenter } from '../view-presenters/KeepAwakeToggleViewPresenter';
 
 // #endregion
@@ -20,7 +20,7 @@ import { KeepAwakeToggleViewPresenter } from '../view-presenters/KeepAwakeToggle
   selector: 'symphony-keep-awake-toggle',
   host: { class: 'flex flex-none items-center' },
   imports: [TranslateDirective, SkeletonComponent, ToggleSwitchComponent],
-  providers: [{ provide: VIEW_PRESENTER, useClass: KeepAwakeToggleViewPresenter }],
+  providers: [provideViewPresenter(KeepAwakeToggleViewPresenter)],
   templateUrl: './KeepAwakeToggleView.html',
   styleUrl: './KeepAwakeToggleView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

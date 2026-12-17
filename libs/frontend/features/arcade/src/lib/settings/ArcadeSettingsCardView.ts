@@ -1,8 +1,8 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { TranslateDirective, KbdComponent } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { SettingsGroupComponent, SettingsRowComponent } from '@symphony/frontend-setting';
 import { ArcadeEnabledToggleView } from './ArcadeEnabledToggleView';
 import { ArcadeSettingsCardViewPresenter } from './ArcadeSettingsCardViewPresenter';
@@ -24,7 +24,7 @@ import { ArcadeSettingsCardViewPresenter } from './ArcadeSettingsCardViewPresent
     SettingsGroupComponent,
     SettingsRowComponent,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: ArcadeSettingsCardViewPresenter }],
+  providers: [provideViewPresenter(ArcadeSettingsCardViewPresenter)],
   templateUrl: './ArcadeSettingsCardView.html',
   styleUrl: './ArcadeSettingsCardView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

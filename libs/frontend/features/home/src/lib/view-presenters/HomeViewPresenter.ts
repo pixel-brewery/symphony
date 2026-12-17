@@ -1,16 +1,12 @@
 // #region Imports
 
 import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
+import { ViewPresenter, command } from '@pixel-brewery/presenter-angular';
 import { Router } from '@angular/router';
 import type { ICiRunHistory } from '@symphony/domain-ci';
 import type { IDeliverySnapshot } from '@symphony/domain-delivery';
 import type { IWorkflowStageChangeHistory } from '@symphony/domain-workflow';
-import {
-  Clock,
-  Command,
-  ViewPresenter,
-  workItemIdsNeedingAttention,
-} from '@symphony/frontend-core';
+import { Clock, workItemIdsNeedingAttention } from '@symphony/frontend-core';
 import type { IInboxEntry } from '../inbox/IInboxEntry';
 import { projectBoardColumnBars } from '../overview/projectBoardColumnBars';
 import { projectProductionSummary } from '../overview/projectProductionSummary';
@@ -351,45 +347,45 @@ export class HomeViewPresenter extends ViewPresenter {
   public readonly syncing = computed(() => this._syncing() || this._context.syncBusy());
 
   /** Refreshes work items, pull requests and Actions from GitHub. @public @readonly */
-  public readonly syncCommand = new Command<void>(
+  public readonly syncCommand = command<void>(
     () => void this.sync(),
     computed(() => !this.syncing()),
   );
 
   /** Opens Actions, where a workflow is run on GitHub or locally. @public @readonly */
-  public readonly runWorkflowCommand = new Command<void>(
+  public readonly runWorkflowCommand = command<void>(
     () => void this._router.navigate(['/main/actions']),
   );
 
   /** Opens the new-work-item sheet over the Board. @public @readonly */
-  public readonly newWorkItemCommand = new Command<void>(
+  public readonly newWorkItemCommand = command<void>(
     () => void this._router.navigate(['/main/board'], { queryParams: { create: 'true' } }),
   );
 
   /** Opens a screen. @public @readonly */
-  public readonly openCommand = new Command<string>((path) => void this._router.navigate([path]));
+  public readonly openCommand = command<string>((path) => void this._router.navigate([path]));
 
   /** Opens the Board narrowed to one column, as the column filter does. @public @readonly */
-  public readonly openBoardColumnCommand = new Command<string>(
+  public readonly openBoardColumnCommand = command<string>(
     (columnId) =>
       void this._router.navigate(['/main/board'], { queryParams: { column: columnId } }),
   );
 
   /** Opens one decision in the Inbox. @public @readonly */
-  public readonly openDecisionCommand = new Command<string>(
+  public readonly openDecisionCommand = command<string>(
     (entryId) => void this._router.navigate(['/main/inbox'], { queryParams: { entry: entryId } }),
   );
 
   /** Switches the reporting period. @public @readonly */
-  public readonly selectPeriodCommand = new Command<ReportingPeriod>((period) =>
+  public readonly selectPeriodCommand = command<ReportingPeriod>((period) =>
     this.period.set(period),
   );
 
   /** Reads Orbit's delivery evidence again after a failure. @public @readonly */
-  public readonly retryProductionCommand = new Command<void>(() => void this.refreshDelivery());
+  public readonly retryProductionCommand = command<void>(() => void this.refreshDelivery());
 
   /** Reads the recorded stage changes and workflow runs again after a failure. @public @readonly */
-  public readonly retryReportingCommand = new Command<void>(() => void this.refreshHistory());
+  public readonly retryReportingCommand = command<void>(() => void this.refreshHistory());
 
   /**
    * Retries the `Workflow runs` figures: a GitHub refresh when the current runs failed, else the
@@ -398,7 +394,7 @@ export class HomeViewPresenter extends ViewPresenter {
    * @public
    * @readonly
    */
-  public readonly retryWorkflowRunsCommand = new Command<void>(() =>
+  public readonly retryWorkflowRunsCommand = command<void>(() =>
     this.runsState() === 'failed' ? void this.sync() : void this.refreshHistory(),
   );
 

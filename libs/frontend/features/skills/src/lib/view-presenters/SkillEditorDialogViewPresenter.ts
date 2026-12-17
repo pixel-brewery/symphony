@@ -1,9 +1,9 @@
 // #region Imports
 
 import { inject, Injectable, signal, computed } from '@angular/core';
+import { Hydratable, ViewPresenter, command, type Command } from '@pixel-brewery/presenter-angular';
 import { DIALOG_REF, DIALOG_REF_DATA } from '@pixel-brewery/mosaik-elements-angular';
 import type { SkillFlowRole } from '@symphony/domain-skills';
-import { Hydratable, ViewPresenter, Command } from '@symphony/frontend-core';
 import { SettingsAlertService } from '@symphony/frontend-setting';
 import type {
   EditableSkillPackageDto,
@@ -99,34 +99,34 @@ export class SkillEditorDialogViewPresenter extends Hydratable(ViewPresenter) {
     this.data.mode === 'edit' ? this.store.skillFlowRole(this.data.skillId) : undefined,
   );
 
-  private readonly _assignFlowCommand: Command<unknown> = new Command(
+  private readonly _assignFlowCommand: Command<unknown> = command(
     (event) => void this.onExecuteAssignFlowCommand(event),
   );
 
   private readonly _canEdit = computed(() => this.resolveCanEdit());
 
-  private readonly _saveCommand: Command<void> = new Command(
+  private readonly _saveCommand: Command<void> = command<void>(
     () => void this.onExecuteSaveCommand(),
   );
-  private readonly _installSharedCommand: Command<void> = new Command(
+  private readonly _installSharedCommand: Command<void> = command<void>(
     () => void this.onExecuteInstallSharedCommand(),
   );
-  private readonly _addResourceCommand: Command<void> = new Command(
+  private readonly _addResourceCommand: Command<void> = command<void>(
     () => void this.onExecuteAddResourceCommand(),
   );
-  private readonly _removeResourceCommand: Command<number> = new Command(
+  private readonly _removeResourceCommand: Command<number> = command(
     (index) => void this.onExecuteRemoveResourceCommand(index),
   );
-  private readonly _chooseExportDirectoryCommand: Command<void> = new Command(
+  private readonly _chooseExportDirectoryCommand: Command<void> = command<void>(
     () => void this.onExecuteChooseExportDirectoryCommand(),
   );
-  private readonly _exportSkillCommand: Command<void> = new Command(
+  private readonly _exportSkillCommand: Command<void> = command<void>(
     () => void this.onExecuteExportSkillCommand(),
   );
-  private readonly _deleteSkillCommand: Command<void> = new Command(
+  private readonly _deleteSkillCommand: Command<void> = command<void>(
     () => void this.onExecuteDeleteSkillCommand(),
   );
-  private readonly _closeCommand: Command<void> = new Command(
+  private readonly _closeCommand: Command<void> = command<void>(
     () => void this.onExecuteCloseCommand(),
   );
   private readonly _eventText = computed(() => (event: unknown) => this.resolveEventText(event));

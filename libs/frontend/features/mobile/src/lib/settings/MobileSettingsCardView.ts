@@ -1,6 +1,7 @@
 // #region Imports
 
 import { ApplicationDatePipe as DatePipe } from '@symphony/frontend-intl';
+import { View, provideViewPresenter } from '@pixel-brewery/presenter-angular';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   TranslateDirective,
@@ -15,7 +16,6 @@ import {
   ToggleSwitchComponent,
   TypographyDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { View, VIEW_PRESENTER } from '@symphony/frontend-core';
 import { SettingsGroupComponent, SettingsRowComponent } from '@symphony/frontend-setting';
 import { MobileAccessStatusLabelPipe } from '../pipes/MobileAccessStatusLabelPipe';
 import { MobileSettingsCardViewPresenter } from './MobileSettingsCardViewPresenter';
@@ -47,7 +47,7 @@ import { MobileSettingsCardViewPresenter } from './MobileSettingsCardViewPresent
     ToggleSwitchComponent,
     TypographyDirective,
   ],
-  providers: [{ provide: VIEW_PRESENTER, useClass: MobileSettingsCardViewPresenter }],
+  providers: [provideViewPresenter(MobileSettingsCardViewPresenter)],
   templateUrl: './MobileSettingsCardView.html',
   styleUrl: './MobileSettingsCardView.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
