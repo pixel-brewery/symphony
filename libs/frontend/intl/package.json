@@ -19,12 +19,12 @@
     }
   },
   "dependencies": {
-    "@angular/common": "22.3.3",
-    "@angular/core": "22.3.3",
+    "@angular/common": "22.3.4",
+    "@angular/core": "22.3.4",
     "@pixel-brewery/mosaik-elements-angular": "0.1.261"
   },
   "devDependencies": {
-    "@angular/platform-browser": "22.3.3",
+    "@angular/platform-browser": "22.3.4",
     "vitest": "5.1.2"
   }
 }
