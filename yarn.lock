@@ -4917,22 +4917,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@pixel-brewery/ngpel-core@npm:0.0.49":
-  version: 0.0.49
-  resolution: "@pixel-brewery/ngpel-core@npm:0.0.49::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fngpel-core%2F0.0.49%2Fde772273a946e194de2be314dd516bde372bee41"
+"@pixel-brewery/ngpel-core@npm:0.0.52":
+  version: 0.0.52
+  resolution: "@pixel-brewery/ngpel-core@npm:0.0.52::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fngpel-core%2F0.0.52%2Fc02549241f6feec07a6ffbb02b599ef27e9d4c91"
   dependencies:
     tslib: "npm:2.9.1"
   peerDependencies:
     "@angular/core": ">=22.0.0 <23.0.0"
-    "@angular/service-worker": ">=22.0.0 <23.0.0"
     rxjs: ">=7.8.0 <8.0.0"
-  checksum: 10c0/7a2a5295d765f198084d57c8f2017ed6a5108132e16d00aae768dc4e12639cbe3b15c8b797757fcb0a31f9a73f7d21e383ca3ed94d52057e6062b5fca954736a
+  checksum: 10c0/192b35bc33df2fab71b26dd60585763002c10d818a5c9c097a447cb56a69c39c8d23a9716c487bf4b201b38d824fc85aa1559dde1df60fd55d07e1c988d5ee72
   languageName: node
   linkType: hard
 
-"@pixel-brewery/ngpel-ui@npm:0.0.49":
-  version: 0.0.49
-  resolution: "@pixel-brewery/ngpel-ui@npm:0.0.49::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fngpel-ui%2F0.0.49%2F44b02e291d1f63dca6246224afe488e66e8dade7"
+"@pixel-brewery/ngpel-ui@npm:0.0.52":
+  version: 0.0.52
+  resolution: "@pixel-brewery/ngpel-ui@npm:0.0.52::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fngpel-ui%2F0.0.52%2F7ef2b520dda0c86c4ea39a297597598562d8b9f3"
   dependencies:
     chroma-js: "npm:^3.3.0"
     tslib: "npm:2.9.1"
@@ -4949,10 +4948,10 @@ __metadata:
     "@pixel-brewery/mosaik-elements": ">=0.1.255"
     "@pixel-brewery/mosaik-elements-angular": ">=0.1.255"
     "@pixel-brewery/mosaik-elements-foundation": ">=0.1.255"
-    "@pixel-brewery/ngpel-core": 0.0.49
+    "@pixel-brewery/ngpel-core": 0.0.52
     marked: ">=18.0.0"
     rxjs: ">=7.8.0 <8.0.0"
-  checksum: 10c0/aafb065b00579f74aceefa9b022b0638e58a4bd4cf09e27d549e43d9845aa1e69df7fe406404448320414985d7075faf0d00c92d448548e0e6afa13c0da84f33
+  checksum: 10c0/4c90cddba249fef39c4e5776becf4d3481e3dac04c91bca28ee6a60c00f65bc05eafe86e69f0bd7e9693a14c22439d6c6c16ee8b0fea5262caa3598bcfc18944
   languageName: node
   linkType: hard
 
@@ -6278,8 +6277,8 @@ __metadata:
     "@pixel-brewery/markdowner-core": "npm:0.1.261"
     "@pixel-brewery/mosaik-elements-angular": "npm:0.1.261"
     "@pixel-brewery/mosaik-elements-foundation": "npm:0.1.261"
-    "@pixel-brewery/ngpel-core": "npm:0.0.49"
-    "@pixel-brewery/ngpel-ui": "npm:0.0.49"
+    "@pixel-brewery/ngpel-core": "npm:0.0.52"
+    "@pixel-brewery/ngpel-ui": "npm:0.0.52"
     "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@symphony/configuration-composition": "workspace:*"
     "@symphony/domain-ci": "workspace:*"
@@ -15812,8 +15811,8 @@ __metadata:
     "@pixel-brewery/mosaik-icons": "npm:0.1.261"
     "@pixel-brewery/mosaik-mcp": "npm:0.1.261"
     "@pixel-brewery/mosaik-themes": "npm:0.1.261"
-    "@pixel-brewery/ngpel-core": "npm:0.0.49"
-    "@pixel-brewery/ngpel-ui": "npm:0.0.49"
+    "@pixel-brewery/ngpel-core": "npm:0.0.52"
+    "@pixel-brewery/ngpel-ui": "npm:0.0.52"
     "@pixel-brewery/presenter-angular": "npm:0.1.2"
     "@pixel-brewery/presenter-core": "npm:0.1.2"
     "@pixel-brewery/remote-browser": "npm:0.2.0"
