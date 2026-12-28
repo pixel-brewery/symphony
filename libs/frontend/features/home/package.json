@@ -14,10 +14,10 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@angular/common": "22.3.3",
-    "@angular/core": "22.3.3",
-    "@angular/forms": "22.3.3",
-    "@angular/router": "22.3.3",
+    "@angular/common": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/router": "22.3.4",
     "@pixel-brewery/mosaik-elements-angular": "0.1.261",
     "@pixel-brewery/presenter-angular": "0.1.2",
     "@symphony/configuration-composition": "workspace:*",
@@ -38,8 +38,8 @@
     "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@angular/compiler": "22.3.3",
-    "@angular/platform-browser": "22.3.3",
+    "@angular/compiler": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
     "@symphony/frontend-feature-delivery": "workspace:*",
     "@symphony/frontend-feature-work": "workspace:*",
     "vitest": "5.1.2"

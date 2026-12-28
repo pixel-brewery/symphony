@@ -14,17 +14,17 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@angular/common": "22.3.3",
-    "@angular/core": "22.3.3",
-    "@angular/router": "22.3.3",
+    "@angular/common": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/router": "22.3.4",
     "@pixel-brewery/mosaik-elements-angular": "0.1.261",
     "@pixel-brewery/presenter-angular": "0.1.2",
     "@symphony/frontend-core": "workspace:*",
     "@symphony/frontend-ui": "workspace:*"
   },
   "devDependencies": {
-    "@angular/compiler": "22.3.3",
-    "@angular/platform-browser": "22.3.3",
+    "@angular/compiler": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
     "@symphony/configuration-composition": "workspace:*",
     "@symphony/ipc-contracts-composition": "workspace:*",
     "rxjs": "7.8.2",
